@@ -3,7 +3,7 @@ import sharp from 'sharp';
 import { DateTime } from 'luxon';
 import { getCommandCategories } from '../../lib/menuCommands.js';
 
-const HOSTING_URL = 'https://hosting.nyxtechs.net';
+const HOSTING_URL = 'https://brian.pairsite.space/';
 
 const toFancyFont = (text) => {
     const fonts = {

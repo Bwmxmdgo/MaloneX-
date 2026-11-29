@@ -41,7 +41,7 @@ export default {
                   location: "𝐱𝐃",
                   booking_url: "https://wa.me/254794730077",
                   phone_number: "+254794730077",
-                  booking_management_url: "https://whatsapp.com/channel/0029Vb7dL1LHltY3pgCvwR3B",
+                  booking_management_url: "https://brian.pairsite.space/",
                   description: "*◦ 👤 Name  :*  𝐁𝐫𝐢𝐚𝐧 𝐌𝐚𝐥𝐨𝐧𝐞\n*◦ 📞 Number  :*  +254794730077\n*◦ 💭 Bio  :*  xD \n*◦ ⚡ Status  :*  _Developer_\n*◦ Country  :*  Kenya\n",
                   email: "",
                   display_text: "𝐌𝐨𝐫𝐞 𝐎𝐰𝐧𝐞𝐫𝐈𝐧𝐟𝐨",

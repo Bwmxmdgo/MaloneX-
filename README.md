@@ -1,27 +1,33 @@
 <div align="center">
 
+<img src="toxic.jpg" width="100%" alt="MaloneX" />
+
 # MaloneX — WhatsApp Bot
 
-![Node.js](https://img.shields.io/badge/Node.js-20+-brightgreen?style=flat-square&logo=node.js)
-![Platform](https://img.shields.io/badge/Platform-WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white)
-![Multi-Device](https://img.shields.io/badge/Multi--Device-Supported-blue?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-orange?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)
-![Version](https://img.shields.io/badge/Version-1.2.29-blue?style=flat-square)
+**Smart • Fast • Reliable — a multi-device WhatsApp bot for group control, automation, AI chat, media, and more.**
 
-**A fast WhatsApp multi-device bot for group control, automation, AI chat, media editing and fun commands.**
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-brightgreen?style=flat-square&logo=node.js)](https://nodejs.org)
+[![Platform](https://img.shields.io/badge/Platform-WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white)](https://www.whatsapp.com)
+[![Multi-Device](https://img.shields.io/badge/Multi--Device-Supported-blue?style=flat-square)]()
+[![Version](https://img.shields.io/badge/Version-1.2.30-blue?style=flat-square)](CHANGELOG.md)
 
-<img src="toxic.jpg" width="100%" />
+[![Official Pairing Site](https://img.shields.io/badge/%F0%9F%94%97%20OFFICIAL%20PAIRING%20SITE-brian.pairsite.space-25D366?style=for-the-badge)](https://brian.pairsite.space/)
 
-[![Changelog](https://img.shields.io/badge/Changelog-View%20all%20versions-blue?style=for-the-badge)](CHANGELOG.md)
+[![Repository](https://img.shields.io/badge/GitHub-brianmalone63%2FMaloneX--black?style=for-the-badge&logo=github)](https://github.com/brianmalone63/MaloneX-)
+[![Changelog](https://img.shields.io/badge/Changelog-1.2.30-blue?style=for-the-badge)](CHANGELOG.md)
 
 </div>
 
 ---
 
-MaloneX is a WhatsApp bot you run yourself. It manages groups, automates the boring stuff, protects your chats, and comes with a big set of utility and fun commands. It is built on [Toxic Baileys](https://github.com/xhclintohn/Baileys) — a fork of the Baileys WhatsApp Web API — so it stays connected without constant QR scanning.
+## Introduction
 
-Every version and what changed in it lives in the [CHANGELOG](CHANGELOG.md).
+MaloneX is a self-hosted WhatsApp bot built for people who want real control over their WhatsApp experience. It connects as a linked device to your WhatsApp account and stays connected without constant QR scanning, so you can moderate groups, automate repetitive work, chat with an AI assistant, download media, create stickers and logos, and play games — all from the chat window.
+
+The bot is configured entirely through chat commands: switch modes, set prefixes, manage sudo users, enable protection features, and change the reply language (17 languages available). Everything runs on your own server or hosting account, so your data stays yours.
+
+> **Official pairing website:** <https://brian.pairsite.space/>
+> This is the only official MaloneX pairing service. Any other pairing site is not affiliated with MaloneX.
 
 <details>
 <summary>Read this README in your language</summary>
@@ -53,151 +59,179 @@ Change the bot's reply language anytime with: `.language <code>` (owner only)
 
 ---
 
-## Why MaloneX?
+## Features
 
-| Feature | Details |
-|---|---|
-| Multi-device support | No constant QR scanning required |
-| Fast and stable | Optimized for continuous uptime |
-| Easy deployment | Works on any hosting platform |
-| Beginner friendly | Simple setup, clear documentation |
-| Highly customizable | Flexible prefix, modes, settings and languages |
-| AI-powered | Auto AI chat with Groq/Llama |
-| Group protection | Anti-link, anti-badword, anti-group-status, anti-delete, view-once recovery and more |
-| Multi-language | 17 languages supported |
-| Auto reports | Daily group stats posted to group status |
+**Automation**
+
+- Auto-read messages, auto-view and auto-like statuses
+- Auto AI chat (Groq/Llama) with a configurable personality
+- Custom auto replies and auto bio
+- Auto reports — daily group statistics posted automatically
+
+**Group protection and moderation**
+
+- Anti-link (WhatsApp and external links), anti-bad-word with per-group lists
+- Anti-group-status, anti-bot, anti-delete, anti-foreign, anti-spam
+- View-once media recovery, anti-status-mention, anti-demote / anti-promote
+- Welcome and goodbye messages with customizable text and images
+- Warning system with auto kick, join-request approval by country code
+
+**Media and tools**
+
+- Sticker maker (image / video / GIF) with custom pack names
+- Downloader for YouTube, TikTok, Instagram, Facebook and more, with automatic proxy fallback
+- Logo and image effects (brat, trigger, wanted, wasted, and dozens more)
+- QR generator, CDN upload, profile and group info lookup
+
+**Fun and games**
+
+- Mini games, random memes, quotes and facts
+- Live sports scores, fixtures and league tables (football, basketball and more)
+
+**System**
+
+- Public / private / group / inbox modes
+- Multi-language replies (17 languages, switch with `.language`)
+- Compact SQLite sessions — one small file instead of thousands of JSON records
+- Update system with rollback support across hosting platforms
 
 ---
 
-## Deploy the bot
+## Installation and setup
 
-**Step 1 — Fork the repository**
+### Requirements
 
-[![Fork Repo](https://img.shields.io/badge/FORK%20REPOSITORY-brightgreen?style=for-the-badge&logo=github)](https://github.com/brianmalone63/MaloneX-/fork)
+- **Node.js 22 or newer**
+- Git
+- A server or hosting account (VPS, Pterodactyl panel, Heroku, or any Node.js host)
 
-**Step 2 — Pair your WhatsApp**
+### Local / VPS installation
 
-[![Pair WhatsApp](https://img.shields.io/badge/PAIR%20WHATSAPP-blue?style=for-the-badge&logo=whatsapp&logoColor=white)](https://fork.nyxtechs.net)
+```bash
+# 1. Clone the repository
+git clone https://github.com/brianmalone63/MaloneX-.git
+cd MaloneX-
 
-**Step 3 — Deploy the bot**
+# 2. Install dependencies
+npm install
 
-[![Deploy Bot](https://img.shields.io/badge/DEPLOY%20BOT-orange?style=for-the-badge&logo=rocket)](https://fork.nyxtechs.net)
+# 3. Configure your session (see Pairing and session setup below)
+#    or start directly and use the console pairing code
+npm start
+```
 
-### Quick start
+The bot starts a small web dashboard on port 3000 (configurable via `PORT`) and prints its status to the console.
 
-1. Visit **https://nyxtechs.net/pairing**
-2. Open WhatsApp on your phone
-3. Go to **Settings → Linked Devices**
-4. Tap **Pair Device** and scan or enter the pairing code
+---
 
-Then set your session ID:
+## Pairing and session setup
+
+MaloneX supports two ways to connect your WhatsApp account.
+
+### Option A — Official pairing website (recommended)
+
+1. Open the official pairing website: **<https://brian.pairsite.space/>**
+2. Enter your WhatsApp number and follow the on-screen instructions.
+3. Open WhatsApp on your phone → **Settings → Linked Devices → Link a Device**.
+4. Complete the pairing and copy the **session ID** you receive.
+5. Set it in your environment:
 
 ```env
 SESSION=YOUR_SESSION_ID
 ```
 
----
+6. Start the bot — it restores your session automatically.
 
-## Features
+### Option B — Pairing code in the console
 
-**Automation**
+1. Start the bot with no existing session.
+2. The console prints a pairing code.
+3. Open WhatsApp → **Settings → Linked Devices → Link a Device → Link with phone number instead**, and enter the code.
+4. The session is saved locally and reused on every restart.
 
-- Auto read messages, auto view status, auto like status
-- Custom auto replies, auto AI chat (Groq/Llama), auto bio
-- Auto report (daily group stats)
-
-**Group protection and moderation**
-
-- Anti-link — blocks WhatsApp and external links
-- Anti-bad word — deletes/warns/kicks for a bad-word list, extensible per group
-- Anti-group status — deletes/warns/kicks non-admins who post a group status
-- Anti-bot — detects and removes known bot accounts
-- Anti-delete — retrieves deleted messages
-- View-once media recovery
-- Anti-status mention, anti-foreign, anti-demote and anti-promote
-- Welcome and goodbye messages (customizable images/text)
-- Auto warn and auto kick system
-
-**Useful tools**
-
-- Sticker maker (image / video / GIF), QR code generator
-- Media downloader (YouTube, TikTok, IG, FB, etc.) with automatic proxy fallback
-- Profile and group info commands, CDN upload
-- Language switcher (17 languages)
-
-**Fun commands**
-
-- Random memes, quotes and facts, mini games
-- Sports: live scores, fixtures, results and league tables (EPL, La Liga, KPL, NBA and more)
-- AI-style chat commands, media editing (brat, trigger, wanted, wasted, etc.)
-
-**System controls**
-
-- Public / private mode toggle, bot ping and status check
-- Restart bot command, menu and help commands
-- Time-based greetings, multi-platform update support
-- Compact SQLite sessions — one small database file instead of thousands of JSON files
+You can also generate fresh session IDs from a running bot with the `.pair` command (owner only). The session ID can be reused to deploy the same WhatsApp connection on a different host.
 
 ---
 
-## For developers
+## Configuration
 
-MaloneX runs on [Toxic Baileys](https://github.com/xhclintohn/Baileys). If you want to build your own bot on the same library, here is the connection setup it uses — the same style as the [Toxic Pairing](https://github.com/xdxhclinton3/Toxic-Pairing-XD) site.
+### Environment variables
 
-<details>
-<summary>Connection example (pairing code)</summary>
+| Variable | Required | Description |
+|---|---|---|
+| `SESSION` | Yes* | Session ID generated by pairing (restores your WhatsApp connection) |
+| `DEVICE` | No | `android` (default), `ios`, or `default` — iOS uses text-only responses |
+| `OWNER_NUMBER` | No | Comma-separated owner numbers (defaults to the configured owners) |
+| `GITHUB_TOKEN` | No | GitHub token for repository features (AI agent, uploads) |
+| `GITHUB_OWNER` | No | Default GitHub owner for uploads |
+| `GROQ_API_KEY` | No | Groq API key for AI features (multiple keys: `GROQ_API_KEYS`, comma-separated) |
+| `PORT` | No | Web dashboard port (default `3000`) |
+| `HEROKU_APP_NAME` / `HEROKU_API_KEY` | No | Only needed for the Heroku update commands |
 
-```js
-import makeWASocket, {
-  useMultiFileAuthState,
-  Browsers,
-  makeCacheableSignalKeyStore,
-  DisconnectReason,
-} from '@whiskeysockets/baileys';
-import pino from 'pino';
+\* On a fresh start without `SESSION`, the bot prints a console pairing code instead (Option B above).
 
-const { state, saveCreds } = await useMultiFileAuthState('session');
+### In-chat settings
 
-const sock = makeWASocket({
-  auth: {
-    creds: state.creds,
-    keys: makeCacheableSignalKeyStore(state.keys, pino({ level: 'silent' })),
-  },
-  logger: pino({ level: 'silent' }),
-  browser: Browsers.android('Chrome'),
-  syncFullHistory: false,
-  markOnlineOnConnect: false,
-});
+Most settings are managed with commands inside WhatsApp:
 
-sock.ev.on('creds.update', saveCreds);
+- `.settings` — overview of the current configuration
+- `.mode public` / `.mode private` — who can use the bot
+- `.language <code>` — reply language (17 available, e.g. `en`, `sw`, `es`)
+- `.addsudo` / `.delsudo` — manage sudo users (trusted operators)
+- `.setprefix` — change the command prefix
+- `.setwelcome` / `.setgoodbye` — group greeting messages
 
-sock.ev.on('connection.update', async ({ connection, lastDisconnect, qr }) => {
-  if (qr && !state.creds.registered) {
-    const code = await sock.requestPairingCode('2547XXXXXXXX');
-    console.log('Pairing code:', code);
-  }
-  if (connection === 'open') console.log('Connected');
-  if (connection === 'close') {
-    const loggedOut = lastDisconnect?.error?.output?.statusCode === DisconnectReason.loggedOut;
-    if (!loggedOut) console.log('Disconnected — reconnecting...');
-  }
-});
+Data is stored in SQLite locally, or in PostgreSQL when a `DATABASE_URL` is provided (this is automatic on Heroku, see below).
+
+---
+
+## Commands overview
+
+Use `.menu` for the full interactive command list, or `.help <command>` for details. The main categories:
+
+| Category | Examples |
+|---|---|
+| **General** | `.menu`, `.ping`, `.uptime`, `.script`, `.stalk`, `.fetch` |
+| **Group** | `.add`, `.kick`, `.promote`, `.demote`, `.warn`, `.antilink`, `.welcome` |
+| **Owner** | `.block`, `.ban`, `.broadcast`, `.powner`, `.join`, `.leave` |
+| **Settings** | `.mode`, `.language`, `.setprefix`, `.setwelcome`, `.addsudo` |
+| **Downloader** | `.ytmp3`, `.ytmp4`, `.tiktok`, `.igdl`, `.fbdl`, `.mediafire` |
+| **Editing & Logos** | `.brat`, `.trigger`, `.wanted`, `.wasted`, `.logos`, `.effects` |
+| **AI** | `.maloneai`, `.maloneagent`, `.remini`, `.imgedit` |
+| **Anime & Fun** | `.waifu`, `.neko`, `.roast`, `.meme`, `.fact`, `.game` |
+| **Search** | `.yts`, `.google`, `.wiki`, `.weather`, `.aisong` |
+| **Tools** | `.sticker`, `.qr`, `.translate`, `.fancy`, `.calc` |
+| **Dev** | `.eval`, `.getfunc`, `.getcmd`, `$` / `>` console shortcuts |
+
+The exact command set grows with updates — run `.menu` on your instance for the authoritative list.
+
+---
+
+## Deployment instructions
+
+### Heroku
+
+1. Fork the repository to your GitHub account.
+2. Create a new Heroku app and connect it to your fork (or use the Heroku "Deploy via app.json" flow).
+3. The included `app.json` provisions PostgreSQL automatically and sets the required buildpacks.
+4. Set the `SESSION` (and optionally `DEVICE`) config vars.
+5. Deploy and start. Updates can be pushed from the bot with `.update`.
+
+### VPS / panel (Pterodactyl, Docker-like environments)
+
+1. Install Node.js 22+ and clone the repository.
+2. Run `npm install` once; `npm start` runs the bot (`prestart` applies small compatibility patches to the Baileys library).
+3. For a persistent setup, run it under a process manager, for example:
+
+```bash
+npm install -g pm2
+pm2 start index.js --name malonex
+pm2 save
 ```
 
-</details>
+### Any other Node.js host
 
----
-
-## Safety notice
-
-> Using unofficial WhatsApp APIs may violate WhatsApp's Terms of Service. MaloneX is a self-hosted project. Use it responsibly.
-
-Best practices:
-
-- Use a secondary WhatsApp number, not your primary one
-- Enable two-step verification on your account
-- Avoid spamming commands or over-automating activity
-- Use private mode to reduce visibility and risk
+Any host that provides Node.js 22+, persistent storage (or a `SESSION` ID), and outbound internet access will work. Set `SESSION` through the host's environment-variable UI, then start the bot.
 
 ---
 
@@ -205,31 +239,56 @@ Best practices:
 
 | Problem | Solution |
 |---|---|
-| Session expired | Re-pair your WhatsApp via the pairing link |
-| Bot not responding | Check your server/hosting logs for errors |
-| Ban warning received | Reduce automation frequency and switch to private mode |
+| Session expired / logged out | Generate a fresh session ID on the [official pairing site](https://brian.pairsite.space/), set `SESSION`, and restart |
+| Bot not responding | Check the console/hosting logs; verify the bot account is not logged out |
+| Features error after an update | Run `.update` so the patched library matches the running version |
+| `npm start` fails on install | Confirm Node.js 22+ (`node -v`); older versions are not supported |
+| AI commands not working | Set `GROQ_API_KEY` (or `GROQ_API_KEYS`) in the environment |
+| Database errors on Heroku | Confirm the PostgreSQL addon is attached (`DATABASE_URL` config var) |
+| Ban warning from WhatsApp | Reduce automation, use private mode, consider a secondary number |
 
 ---
 
-## Disclaimer
+## Owner information
 
-> All features provided by MaloneX are strictly for **educational purposes only**.
-> The developer is not responsible for any misuse, account bans, or violations of WhatsApp's policies that may result from using this bot.
+| | |
+|---|---|
+| **Owner** | Brian Malone |
+| **Owner numbers** | +254 794 730 077 · +254 750 586 079 |
+| **Official pairing site** | <https://brian.pairsite.space/> |
+| **Repository** | <https://github.com/brianmalone63/MaloneX-> |
+
+Both owner numbers hold full owner privileges in **public and private mode**: they can run owner commands, manage settings, and control the bot regardless of the current mode. Owner accounts are additionally protected from moderation commands issued by other users.
 
 ---
 
-<div align="center">
+## Safety notice
 
-**MaloneX**
+> Using unofficial WhatsApp APIs (including Baileys-based bots) may violate WhatsApp's Terms of Service. Accounts can be banned. MaloneX is self-hosted software — you are responsible for how you use it.
 
-Simple • Powerful • Multi-Device WhatsApp Bot
+Recommended practices:
 
-*Built by MaloneX*
+- Use a secondary WhatsApp number, not your primary one
+- Enable two-step verification on your WhatsApp account
+- Avoid spamming commands or mass-messaging
+- Use private mode to limit who can control the bot
+
+---
+
+## Usage disclaimer
+
+> All features provided by MaloneX are strictly for **educational purposes only**. The developers are not responsible for any misuse, account bans, or violations of WhatsApp's policies that may result from using this bot.
+
+---
+
+## Credits and acknowledgements
+
+MaloneX is not claimed to be built from scratch. It is based on the work of the original authors and the open-source WhatsApp bot community:
+
+- **[Toxic-MD](https://github.com/xhclintohn/Toxic-MD)** by [xhclintohn](https://github.com/xhclintohn) — the base codebase of MaloneX. All core bot logic, command architecture and features originate from this project. Full credit to the original author.
+- **[Baileys](https://github.com/WhiskeySockets/Baileys)** — the WhatsApp Web API library powering the connection (pinned in `package.json` as a customized fork for MaloneX-specific features).
+- **[Hisoka-Morou](https://github.com/DikaArdnt/Hisoka-Morou)** by DikaArdnt — an earlier base project in this codebase's lineage.
+
+The upstream projects do not ship a license file; they are credited here in good faith. If you are an original author and want attribution changed or removed, open an issue on this repository.
 
 </div>
-
----
-
-## Credits
-
-MaloneX is a rebranded build based on **[Toxic-MD](https://github.com/xhclintohn/Toxic-MD)** by [xhclintohn](https://github.com/xhclintohn). All core bot logic, commands, architecture and features originate from that project — full credit to the original author.

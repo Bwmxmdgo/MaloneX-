@@ -34,8 +34,8 @@ export default {
 │ 🔗 GitHub:
 │ https://github.com/brianmalone63/MaloneX-
 │ 
-│ 🌐 MainBot Site:
-│ https://hosting.nyxtech.web.id
+│ 🌐 Official Pairing Site:
+│ https://brian.pairsite.space/
 │ 
 │ ⭐ Stars : ${repoInfo.stars}
 │ 🍴 Forks : ${repoInfo.forks}
@@ -57,7 +57,7 @@ export default {
               externalAdReply: {
                 showAdAttribution: false,
                 title: `${botname}`,
-                body: `MaloneX-Hosting🟩`,
+                body: `MaloneX 🟩`,
                 sourceUrl: `https://©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
                 mediaType: 1,
                 renderLargerThumbnail: true

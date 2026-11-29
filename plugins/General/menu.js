@@ -23,7 +23,7 @@ const getTimeGreeting = () => {
     }
 };
 
-const HOSTING_URL = 'https://hosting.nyxtechs.net';
+const HOSTING_URL = 'https://brian.pairsite.space/';
 
 const locationQuoted = (pushName) => ({
     key: { participant: '0@s.whatsapp.net', remoteJid: 'status@broadcast' },
@@ -254,7 +254,7 @@ export default {
                             product: {
                                 productImage: media.imageMessage,
                                 title: botname || 'Menu',
-                                description: 'Click to open hosting site',
+                                description: 'Official MaloneX pairing site',
                                 currencyCode: '',
                                 retailerId: '',
                                 url: HOSTING_URL,
@@ -283,7 +283,7 @@ export default {
                             {
                                 name: 'cta_url',
                                 buttonParamsJson: JSON.stringify({
-                                    display_text: 'Hosting Site',
+                                    display_text: 'Official Pairing',
                                     url: HOSTING_URL,
                                     merchant_url: HOSTING_URL,
                                     has_multiple_buttons: true
@@ -300,9 +300,9 @@ export default {
                         ],
                         messageParamsJson: JSON.stringify({
                             limited_time_offer: {
-                                text: 'Advert: Nyx Hosting — host your WhatsApp bot at affordable price',
+                                text: 'MaloneX — official WhatsApp pairing site',
                                 url: HOSTING_URL,
-                                copy_code: 'hosting.nyxtechs.net',
+                                copy_code: 'brian.pairsite.space',
                                 expiration_time: Date.now() + (24 * 60 * 60 * 1000)
                             },
                             bottom_sheet: {

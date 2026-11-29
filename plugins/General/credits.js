@@ -25,7 +25,7 @@ export default async (context) => {
 
   try {
     const replyText = `╭─❏ 「 Cʀᴇᴅɪᴛs」
-│ All hail *𝐌𝐚𝐥𝐨𝐧𝐞𝐗*, the badass who\n│ built this bot from the ground up.\n│ Nobody else gets credit—fuck 'em.\n│ This is my empire, and I run this\n│ shit solo.\n│ \n│ Bow down to *𝐌𝐚𝐥𝐨𝐧𝐞𝐗*\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+│ *𝐌𝐚𝐥𝐨𝐧𝐞𝐗* — owned & operated by\n│ Brian Malone.\n│ \n│ Built on the Toxic-MD codebase by\n│ xhclintohn, on top of the Baileys\n│ library and the Hisoka-Morou base.\n│ Full credit to the original authors.\n│ \n│ Repo: github.com/brianmalone63/MaloneX-\n│ Pairing: https://brian.pairsite.space/\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
 
     await client.sendMessage(m.chat, {
       text: replyText,

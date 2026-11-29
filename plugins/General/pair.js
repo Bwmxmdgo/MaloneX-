@@ -104,7 +104,7 @@ export default {
                     try {
                         await client.sendMessage(userJid, {
                             text: `╭─❏ 「 Sᴇssɪᴏɴ Cᴏɴɴᴇᴄᴛᴇᴅ」
-│ The long code above is your\n│ Session ID. Copy and store it\n│ safely, you'll need it to\n│ deploy your MaloneX bot!\n│ This ID does not expire.\n│ \n│ Repo: github.com/brianmalone63/MaloneX-\n│ Deploy: https://hosting.nyxtechs.net\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+│ The long code above is your\n│ Session ID. Copy and store it\n│ safely, you'll need it to\n│ deploy your MaloneX bot!\n│ This ID does not expire.\n│ \n│ Repo: github.com/brianmalone63/MaloneX-\n│ Official pairing: https://brian.pairsite.space/\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
                         }, quotedMsg ? { quoted: quotedMsg } : {});
                     } catch {}
 

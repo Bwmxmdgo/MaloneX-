@@ -1260,6 +1260,6 @@ export default async (client, m, chatUpdate, store) => {
         }
 
     } catch (e) {
-        console.log('toxic.js main error:', e.message);
+        console.log('MaloneX core error:', e.message);
     }
 };

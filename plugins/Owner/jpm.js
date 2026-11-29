@@ -83,7 +83,7 @@ export default {
       } catch {}
       if (!imgBuf?.length) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 JPM」\n│ Menu image missing (toxic.jpg).\n╰───────────────`);
+        return sendInteractive(client, m, `╭─❏ 「 JPM」\n│ Menu image missing.\n╰───────────────`);
       }
 
       const jpgthumb = await makeThumb(imgBuf);
