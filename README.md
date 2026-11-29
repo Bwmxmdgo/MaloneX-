@@ -1,118 +1,235 @@
-# MaloneX
+<div align="center">
 
-A WhatsApp bot that runs from a single session string. You get the session from your pairing site, paste it into one variable, deploy, and it stays connected: automatic reconnection, health monitoring and plain-language diagnostics are built in.
+# MaloneX — WhatsApp Bot
 
-## Get your session
+![Node.js](https://img.shields.io/badge/Node.js-20+-brightgreen?style=flat-square&logo=node.js)
+![Platform](https://img.shields.io/badge/Platform-WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white)
+![Multi-Device](https://img.shields.io/badge/Multi--Device-Supported-blue?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-orange?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)
+![Version](https://img.shields.io/badge/Version-1.2.29-blue?style=flat-square)
 
-1. Open [https://brian.pairsite.space](https://brian.pairsite.space) and pair your phone number.
-2. Copy the session string the site gives you.
-3. Paste it into the `SESSION` variable of your deployment and start the bot.
+**A fast WhatsApp multi-device bot for group control, automation, AI chat, media editing and fun commands.**
 
-A session string is a **password for the whole WhatsApp account**. Never share it, never paste it into a chat, never commit it to Git. If it ever leaks, open WhatsApp on your phone, go to Settings, Linked devices, and unlink the device called MaloneX; then get a fresh session and replace the variable.
+<img src="toxic.jpg" width="100%" />
 
-## Deploy on Heroku
+[![Changelog](https://img.shields.io/badge/Changelog-View%20all%20versions-blue?style=for-the-badge)](CHANGELOG.md)
 
-Click the button, log in, name the app, press Deploy app:
+</div>
 
-[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/brianmalone63/MaloneX-)
+---
 
-After the build finishes, open Settings, Reveal Config Vars, and add `SESSION` with your session string. The app restarts, connects, and `https://your-app-name.herokuapp.com` shows its state. Heroku needs a verified payment method; the smallest setup (basic dyno plus the Postgres addon) costs about 5 to 7 USD per month. Postgres is provisioned automatically by the button and `DATABASE_URL` is picked up on its own.
+MaloneX is a WhatsApp bot you run yourself. It manages groups, automates the boring stuff, protects your chats, and comes with a big set of utility and fun commands. It is built on [Toxic Baileys](https://github.com/xhclintohn/Baileys) — a fork of the Baileys WhatsApp Web API — so it stays connected without constant QR scanning.
 
-## Deploy on a panel server (Pterodactyl style)
+Every version and what changed in it lives in the [CHANGELOG](CHANGELOG.md).
 
-1. Upload the project files and set the startup command to `npm start` (or `node index.js`).
-2. The panel assigns a port through `SERVER_PORT`; the bot binds it automatically.
-3. Add the environment variables in the panel (at minimum `SESSION`).
-4. Session data is stored in `./data`; keep that folder inside the panel's persistent storage.
+<details>
+<summary>Read this README in your language</summary>
 
-## Deploy on Render
+This README is in English by default. Full translations live in the [`Langs/`](Langs) folder:
 
-1. New, Blueprint, and point it at the repository; `render.yaml` defines the service, a persistent disk for `./data`, and an auto-generated `ACCESS_KEY`.
-2. Add the `SESSION` environment variable in the dashboard and deploy.
+| Language | Link |
+|---|---|
+| Swahili | [Read the Swahili (Kiswahili) README](Langs/sw.md) |
+| Spanish | [Read the Spanish (Español) README](Langs/es.md) |
+| French | [Read the French (Français) README](Langs/fr.md) |
+| German | [Read the German (Deutsch) README](Langs/de.md) |
+| Portuguese | [Read the Portuguese (Português) README](Langs/pt.md) |
+| Arabic | [Read the Arabic (العربية) README](Langs/ar.md) |
+| Hindi | [Read the Hindi (हिन्दी) README](Langs/hi.md) |
+| Chinese | [Read the Chinese (中文) README](Langs/zh.md) |
+| Japanese | [Read the Japanese (日本語) README](Langs/ja.md) |
+| Korean | [Read the Korean (한국어) README](Langs/ko.md) |
+| Russian | [Read the Russian (Русский) README](Langs/ru.md) |
+| Turkish | [Read the Turkish (Türkçe) README](Langs/tr.md) |
+| Indonesian | [Read the Indonesian (Bahasa Indonesia) README](Langs/id.md) |
+| Hausa | [Read the Hausa README](Langs/ha.md) |
+| Yoruba | [Read the Yoruba (Yorùbá) README](Langs/yo.md) |
+| Amharic | [Read the Amharic (አማርኛ) README](Langs/am.md) |
 
-## Deploy on Railway
+Change the bot's reply language anytime with: `.language <code>` (owner only)
 
-1. New Project, Deploy from GitHub repo; `railway.json` sets the build and start commands.
-2. Add the `SESSION` variable in the service Variables and redeploy.
+</details>
 
-## Environment variables
+---
 
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `SESSION` | yes (or pair on the web page) | Session string from the pairing site. A password for the whole account: never share it. |
-| `OWNER_PHONE` | no | Extra owner number, digits only with country code. The linked account is always the first owner. |
-| `ACCESS_KEY` | recommended | Unlocks the built-in pairing page (`/api/pair`) and the admin overview (`/api/admin/overview`). Without it, both are disabled. |
-| `PREFIX` | no | Command prefix, default `.` |
-| `MODE` | no | `private` (default): strangers get no reply. `public`: strangers may use public commands. |
-| `PAIRING_SITE_URL` | no | Shown as the button on the start page. Default: the pairing site above. |
-| `SERVER_PORT` | no | Web port. Panel servers inject it; Heroku uses `PORT`. Default 3000. |
-| `SESSION_PREFIX` | no | Force the expected prefix of the session string, for example `MaloneX` for `MaloneX~eyJ...`. |
-| `PAIR_NUMBER` | no | Console pairing fallback: a phone number to pair at boot; the code is printed once to the server console. |
-| `DATABASE_URL` | no | Postgres connection string (added by the Heroku button). Without it, sessions are stored in `./data`. |
-| `DATA_DIR` | no | File storage folder, default `./data`. |
-| `TRUST_PROXY` | no | Trust `X-Forwarded-For` for rate limiting. Default: on for Heroku, off elsewhere. |
+## Why MaloneX?
 
-## Commands
+| Feature | Details |
+|---|---|
+| Multi-device support | No constant QR scanning required |
+| Fast and stable | Optimized for continuous uptime |
+| Easy deployment | Works on any hosting platform |
+| Beginner friendly | Simple setup, clear documentation |
+| Highly customizable | Flexible prefix, modes, settings and languages |
+| AI-powered | Auto AI chat with Groq/Llama |
+| Group protection | Anti-link, anti-badword, anti-group-status, anti-delete, view-once recovery and more |
+| Multi-language | 17 languages supported |
+| Auto reports | Daily group stats posted to group status |
 
-| Command | Who | What it does |
-| --- | --- | --- |
-| `.menu` (or `.commands`, `.help`) | everyone | Lists every command you are allowed to use |
-| `.ping` | everyone | Liveness check with message age and uptime |
-| `.uptime` | everyone | How long the bot has been running and its availability |
-| `.status` | owner | Health summary: availability, reconnects, failures, counters |
-| `.diagnose` | owner | Full diagnostics in plain language, with advice for the last disconnect |
-| `.restart` | owner | Clean disconnect and reconnect |
-| `.settings` | owner | Show all settings; `.settings <key> <value>` changes one |
-| `.autoview` | owner | Turn automatic status reading on or off |
-| `.autolike` | owner | Turn automatic status reactions on or off |
-| `.vv` | owner | Reply to a view-once photo, video or voice note to receive it |
+---
 
-## Automation safety
+## Deploy the bot
 
-Auto-view and auto-like are **off by default** and must be switched on deliberately with `.autoview on` or `.autolike on`. Automation on statuses carries a real ban risk: WhatsApp watches for robotic patterns, so the bot adds a random delay before every read (1 to 4 seconds) and every reaction (3 to 8 seconds), reacts with a single configurable emoji, never touches your own statuses, and never reacts more than 60 times per hour. Keep the defaults unless you accept that risk.
+**Step 1 — Fork the repository**
 
-## Session security
+[![Fork Repo](https://img.shields.io/badge/FORK%20REPOSITORY-brightgreen?style=for-the-badge&logo=github)](https://github.com/brianmalone63/MaloneX-/fork)
 
-- The session string and the stored credentials are equivalent to full access to the WhatsApp account. Treat them like a password.
-- The bot never prints the session value, never includes it in errors, and masks every phone number in logs and replies (`+254****678`).
-- The `SESSION` fingerprint is stored on first import; later boots always use the stored copy in `./data` or Postgres, because WhatsApp updates keys continually. Change the `SESSION` variable only when you want to re-import.
-- If a session leaks: WhatsApp, Settings, Linked devices, unlink MaloneX. Then pair again and replace the variable. Anyone holding the old string is locked out the moment you unlink.
+**Step 2 — Pair your WhatsApp**
+
+[![Pair WhatsApp](https://img.shields.io/badge/PAIR%20WHATSAPP-blue?style=for-the-badge&logo=whatsapp&logoColor=white)](https://fork.nyxtechs.net)
+
+**Step 3 — Deploy the bot**
+
+[![Deploy Bot](https://img.shields.io/badge/DEPLOY%20BOT-orange?style=for-the-badge&logo=rocket)](https://fork.nyxtechs.net)
+
+### Quick start
+
+1. Visit **https://nyxtechs.net/pairing**
+2. Open WhatsApp on your phone
+3. Go to **Settings → Linked Devices**
+4. Tap **Pair Device** and scan or enter the pairing code
+
+Then set your session ID:
+
+```env
+SESSION=YOUR_SESSION_ID
+```
+
+---
+
+## Features
+
+**Automation**
+
+- Auto read messages, auto view status, auto like status
+- Custom auto replies, auto AI chat (Groq/Llama), auto bio
+- Auto report (daily group stats)
+
+**Group protection and moderation**
+
+- Anti-link — blocks WhatsApp and external links
+- Anti-bad word — deletes/warns/kicks for a bad-word list, extensible per group
+- Anti-group status — deletes/warns/kicks non-admins who post a group status
+- Anti-bot — detects and removes known bot accounts
+- Anti-delete — retrieves deleted messages
+- View-once media recovery
+- Anti-status mention, anti-foreign, anti-demote and anti-promote
+- Welcome and goodbye messages (customizable images/text)
+- Auto warn and auto kick system
+
+**Useful tools**
+
+- Sticker maker (image / video / GIF), QR code generator
+- Media downloader (YouTube, TikTok, IG, FB, etc.) with automatic proxy fallback
+- Profile and group info commands, CDN upload
+- Language switcher (17 languages)
+
+**Fun commands**
+
+- Random memes, quotes and facts, mini games
+- Sports: live scores, fixtures, results and league tables (EPL, La Liga, KPL, NBA and more)
+- AI-style chat commands, media editing (brat, trigger, wanted, wasted, etc.)
+
+**System controls**
+
+- Public / private mode toggle, bot ping and status check
+- Restart bot command, menu and help commands
+- Time-based greetings, multi-platform update support
+- Compact SQLite sessions — one small database file instead of thousands of JSON files
+
+---
+
+## For developers
+
+MaloneX runs on [Toxic Baileys](https://github.com/xhclintohn/Baileys). If you want to build your own bot on the same library, here is the connection setup it uses — the same style as the [Toxic Pairing](https://github.com/xdxhclinton3/Toxic-Pairing-XD) site.
+
+<details>
+<summary>Connection example (pairing code)</summary>
+
+```js
+import makeWASocket, {
+  useMultiFileAuthState,
+  Browsers,
+  makeCacheableSignalKeyStore,
+  DisconnectReason,
+} from '@whiskeysockets/baileys';
+import pino from 'pino';
+
+const { state, saveCreds } = await useMultiFileAuthState('session');
+
+const sock = makeWASocket({
+  auth: {
+    creds: state.creds,
+    keys: makeCacheableSignalKeyStore(state.keys, pino({ level: 'silent' })),
+  },
+  logger: pino({ level: 'silent' }),
+  browser: Browsers.android('Chrome'),
+  syncFullHistory: false,
+  markOnlineOnConnect: false,
+});
+
+sock.ev.on('creds.update', saveCreds);
+
+sock.ev.on('connection.update', async ({ connection, lastDisconnect, qr }) => {
+  if (qr && !state.creds.registered) {
+    const code = await sock.requestPairingCode('2547XXXXXXXX');
+    console.log('Pairing code:', code);
+  }
+  if (connection === 'open') console.log('Connected');
+  if (connection === 'close') {
+    const loggedOut = lastDisconnect?.error?.output?.statusCode === DisconnectReason.loggedOut;
+    if (!loggedOut) console.log('Disconnected — reconnecting...');
+  }
+});
+```
+
+</details>
+
+---
+
+## Safety notice
+
+> Using unofficial WhatsApp APIs may violate WhatsApp's Terms of Service. MaloneX is a self-hosted project. Use it responsibly.
+
+Best practices:
+
+- Use a secondary WhatsApp number, not your primary one
+- Enable two-step verification on your account
+- Avoid spamming commands or over-automating activity
+- Use private mode to reduce visibility and risk
+
+---
 
 ## Troubleshooting
 
-**"no encryption" or SSL error from Postgres.** Heroku requires TLS on Postgres. This bot already sets `ssl: { rejectUnauthorized: false }` on every non-local connection. If you see this error, you are usually pointing `DATABASE_URL` at a proxy or a wrapper that strips TLS; use the real Heroku credentials.
+| Problem | Solution |
+|---|---|
+| Session expired | Re-pair your WhatsApp via the pairing link |
+| Bot not responding | Check your server/hosting logs for errors |
+| Ban warning received | Reduce automation frequency and switch to private mode |
 
-**The bot says the Node version is wrong.** The project pins Node 22 (`engines.node` is `22.x`). Heroku honors that pin. On a panel server, select Node 22 in the startup image; very old images (Node 16 or 18) fail with engine warnings and may crash on modern syntax.
+---
 
-**"This session is running somewhere else" (disconnect 440).** The same session string is in use by two deployments. Stop the duplicate (another dyno, container or panel server), then restart this one. Credentials are kept, so nothing needs re-pairing.
+## Disclaimer
 
-**"logged out" (disconnect 401).** WhatsApp invalidated the session (phone renumbered, account re-registered, or the device was unlinked). The bot wipes the stored credentials and stops. Get a fresh session from the pairing site and update `SESSION`.
+> All features provided by MaloneX are strictly for **educational purposes only**.
+> The developer is not responsible for any misuse, account bans, or violations of WhatsApp's policies that may result from using this bot.
 
-**The bot starts but says "No session yet".** No `SESSION` variable and no stored session. The web page shows exactly what to do, or set `ACCESS_KEY` and pair directly on the page, or set `PAIR_NUMBER` and read the code from the server console.
+---
 
-## Adding a command
+<div align="center">
 
-Create `src/plugins/<name>.js`:
+**MaloneX**
 
-```js
-export default {
-  name: 'hello',
-  aliases: ['hi'],
-  description: 'Say hello',
-  category: 'general',
-  access: 'public',
-  async run(ctx) {
-    await ctx.reply(`Hello. Uptime: ${ctx.session.uptimeSeconds()}s.`);
-  }
-};
-```
+Simple • Powerful • Multi-Device WhatsApp Bot
 
-`access` is `public` or `owner`; `ctx.reply` sends text or a media object back to the current chat; `ctx.args` holds the words after the command. Duplicate names or aliases fail loudly at boot, so conflicts cannot hide. Plugins may also export `hook: 'message'` plus `runHook(ctx)` to observe every message, including statuses.
+*Built by MaloneX*
 
-## Tests
+</div>
 
-```bash
-npm test
-```
+---
 
-The suite (100 tests) covers formatting, phone masking, disconnect classification and backoff, health maths, command permissions, web security (access key, rate limits, spoofed proxy headers, body limits), settings persistence in both storage backends, hooks, automation limits, view-once handling, every session-string format, and a fake-Baileys state machine that walks the bot through pairing, restarts, 401 wipes, duplicate 440 stops, three consecutive failures and shutdown. No test needs network access or a real account.
+## Credits
+
+MaloneX is a rebranded build based on **[Toxic-MD](https://github.com/xhclintohn/Toxic-MD)** by [xhclintohn](https://github.com/xhclintohn). All core bot logic, commands, architecture and features originate from that project — full credit to the original author.
