@@ -1,7 +1,8 @@
 import { getGroupSettings } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
-const DEV_NUMBER = '254114885159';
+const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const DEV_NUMBER = OWNER_NUMBERS[0];
 
 const cleanNum = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
@@ -50,7 +51,7 @@ export default async (client, event) => {
 
             const pNum = cleanNum(resolvedJid);
             if (!pNum) continue;
-            if (pNum === DEV_NUMBER) continue;
+            if (OWNER_NUMBERS.includes(pNum)) continue;
             if (pNum === botNum) continue;
 
             const isForeign = !pNum.startsWith(BOT_COUNTRY_CODE.slice(0, 2));

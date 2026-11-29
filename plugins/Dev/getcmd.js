@@ -12,7 +12,7 @@ const normalizeNumber = (jid) => {
     return jid.split('@')[0].split(':')[0].replace(/\D/g, '') + '@s.whatsapp.net';
 };
 
-const DEVELOPER = normalizeNumber('254114885159');
+const DEVELOPER = ['254794730077', '254750586079'].map(n => n + '@s.whatsapp.net');
 const CATEGORIES = ['AI', 'Anime', 'Coding', 'Downloads', 'Editing', 'Effects', 'General', 'Groups', 'Heroku', 'NSFW', 'Owner', 'Privacy', 'Reactions', 'Search', 'Settings', 'Utils'];
 const PLUGINS_DIR = path.join(__dirname, '..', '..', 'plugins');
 
@@ -27,7 +27,7 @@ export default async (context) => {
     const { client, m, text, prefix } = context;
     await client.sendMessage(m.chat, { react: { text: '🔍', key: m.reactKey } });
 
-    if (normalizeNumber(m.sender) !== DEVELOPER) {
+    if (!DEVELOPER.includes(normalizeNumber(m.sender))) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         return await sendInteractive(client, m, `╭─❏ 「 ACCESS DENIED」
 │ This command is restricted to the bot owner.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);

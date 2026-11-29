@@ -1,6 +1,7 @@
 import { pickActionableJid, primeGroupUsernames } from '../../lib/usernameResolver.js';
 
-const DEV_NUMBER = '254114885159';
+const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const DEV_NUMBER = OWNER_NUMBERS[0];
 const BATCH_SIZE = 30;
 const BATCH_DELAY = 600;
 
@@ -53,7 +54,7 @@ export default {
         const botNum = digits(client.user?.id);
         const botLid = digits(client.user?.lid);
         const senderNum = digits(m.sender);
-        const skip = new Set([botNum, botLid, senderNum, DEV_NUMBER].filter(Boolean));
+        const skip = new Set([botNum, botLid, senderNum, ...OWNER_NUMBERS].filter(Boolean));
 
         const targets = [];
         const seen = new Set();

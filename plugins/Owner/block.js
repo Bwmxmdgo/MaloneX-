@@ -2,7 +2,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { resolveTargetJid } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const DEV_NUMBER = '254114885159';
+const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const DEV_NUMBER = OWNER_NUMBERS[0];
 
 export default async (context) => {
     await ownerMiddleware(context, async () => {
@@ -47,7 +48,7 @@ export default async (context) => {
 
         const _targetNum = blockJid.split('@')[0].replace(/\D/g, '');
         const _botNum = (client.user.id.split(':')[0].split('@')[0].replace(/\D/g, ''));
-        if (_targetNum === DEV_NUMBER || _targetNum === _botNum) {
+        if (OWNER_NUMBERS.includes(_targetNum) || _targetNum === _botNum) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `╭─❏ 「 BLOCK 」
 │ That command cannot be used on the dev or the bot.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);

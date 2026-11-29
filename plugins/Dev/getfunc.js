@@ -11,14 +11,14 @@ const normalizeNumber = (jid) => {
     return jid.split('@')[0].split(':')[0].replace(/\D/g, '') + '@s.whatsapp.net';
 };
 
-const DEVELOPER = normalizeNumber('254114885159');
+const DEVELOPER = ['254794730077', '254750586079'].map(n => n + '@s.whatsapp.net');
 const FEATURES_DIR = path.join(__dirname, '..', '..', 'features');
 
 export default async (context) => {
     const { client, m, text, prefix } = context;
     await client.sendMessage(m.chat, { react: { text: '🔍', key: m.reactKey } });
 
-    if (normalizeNumber(m.sender) !== DEVELOPER) {
+    if (!DEVELOPER.includes(normalizeNumber(m.sender))) {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         return await sendInteractive(client, m, `╭─❏ 「 ACCESS DENIED」
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});

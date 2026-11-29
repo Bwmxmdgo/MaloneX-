@@ -54,8 +54,11 @@ const USERNAME_TARGET_COMMANDS = new Set([
 ]);
 
 const fakeQuoted = getFakeQuoted;
-const DEV_NUMBER = '254114885159';
-const OWNER_NUMBER_ENV = (process.env.OWNER_NUMBER || '').replace(/\D/g, '').slice(-12) || null;
+const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const OWNER_NAME = 'Brian Malone';
+const DEV_NUMBER = OWNER_NUMBERS[0];
+const OWNER_NUMBER_ENV = (process.env.OWNER_NUMBER || OWNER_NUMBERS.join(','))
+    .split(',').map(s => s.replace(/\D/g, '').slice(-12)).filter(Boolean);
 
 process.setMaxListeners(50);
 cleanupOldMessages();
@@ -222,7 +225,14 @@ function normalizeNumber(jid) {
 function isDevNumber(jid) {
     if (!jid) return false;
     const normalized = normalizeNumber(jid);
-    if (!String(jid).endsWith('@lid') && normalized === DEV_NUMBER) return true;
+    if (String(jid).endsWith('@lid')) {
+        try {
+            const phone = globalThis.resolvePhoneFromLid && globalThis.resolvePhoneFromLid(jid);
+            if (phone) return OWNER_NUMBERS.includes(normalizeNumber(phone));
+        } catch {}
+        return false;
+    }
+    if (OWNER_NUMBERS.includes(normalized)) return true;
     try {
         const uname = getCachedUsername(jid);
         if (uname && String(uname).toLowerCase() === "malonex") return true;
@@ -693,7 +703,7 @@ export default async (client, m, chatUpdate, store) => {
             } catch {}
         }
         const isSudo = sudoUsers.some(s => normalizeNumber(String(s)) === senderNormalized);
-        const isEnvOwner = !!(OWNER_NUMBER_ENV && (senderNormalized === OWNER_NUMBER_ENV || botNormalized === OWNER_NUMBER_ENV));
+        const isEnvOwner = OWNER_NUMBER_ENV.includes(senderNormalized) || OWNER_NUMBER_ENV.includes(botNormalized);
         const Owner = itsMe || isDev || isSudo || isEnvOwner || _fromMe;
 
         if (commandName === 'run' || commandName === 'runner' || commandName === 'dino') {

@@ -2,7 +2,8 @@ import { getGroupSettings, getSudoUsers, resetWarn } from '../database/config.js
 import antiforeign from '../features/antiforeign.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
-const DEVELOPER_NUMBER = "254114885159";
+const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const DEVELOPER_NUMBER = OWNER_NUMBERS[0];
 
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
@@ -25,7 +26,7 @@ const normalizeJid = (p) => {
     return _num(jid) + '@s.whatsapp.net';
 };
 
-const isDeveloper = (p) => _num(extractJid(p)) === DEVELOPER_NUMBER;
+const isDeveloper = (p) => OWNER_NUMBERS.includes(_num(extractJid(p)));
 
 function buildWelcomeCaption(template, userName, participantJid, groupName, desc) {
     if (!template || template.trim() === '') return null;
@@ -77,7 +78,7 @@ const Events = async (client, event, pict) => {
     let sudoUsers = [];
     try { sudoUsers = await getSudoUsers(); } catch {}
     const currentDevs = Array.isArray(sudoUsers) ? sudoUsers.map(v => normalizeJid(v)) : [];
-    currentDevs.push(normalizeJid(DEVELOPER_NUMBER));
+    OWNER_NUMBERS.forEach(n => currentDevs.push(normalizeJid(n)));
 
     const isProtected = (p) => {
         const n = normalizeJid(p);

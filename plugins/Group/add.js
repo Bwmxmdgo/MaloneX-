@@ -10,7 +10,7 @@ export default async (context) => {
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Provide number to be added.\n│ Format: add 254114885159\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Provide number to be added.\n│ Format: add 254794730077\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
 
         const _participants = participants.map((user) => user.id.split(':')[0] + '@s.whatsapp.net');

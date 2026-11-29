@@ -1,4 +1,5 @@
-const DEV_NUMBER = '254114885159';
+const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const DEV_NUMBER = OWNER_NUMBERS[0];
 
 const normalizeNumber = (jid) => {
     if (!jid) return '';
@@ -7,7 +8,7 @@ const normalizeNumber = (jid) => {
 
 const middleware = async (context, next) => {
     const { m, isBotAdmin, client } = context;
-    const isDev = normalizeNumber(m.sender) === normalizeNumber(DEV_NUMBER);
+    const isDev = OWNER_NUMBERS.includes(normalizeNumber(m.sender).split('@')[0]);
 
     if (!m.isGroup) {
         return m.reply(`╭─❏ 「 Gʀᴏᴜᴘ Oɴʟʏ」

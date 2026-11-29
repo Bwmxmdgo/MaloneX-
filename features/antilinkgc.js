@@ -1,7 +1,8 @@
 import { getGroupSettings, addWarn, resetWarn, getWarnLimit } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
-const DEV_NUMBER = '254114885159';
+const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const DEV_NUMBER = OWNER_NUMBERS[0];
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 const _pNum = (p) => {
     const phone = p.phoneNumber || p.phone_number || '';
@@ -10,7 +11,7 @@ const _pNum = (p) => {
     if (base && !base.endsWith('@lid')) return _num(base);
     return _num(p.lid || base);
 };
-const isDevJid = (jid) => _num(jid) === DEV_NUMBER;
+const isDevJid = (jid) => OWNER_NUMBERS.includes(_num(jid));
 const fmt = (msg) => `╭─❏ 「 ANTILINKGC 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
 
 const WA_LINK_RE = /(?:https?:\/\/)?(?:www\.)?(?:chat\.whatsapp\.com\/[A-Za-z0-9]+|whatsapp\.com\/channel\/[A-Za-z0-9_-]+)/i;

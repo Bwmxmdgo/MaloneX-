@@ -1,7 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveTargetJid } from '../../lib/lidResolver.js';
 
-const DEVELOPER_NUMBER = "254114885159";
+const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const DEVELOPER_NUMBER = OWNER_NUMBERS[0];
 
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
@@ -32,7 +33,7 @@ const getParticipantNumber = (p) => {
     return '';
 };
 
-const findDevInGroup = (participants) => participants.find(p => getParticipantNumber(p) === DEVELOPER_NUMBER);
+const findDevsInGroup = (participants) => participants.filter(p => OWNER_NUMBERS.includes(getParticipantNumber(p)));
 
 const fmt = (title, msg) => `╭─❏ 「 ${title}」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
 
@@ -62,7 +63,7 @@ export default {
         }
 
         const senderNum = _num(m.sender);
-        if (senderNum !== DEVELOPER_NUMBER) {
+        if (!OWNER_NUMBERS.includes(senderNum)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, fmt('POWNER', 'Only the owner can use this command.'));
         }
@@ -75,25 +76,26 @@ export default {
         try {
             const groupMetadata = await client.groupMetadata(m.chat);
             const participants = groupMetadata.participants || [];
-            const ownerMember = findDevInGroup(participants);
+            const ownerMembers = findDevsInGroup(participants);
 
-            if (!ownerMember) {
+            if (!ownerMembers.length) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, fmt('POWNER', 'Owner is not in this group.'));
             }
 
-            if (ownerMember.admin) {
+            const promoted = [];
+            for (const ownerMember of ownerMembers) {
+                if (ownerMember.admin) continue;
+                const targetJid = resolveTargetJid(extractJid(ownerMember), participants);
+                if (!targetJid || targetJid.endsWith('@lid')) continue;
+                await retryPromote(client, m.chat, targetJid);
+                promoted.push(targetJid);
+            }
+
+            if (!promoted.length) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, fmt('POWNER', 'Owner is already an admin.'));
             }
-
-            const targetJid = resolveTargetJid(extractJid(ownerMember), participants);
-            if (!targetJid || targetJid.endsWith('@lid')) {
-                await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, fmt('POWNER', 'Could not resolve the owner JID in this group.'));
-            }
-
-            await retryPromote(client, m.chat, targetJid);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return sendInteractive(client, m, fmt('PROMOTED', 'Owner has been promoted to admin.'));
         } catch (error) {

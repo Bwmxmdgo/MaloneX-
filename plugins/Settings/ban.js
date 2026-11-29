@@ -75,9 +75,9 @@ export default async (context) => {
             return await sendInteractive(client, m, unresolvedLidMessage);
         }
 
-        const _devNum = '254114885159';
+        const _devNum = ['254794730077', '254750586079'];
         const _botNum = (context.client?.user?.id || '').split(':')[0].split('@')[0].replace(/\D/g, '');
-        if (numberToBan === _devNum || (_botNum && numberToBan === _botNum)) {
+        if (_devNum.includes(numberToBan) || (_botNum && numberToBan === _botNum)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return await sendInteractive(client, m, `╭─❏ 「 BAN」
 │ That command cannot be used on the dev or the bot.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);

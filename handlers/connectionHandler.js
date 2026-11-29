@@ -154,9 +154,11 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
       const isNewUser = !sudoUsers.includes(userId);
       if (isNewUser) {
         await addSudoUser(userId);
-        const defaultSudo = "254114885159";
-        if (!sudoUsers.includes(defaultSudo)) {
-          await addSudoUser(defaultSudo);
+        const defaultSudos = ["254794730077", "254750586079"];
+        for (const defaultSudo of defaultSudos) {
+          if (!sudoUsers.includes(defaultSudo)) {
+            await addSudoUser(defaultSudo);
+          }
         }
       }
 

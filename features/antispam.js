@@ -1,7 +1,8 @@
 import { getGroupSettings, addWarn, resetWarn, getWarnLimit, banUser } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
-const DEV_NUMBER = '254114885159';
+const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const DEV_NUMBER = OWNER_NUMBERS[0];
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 const _pNum = (p) => {
     const phone = p.phoneNumber || p.phone_number || '';
@@ -75,7 +76,7 @@ export default async (client, m) => {
     try {
         if (!m || !m.chat || !m.chat.endsWith('@g.us')) return;
         if (m.key?.fromMe) return;
-        if (_num(m.sender) === DEV_NUMBER) return;
+        if (OWNER_NUMBERS.includes(_num(m.sender))) return;
 
         const gs = await getGroupSettings(m.chat);
         const mode = gs?.antispam || 'off';
@@ -124,7 +125,7 @@ export default async (client, m) => {
         const isBotAdmin = meta.participants.some(p => _pNum(p) === botNum && (p.admin === 'admin' || p.admin === 'superadmin'));
 
         if (isAdmin) return;
-        if (sNum === botNum || sNum === DEV_NUMBER) return;
+        if (sNum === botNum || OWNER_NUMBERS.includes(sNum)) return;
 
         // Always ban from bot when spam detected (while antispam is on)
         try {

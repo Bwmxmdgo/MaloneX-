@@ -1,11 +1,12 @@
 import { getGroupSettings } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
-const DEV_NUMBER = '254114885159';
+const OWNER_NUMBERS = ['254794730077', '254750586079'];
+const DEV_NUMBER = OWNER_NUMBERS[0];
 
 const isDevJid = (jid) => {
     if (!jid) return false;
-    return jid.split('@')[0].split(':')[0].replace(/\D/g, '') === DEV_NUMBER;
+    return OWNER_NUMBERS.includes(jid.split('@')[0].split(':')[0].replace(/\D/g, ''));
 };
 
 export default async (client, m, isBotAdmin, itsMe, isAdmin, Owner, body) => {
