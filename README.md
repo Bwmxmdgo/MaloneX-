@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="toxic.jpg" width="100%" alt="MaloneX" />
+<img src="Malone.jpg" width="100%" alt="MaloneX" />
 
 # MaloneX — WhatsApp Bot
 
@@ -280,7 +280,12 @@ Recommended practices:
 > All features provided by MaloneX are strictly for **educational purposes only**. The developers are not responsible for any misuse, account bans, or violations of WhatsApp's policies that may result from using this bot.
 
 
-/WhiskeySockets/Baileys)** — the WhatsApp Web API library powering the connection (pinned in `package.json` as a customized fork for MaloneX-specific features).
+## Credits and acknowledgements
+
+MaloneX is not claimed to be built from scratch. It is based on the work of the original authors and the open-source WhatsApp bot community:
+
+- **[Toxic-MD](https://github.com/xhclintohn/Toxic-MD)** by [xhclintohn](https://github.com/xhclintohn) — the base codebase of MaloneX. All core bot logic, command architecture and features originate from this project. Full credit to the original author.
+- **[Baileys](https://github.com/WhiskeySockets/Baileys)** — the WhatsApp Web API library powering the connection (pinned in `package.json` as a customized fork for MaloneX-specific features).
 - **[Hisoka-Morou](https://github.com/DikaArdnt/Hisoka-Morou)** by DikaArdnt — an earlier base project in this codebase's lineage.
 
 The upstream projects do not ship a license file; they are credited here in good faith. If you are an original author and want attribution changed or removed, open an issue on this repository.

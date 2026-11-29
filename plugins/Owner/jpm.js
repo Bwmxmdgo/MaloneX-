@@ -7,7 +7,7 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const MENU_IMG = path.resolve(__dirname, '../../toxic.jpg');
+const MENU_IMG = path.resolve(__dirname, '../../Malone.jpg');
 
 async function makeThumb(buf) {
   if (!buf?.length) return null;

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.31
+
+- **Deployment compatibility fix (hosting panels)** — session IDs with a name prefix (e.g. `MaloneX~…`) now load correctly. Node's base64 decoder silently consumed the prefix characters and corrupted the session data, so the bot requested a new WhatsApp pairing on every start despite a configured `SESSION`. Accidental spaces/line breaks in pasted session IDs are ignored too.
+- Startup logs now state the session source and format, whether a registered session was loaded, and — when pairing is requested — whether `SESSION` was missing or rejected. Session content is never logged.
+- Completed the `toxic.js` → `src/MaloneX.js` and `toxic.jpg` → `Malone.jpg` renames (import and image references updated, stray root copy of the module removed).
+- railway.json now provisions Node.js 22, matching the `engines` requirement (>=22).
+
 ## 1.2.30
 
 - **MaloneX branding finalized** — the bot logo is now a MaloneX emblem, and menus, owner info, credits and repository links consistently present MaloneX.

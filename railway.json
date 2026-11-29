@@ -6,7 +6,7 @@
       "providers": ["nodejs"],
       "phases": {
         "setup": {
-          "nixPkgs": ["nodejs-18_x", "ffmpeg"]
+          "nixPkgs": ["nodejs-22_x", "ffmpeg"]
         }
       }
     }

@@ -106,7 +106,7 @@ import { DateTime } from 'luxon';
 import { commands, totalCommands, commandsReady } from './handlers/commandHandler.js';
 import groupEvents from './handlers/eventHandler.js';
 import connectionHandler from './handlers/connectionHandler.js';
-import toxic from './src/toxic.js';
+import toxic from './src/MaloneX.js';
 import antibot from './features/antibot.js';
 import './features/cleanup.js';
 import ffmpegInstaller from '@ffmpeg-installer/ffmpeg';
@@ -583,6 +583,7 @@ async function startToxic() {
         console.log('⚠️ [VERSION] Failed to fetch Baileys version, using fallback:', version.join('.'));
     }
     const { saveCreds, state } = await useSqliteAuthState(sessionName, { migrateFromFolder: sessionName });
+    try { console.log('🔐 Session state: ' + (state?.creds?.registered ? 'registered session available ✅' : 'no registered session yet (new setup, or the SESSION value was rejected — see session loader messages above)')); } catch {}
 
     if (state && state.creds) {
       if (!state.creds.myAppStateKeyId) {
@@ -687,7 +688,10 @@ async function startToxic() {
     });
 
     if (!fs.existsSync(path.join(sessionName, 'creds.json'))) {
-      console.log('📱 No session found, requesting pairing code...');
+      const _envSession = (process.env.SESSION || '').trim();
+      console.log(!_envSession
+        ? '📱 No SESSION configured — set the SESSION environment variable in your hosting panel (the session ID from the pairing site) and restart, or use the pairing code below. Requesting pairing code...'
+        : '📱 SESSION is set but no valid session was written to disk — the session ID was rejected (see the session loader messages above). Requesting pairing code...');
       setTimeout(async () => {
         try {
           const code = await client.requestPairingCode(DEV_NUMBER);

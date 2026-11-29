@@ -47,7 +47,7 @@ async function authenticationn() {
         }
 
         if (!sessionData || sessionData === 'zokk') {
-            console.log('⚠️ No session detected! — set SESSION env or paste your session ID in session.json (this message only shows up in the server/host logs, not in WhatsApp — check your hosting dashboard console, not your chats)');
+            console.log('⚠️ No session detected! — set the SESSION environment variable in your hosting panel (the session ID from the pairing site), or paste your session ID in session.json. This message only shows up in the server/host logs, not in WhatsApp.');
             return;
         }
 
@@ -56,7 +56,13 @@ async function authenticationn() {
             return;
         }
 
-        const retrievalMatch = String(sessionData).trim().match(/^https?:\/\/[^\/\s]+\/session\/([0-9a-f]{24})$/i);
+        const _trimmed0 = String(sessionData).trim();
+        const _fmt = /^https?:\/\//i.test(_trimmed0) ? 'session link'
+            : _trimmed0.startsWith('{') ? 'raw JSON bundle'
+            : 'base64 session ID';
+        console.log(`🔐 Session detected (${_fmt}, ${_trimmed0.length} chars) — loading...`);
+
+        const retrievalMatch = _trimmed0.match(/^https?:\/\/[^\/\s]+\/session\/([0-9a-f]{24})$/i);
         if (retrievalMatch) {
             try {
                 const controller = new AbortController();
@@ -78,19 +84,35 @@ async function authenticationn() {
         let parsed;
         try {
             const trimmed = String(sessionData).trim();
-            if (trimmed.startsWith('{')) {
-                decodedText = trimmed;
-            } else {
-                const raw = Buffer.from(trimmed, 'base64');
+            // whitespace (accidental line breaks/spaces when pasting) is never valid
+            const compact = trimmed.startsWith('{') ? trimmed : trimmed.replace(/\s+/g, '');
+            const attemptDecode = (value) => {
+                if (value.startsWith('{')) return value;
+                const raw = Buffer.from(value, 'base64');
                 try {
-                    decodedText = zlib.gunzipSync(raw).toString('utf8');
+                    return zlib.gunzipSync(raw).toString('utf8');
                 } catch {
-                    decodedText = raw.toString('utf8');
+                    return raw.toString('utf8');
+                }
+            };
+            try {
+                decodedText = attemptDecode(compact);
+                parsed = JSON.parse(decodedText);
+            } catch {
+                // some pairing services prefix the id (e.g. MaloneX~<base64>).
+                // Node's base64 decoder silently consumes the prefix characters,
+                // corrupting the data — retry with everything before the first ~ removed.
+                const tilde = compact.indexOf('~');
+                if (tilde > 0 && compact.length - tilde - 1 >= 50) {
+                    decodedText = attemptDecode(compact.slice(tilde + 1));
+                    parsed = JSON.parse(decodedText);
+                } else {
+                    throw new Error('not valid base64 JSON');
                 }
             }
-            parsed = JSON.parse(decodedText);
         } catch {
             console.log('❌ Wrong session! — session data is corrupted or not valid base64 JSON');
+            console.log('   Check the SESSION value in your hosting panel: paste the session ID exactly as you received it (no extra spaces or line breaks), or pair again for a fresh one.');
             return;
         }
 
