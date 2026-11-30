@@ -25,6 +25,6 @@ export default async (context) => {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     console.error("Support command error:", error);
     await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Failed to send support links.\n│ Try again, you impatient fool.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Failed to send support links.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
   }
 };

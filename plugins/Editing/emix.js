@@ -18,7 +18,7 @@ if (!text) {
 
   if (emojis.length !== 2) {
     sendInteractive(client, m, `╭─❏ 「 EMIX」
-│ Specify the emojis and separate\n│ with '+', you dense fool.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Specify the emojis and separate\n│ them with '+'.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     return;
   }
 
@@ -45,7 +45,7 @@ if (!text) {
 
     } else {
       sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Unable to create emoji mix.\n│ Your emoji combo is trash.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Unable to create emoji mix.\n│ Invalid emoji combination.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }
   } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

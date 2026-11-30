@@ -3,12 +3,12 @@ export default async (context, next) => {
 
     if (!m.isGroup) {
         return m.reply(`╭─❏ 「 Gʀᴏᴜᴘ Oɴʟʏ」
-│ This command only works in groups!\n│ Private chat? For this? Pathetic.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ This command only works in groups!\n│ Use it in a group chat.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }
 
     if (!isBotAdmin) {
         return m.reply(`╭─❏ 「 Aᴅᴍɪɴ Rᴇϙᴜɪʀᴇᴅ」
-│ I need admin rights to get the group link!\n│ Make me admin or watch me do nothing.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ I need admin rights to get the group link!\n│ Make me admin first.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }
 
     await next();

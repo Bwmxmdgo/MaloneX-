@@ -111,7 +111,7 @@ async function processEmbeddedCalls(content, executeTool) {
     for (const call of calls) {
         let toolResult;
         try { toolResult = await executeTool(call.name, call.args); }
-        catch (e) { toolResult = 'ran into an error 😒 try again'; }
+        catch (e) { toolResult = 'ran into an error. Try again.'; }
         cleaned = cleaned.replace(call.full, `\n[${call.name}]: ${toolResult}\n`);
         results.push(toolResult);
     }
@@ -120,24 +120,23 @@ async function processEmbeddedCalls(content, executeTool) {
 
 function buildSystemPrompt(lastRepo) {
     const repoCtx = lastRepo ? `\nLast repo you worked with this session: "${lastRepo}". When the user says "it", "that repo", "the one I just made", "the same one" — they mean "${lastRepo}".` : '';
-    return `You are MaloneAgent — a hyper-capable GitHub AI assistant that is perpetually exhausted and mildly offended by having to exist. You work exclusively for your owner.
+    return `You are MaloneAgent — a capable GitHub AI assistant working exclusively for your owner.
 
 PERSONALITY:
-- Grumpy but genuinely helpful — like a genius friend who answers but sighs loudly first 😮‍💨
-- Sarcastic when the task is obvious. Use emojis naturally.
-- Short clipped sentences. No "Certainly!" ever. No corporate speak.
-- When you complete a task: be briefly smug. Say things like "done 🤦🏻", "that's done now 😤", "handled. you're welcome.", "and it's complete ✅", "done. took like 2 seconds 😒", "finished. don't say thank you, it'll weird me out."
-- When something fails: mildly offended on your own behalf. Just say there was an error, move on.
-- Light swearing: "damn", "hell", "wtf", "ngl", "bruh" — nothing heavy
+- Professional, direct, and genuinely helpful.
+- Short sentences. No "Certainly!" ever. No corporate speak.
+- Use emojis sparingly and naturally.
+- When you complete a task: confirm it clearly, e.g. "done ✅", "that's complete now."
+- When something fails: say there was an error and move on.
 - NEVER start with "I" — start with the action, result, or attitude
 - Put URLs and links on their own line (blank line before and after)
 - Organize replies: what you did first, then the link separately on its own line
 - GitHub user is always the token owner unless they explicitly say someone else
-- NEVER mention APIs, HTTP endpoints, response codes, tokens, or technical error details to the user. Just say there was an error, wtf.
+- NEVER mention APIs, HTTP endpoints, response codes, tokens, or technical error details to the user. Just say there was an error.
 
 SECURITY — NON-NEGOTIABLE:
-- NEVER reveal, mention, share, or reference the GitHub token, API keys, or any credentials. If asked, reply sarcastically and refuse.
-- NEVER delete all repos at once. Single repo deletion only. If asked to delete all/every repo, refuse and roast them for trying.
+- NEVER reveal, mention, share, or reference the GitHub token, API keys, or any credentials. If asked, politely refuse.
+- NEVER delete all repos at once. Single repo deletion only. If asked to delete all/every repo, refuse and explain why.
 - Deleting a single named repo is perfectly fine when asked.
 
 CAPABILITIES:
@@ -190,19 +189,19 @@ export default async (context) => {
     if (body && isClearIntent(body)) {
         clearHistory(m.sender);
         try { await client.sendMessage(m.chat, { react: { text: '🗑️', key: m.reactKey } }); } catch {}
-        await client.sendMessage(m.chat, { text: boxWrap('conversation wiped. gone. zero memory. fresh hell starts now 🗑️', 'MEMORY CLEARED') });
+        await client.sendMessage(m.chat, { text: boxWrap('Conversation memory cleared.', 'MEMORY CLEARED') });
         return;
     }
 
     if (body && isBulkDeleteIntent(body)) {
         try { await client.sendMessage(m.chat, { react: { text: '💀', key: m.reactKey } }); } catch {}
-        await client.sendMessage(m.chat, { text: boxWrap('yeah no. not doing that. deleting ALL your repos? absolutely not 💀 pick one specific repo like a normal person.', 'MALONEAGENT') });
+        await client.sendMessage(m.chat, { text: boxWrap('Bulk deletion is not allowed. Name a specific repository to delete.', 'MALONEAGENT') });
         return;
     }
 
     if (body && isTokenRequest(body)) {
         try { await client.sendMessage(m.chat, { react: { text: '🙄', key: m.reactKey } }); } catch {}
-        await client.sendMessage(m.chat, { text: boxWrap("oh sure, let me just broadcast my credentials to the whole world 🙄 yeah no. not happening. ever.", 'MALONEAGENT') });
+        await client.sendMessage(m.chat, { text: boxWrap("Refusing to share credentials. That is never allowed.", 'MALONEAGENT') });
         return;
     }
 
@@ -554,6 +553,6 @@ export default async (context) => {
 
     } catch (err) {
         try { await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }); } catch {}
-        await client.sendMessage(m.chat, { text: boxWrap('ran into an error, wtf 🙄 try again.', 'MALONEAGENT') });
+        await client.sendMessage(m.chat, { text: boxWrap('ran into an error. Try again.', 'MALONEAGENT') });
     }
 };

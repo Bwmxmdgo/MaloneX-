@@ -11,7 +11,7 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, 
                 `╭─❏ 「 JOINGC 」
-│ \n│ Bot's fucked. No botname in context.\n│ Yell at your dev, dumbass.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+│ \n│ Missing botname in context.\n│ Contact the developer.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
             );
         }
 
@@ -20,7 +20,7 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, 
                 `╭─❏ 「 JOINGC 」
-│ \n│ Bot's broken. No owner in context.\n│ Go cry to the dev.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+│ \n│ Missing owner in context.\n│ Contact the developer.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
             );
         }
 
@@ -31,7 +31,7 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, 
                 `╭─❏ 「 USAGE」
-│ Provide a real group invite link\n│ or reply to one.\n│ Example: *${args && args[0] ? args[0] : '.join https://chat.whatsapp.com/abcdef...'}*\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+│ Provide a real group invite link\n│ or reply to one.\n│ Example: *${args && args[0] ? args[0] : '.join https://chat.whatsapp.com/abcdef..'}*\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
             );
         }
 
@@ -82,7 +82,7 @@ export default async (context) => {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, 
                     `╭─❏ 「 JOINGC 」
-│ \n│ Group does not exist or the link\n│ is invalid. Stop sending trash links.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+│ \n│ Group does not exist or the link\n│ is invalid. Check the link and try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
                 );
             }
             if (status === 401) {

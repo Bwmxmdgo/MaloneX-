@@ -26,6 +26,6 @@ export default async (context) => {
 │ ${obfuscationResult.getObfuscatedCode()}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     } else {
         sendInteractive(client, m, `╭─❏ 「 ENCRYPT」
-│ Tag a valid JavaScript code to encrypt!\n│ Stop wasting my time.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Quote a valid JavaScript code message.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }
 };

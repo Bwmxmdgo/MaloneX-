@@ -38,7 +38,7 @@ export default {
             contextInfo: {
                 externalAdReply: {
                     title: 'MALONEX — Text Effects',
-                    body: '30 text effects. Go make something ugly.',
+                    body: '30 text effects available.',
                     mediaType: 1,
                     thumbnail: pict,
                     sourceUrl: 'https://github.com/brianmalone63/MaloneX-',

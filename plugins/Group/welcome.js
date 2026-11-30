@@ -50,8 +50,8 @@ export default async (context) => {
                 const btnV2 = new ButtonV2(client);
                 btnV2.setBody(bodyText)
 
-                    .addButton('𝐎𝐍', `${prefix}welcome on`)
-                    .addButton('𝐎𝐅𝐅', `${prefix}welcome off`);
+                   .addButton('𝐎𝐍', `${prefix}welcome on`)
+                   .addButton('𝐎𝐅𝐅', `${prefix}welcome off`);
                 await btnV2.send(m.chat, { userJid: client.user?.id || '' });
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             } catch {

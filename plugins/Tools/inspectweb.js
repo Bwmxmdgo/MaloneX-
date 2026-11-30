@@ -9,7 +9,7 @@ export default async (context) => {
     if (!text) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         return sendInteractive(client, m, `╭─❏ 「 USAGE 」
-│ Provide a valid web link to inspect, dimwit.\n│ Bot will crawl HTML, CSS, JS, and media.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Provide a valid web link to inspect.\n│ Bot will crawl HTML, CSS, JS, and media.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }
 
     if (!/^https?:\/\//i.test(text)) {
@@ -87,6 +87,6 @@ ${mediaFiles.map(f => `│ ${f}`).join('\n')}\n╰──────────
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         console.error(error);
         return sendInteractive(client, m, `╭─❏ 「 ERROR 」
-│ Error fetching website content. Site's probably trash.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Error fetching website content. Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }
 };

@@ -98,7 +98,7 @@ async function punish(client, m, senderNum, trackKey, mode, forceKick) {
         if (_isRecentlyKicked(noAdminKey)) return;
         _markKicked(noAdminKey);
         return client.sendMessage(m.chat, {
-            text: fmt(`🤖 Spotted @${sNum} looking bot-like, but I can't act.\n│ Make me admin so ANTIBOT can actually kick bots. 🙄`),
+            text: fmt(`🤖 Spotted @${sNum} looking bot-like, but I can't act.\n│ Make me admin so ANTIBOT can kick bots.`),
             mentions: [sender]
         }).catch(() => {});
     }
@@ -108,7 +108,7 @@ async function punish(client, m, senderNum, trackKey, mode, forceKick) {
         _markKicked(trackKey);
         try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
         return client.sendMessage(m.chat, {
-            text: fmt(`🤖💨 @${sNum} got YEETED.\n│ Told you not to test me. Bots aren't welcome here, byeee. 🚫`),
+            text: fmt(`🤖 @${sNum} was removed.\n│ Bot accounts are not allowed here.`),
             mentions: [sender]
         });
     }
@@ -119,7 +119,7 @@ async function punish(client, m, senderNum, trackKey, mode, forceKick) {
 
     if (count < MAX_WARNS) {
         return client.sendMessage(m.chat, {
-            text: fmt(`👀 @${sNum} smells like a bot to me. Bots aren't allowed!\n│ Warning ${count}/${MAX_WARNS}. Do that again.`),
+            text: fmt(`👀 @${sNum} looks like a bot. Bots aren't allowed.\n│ Warning ${count}/${MAX_WARNS}.`),
             mentions: [sender]
         });
     }
@@ -128,7 +128,7 @@ async function punish(client, m, senderNum, trackKey, mode, forceKick) {
     _markKicked(trackKey);
     try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
     return client.sendMessage(m.chat, {
-        text: fmt(`🤖💨 @${sNum} got YEETED.\n│ Told you not to test me. Bots aren't welcome here, byeee. 🚫`),
+        text: fmt(`🤖 @${sNum} was removed.\n│ Bot accounts are not allowed here.`),
         mentions: [sender]
     });
 }

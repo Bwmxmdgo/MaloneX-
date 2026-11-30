@@ -26,7 +26,7 @@ export default async (context) => {
 
           return await client.sendMessage(
             m.chat,
-            { text: formatStylishReply(`Start message is already ${value.toUpperCase()}, you brain-dead fool! Stop wasting my time. 😈`) },
+            { text: formatStylishReply(`Start message is already ${value.toUpperCase()}.`) },
             { ad: true }
           );
         }
@@ -35,7 +35,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         return await client.sendMessage(
           m.chat,
-          { text: formatStylishReply(`Start message ${value.toUpperCase()} activated! 🔥 ${action ? 'Welcome messages will be sent on connection! 🎉' : 'No more annoying welcome messages, you antisocial prick! 🚫'}`) },
+          { text: formatStylishReply(`Start message ${value.toUpperCase()} activated! 🔥 ${action ? 'Welcome messages will be sent on connection.' : 'Connection welcome messages are disabled.'}`) },
           { ad: true }
         );
       }
@@ -48,7 +48,7 @@ export default async (context) => {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       await client.sendMessage(
         m.chat,
-        { text: formatStylishReply("Shit broke, couldn't mess with start message. Database or something's fucked. Try later.") },
+        { text: formatStylishReply("Couldn't update start message — database error. Try again later.") },
         { ad: true }
       );
     }

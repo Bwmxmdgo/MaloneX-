@@ -52,16 +52,16 @@ export default async (context) => {
 
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
 
-        let errorMessage = "Failed to create website ZIP. The internet hates you today.";
+        let errorMessage = "Failed to create the website ZIP.";
 
         if (error.response?.status === 400) {
-            errorMessage = "Invalid URL. Even the API knows your link is garbage.";
+            errorMessage = "Invalid URL.";
         } else if (error.response?.status === 404) {
-            errorMessage = "Website not found. Did you type it with your eyes closed?";
+            errorMessage = "Website not found.";
         } else if (error.response?.status === 429) {
-            errorMessage = "Rate limit exceeded. Stop spamming, nobody wants that many ZIPs.";
+            errorMessage = "Rate limit exceeded. Try again later.";
         } else if (error.message.includes("timeout")) {
-            errorMessage = "Website took too long to respond. Probably as slow as your brain.";
+            errorMessage = "The website took too long to respond.";
         } else if (error.message.includes("ENOTFOUND")) {
             errorMessage = "Can't reach the website. Is it even real?";
         }

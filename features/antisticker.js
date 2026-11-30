@@ -42,7 +42,7 @@ export default async (client, m) => {
         if (isAdmin) return;
         if (!isBotAdmin) {
             return client.sendMessage(m.chat, {
-                text: fmt(`@${sNum} sent a sticker.\nMake me admin to enforce anti-sticker. 😤`),
+                text: fmt(`@${sNum} sent a sticker.\nMake me admin to enforce anti-sticker.`),
                 mentions: [sender]
             });
         }
@@ -68,7 +68,7 @@ export default async (client, m) => {
         if (mode === 'kick') {
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch (kErr) {}
             return client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${sNum} KICKED!\n│ Reason: stickers are not allowed here.\n│ Stickers are banned here! 😈`),
+                text: fmt(`🚨 @${sNum} KICKED!\n│ Reason: stickers are not allowed here.\n│ Stickers are not allowed here.`),
                 mentions: [sender]
             });
         }
@@ -81,7 +81,7 @@ export default async (client, m) => {
             await resetWarn(m.chat, sNum);
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch (kErr) {}
             return client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${sNum} KICKED!\n│ Reason: stickers are not allowed here\n│ Warns: ${count}/${MAX_WARNS} — DONE. 😈`),
+                text: fmt(`🚨 @${sNum} KICKED!\n│ Reason: stickers are not allowed here\n│ Warns: ${count}/${MAX_WARNS}.`),
                 mentions: [sender]
             });
         }

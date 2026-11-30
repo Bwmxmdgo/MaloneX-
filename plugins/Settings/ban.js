@@ -34,7 +34,7 @@ export default async (context) => {
 │ Couldn't resolve that user's phone number (LID address).\n│ Ask them to send a message first so the bot can map them.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
 
         if (m.quoted) {
-            resolvedJid = await resolveQuotedJid(m.quoted.sender, { chatJid: m.chat, quotedChatJid: m.quoted.chat, quotedId: m.quoted.id, isGroup: !!m.isGroup, client, store }).catch(() => null);
+            resolvedJid = await resolveQuotedJid(m.quoted.sender, { chatJid: m.chat, quotedChatJid: m.quoted.chat, quotedId: m.quoted.id, isGroup: !m.isGroup, client, store }).catch(() => null);
             if (!resolvedJid || String(resolvedJid).endsWith('@lid')) {
                 resolvedJid = resolveTargetJid(m.quoted.sender, freshParticipants);
             }
@@ -67,7 +67,7 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             if (targetWasUnresolvedLid) return await sendInteractive(client, m, unresolvedLidMessage);
             return await sendInteractive(client, m, `╭─❏ 「 BAN」
-│ Please provide a valid number or quote a user, moron.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Provide a valid number or quote a user.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
 
         if (numberToBan.length > 15) {
@@ -86,7 +86,7 @@ export default async (context) => {
         if (sudoUsers.includes(numberToBan)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return await sendInteractive(client, m, `╭─❏ 「 BAN」
-│ You cannot ban a Sudo User, you absolute fool!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Sudo users cannot be banned.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
 
         const bannedUsers = await getBannedUsers();
@@ -100,6 +100,6 @@ export default async (context) => {
         await banUser(numberToBan);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         await sendInteractive(client, m, `╭─❏ 「 BAN」
-│ ${numberToBan} has been banned. Get wrecked!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ ${numberToBan} has been banned.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     });
 };

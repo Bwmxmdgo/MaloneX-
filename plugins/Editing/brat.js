@@ -21,7 +21,7 @@ export default {
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `╭─❏ 「 BRAT」
-│ What am i, a mind reader?\n│ @` + m.sender.split('@')[0] + '! you forgot the text, genius.\n│ Example: ' + prefix + 'brat i\'m a dumbass\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗', { mentions: [m.sender] });
+│ Text required.\n│ @` + m.sender.split('@')[0] + '!\n│ Example: ' + prefix + 'brat hello\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗', { mentions: [m.sender] });
         }
 
         try {
@@ -68,14 +68,14 @@ export default {
 
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
 
-            let errorMessage = 'your brat text failed. shocking.';
+            let errorMessage = 'Brat text generation failed.';
 
             if (error.message.includes('status')) {
-                errorMessage = 'API died from cringe. Try again when your text is less stupid.';
+                errorMessage = 'API error. Try again later.';
             } else if (error.message.includes('Network')) {
-                errorMessage = 'Your internet is as weak as your personality.';
+                errorMessage = 'Network error. Check the connection.';
             } else if (error.message.includes('empty')) {
-                errorMessage = 'API returned empty image. Your text was too cringe even for the API.';
+                errorMessage = 'API returned an empty image. Try different text.';
             } else {
                 errorMessage = 'Failed to process. Try again later.';
             }

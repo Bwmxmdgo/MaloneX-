@@ -56,7 +56,7 @@ const registerTapListener = (client) => {
                         await client.sendMessage(chat, { text: formatInboxText(total, emails) });
                     } catch (error) {
                         const errorMessage = error.message.includes('Invalid session')
-                            ? 'That session ID is trash. Create a new email with tempmail first.'
+                            ? 'That session ID is invalid. Create a new email with tempmail first.'
                             : 'Failed to check inbox. The email provider is not responding, try again in a bit.';
                         await client.sendMessage(chat, { text: `╭─❏ 「 Eʀʀᴏʀ」
 │ ${errorMessage}

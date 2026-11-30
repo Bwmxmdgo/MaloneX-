@@ -47,14 +47,14 @@ export default async (client, m) => {
 
         if (isAdmin) {
             await client.sendMessage(m.chat, {
-                text: fmt(`Admin @${username} dropped a status mention.\nAdmins get a pass — but keep it minimal. 😒`),
+                text: fmt(`Admin @${username} dropped a status mention.\nAdmins are exempt.`),
                 mentions: [sender] });
             return;
         }
 
         if (!isBotAdmin) {
             await client.sendMessage(m.chat, {
-                text: fmt(`@${username} sent a status mention.\nMake me admin so I can actually do something about it. 😤`),
+                text: fmt(`@${username} sent a status mention.\nMake me admin to enable enforcement.`),
                 mentions: [sender] });
             return;
         }
@@ -73,11 +73,11 @@ export default async (client, m) => {
             try {
                 await client.groupParticipantsUpdate(m.chat, [sender], 'remove');
                 await client.sendMessage(m.chat, {
-                    text: fmt(`🚫 @${username} KICKED for status mention.\nMessage deleted. Rules aren't optional. 😈`),
+                    text: fmt(`🚫 @${username} KICKED for status mention.\nMessage deleted. Rules are enforced.`),
                     mentions: [sender] });
             } catch (e) {
                 await client.sendMessage(m.chat, {
-                    text: fmt(`Tried to kick @${username} for status mention but failed.\nCheck my permissions. 😠`),
+                    text: fmt(`Tried to kick @${username} for status mention but failed.\nCheck my permissions.`),
                     mentions: [sender] });
             }
             return;
@@ -91,13 +91,13 @@ export default async (client, m) => {
             await resetWarn(m.chat, username);
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
             await client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${username} KICKED!\n│ Reason: Status mention spam\n│ Warns: ${newCount}/${MAX_WARNS}\n│ That's your limit. Get out. 😈`),
+                text: fmt(`🚨 @${username} KICKED!\n│ Reason: Status mention spam\n│ Warns: ${newCount}/${MAX_WARNS}\n│ Warn limit reached.`),
                 mentions: [sender] });
             return;
         }
 
         await client.sendMessage(m.chat, {
-            text: fmt(`⚠️ @${username}, warned for status mention!\n│ Message deleted.\n│ Warns: ${newCount}/${MAX_WARNS}\n│ ${remaining} more and you're GONE. 😈`),
+            text: fmt(`⚠️ @${username}, warned for status mention!\n│ Message deleted.\n│ Warns: ${newCount}/${MAX_WARNS}\n│ ${remaining} warnings remaining.`),
             mentions: [sender] });
     } catch (err) {
         console.error('[ANTISTATUSMENTION] Error:', err.message);

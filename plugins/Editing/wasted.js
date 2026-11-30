@@ -45,7 +45,7 @@ try {
 
 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
 sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Something wrong occured.\n│ Try again, loser.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
+│ Something went wrong.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
 
 }
     }

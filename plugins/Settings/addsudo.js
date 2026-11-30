@@ -48,11 +48,11 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, targetWasUnresolvedLid ? `╭─❏ 「 ADD SUDO」
 │ Couldn't resolve that user's phone number from their LID.
-│ Type the number yourself instead, fool!
+│ Type the number instead.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` : `╭─❏ 「 ADD SUDO」
-│ Give me a valid number or quote a user, fool!
-│ Spaces, +, dashes are auto-cleaned.
+│ Provide a valid number or quote a user.
+│ Spaces, + and dashes are auto-cleaned.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
@@ -61,8 +61,8 @@ export default async (context) => {
         if (sudoUsers.includes(numberToAdd)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `╭─❏ 「 ADD SUDO」
-│ Already a sudo user, you clueless twit!
-│ ${numberToAdd} is already in the elite ranks.
+│ Already a sudo user.
+│ ${numberToAdd} is already in the list.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }

@@ -2,7 +2,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 export default {
   name: 'gaycheck',
   aliases: ['gaymeter', 'gcheck', 'howgay'],
-  description: 'Checks gay percentage with toxic, violent, and realistic roasts',
+  description: 'Fun gay-percentage meter with witty verdicts',
   run: async (context) => {
     const { client, m } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -35,7 +35,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Who the fuck am I torching?\n│ Tag someone or I'll roast your\n│ sorry ass to ashes!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Tag someone or quote their\n│ message to run the meter!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
       }
 
       targetNumber = targetUser.split('@')[0];
@@ -43,7 +43,7 @@ export default {
         console.error(`Failed to extract target number from JID: ${targetUser}`);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ This user's ID is fucked beyond\n│ repair. Try again, you brainless twit!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Couldn't read that user's ID.\n│ Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
       }
 
     
@@ -51,7 +51,7 @@ export default {
         m.chat,
         {
           text: `╭─❏ 「 Sᴄᴀɴɴɪɴɢ」
-│ Cracking open @${targetNumber}'s soul\n│ for gay vibes...\n│ This is gonna hurt like hell,\n│ you weakling!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+│ Scanning @${targetNumber}...\n│ Results incoming shortly!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
           mentions: [targetUser] }
       );
 
@@ -66,52 +66,52 @@ export default {
       let emoji;
 
       if (percentage === 0) {
-        roast = "STRAIGHTER THAN A FUCKING RULER! You're so dull you make cardboard look spicy, you basic-ass rock!";
+        roast = "STRAIGHTER THAN A RULER! You're so steady you make cardboard look exciting!";
         emoji = "🚫🏳️‍🌈";
       } else if (percentage <= 2) {
-        roast = "NOT A HINT OF GAY! You're so straight you'd get lost in a pride parade, you clueless troglodyte!";
+        roast = "NOT A HINT OF GAY! You're so straight you'd get lost in a pride parade!";
         emoji = "📏";
       } else if (percentage <= 4) {
-        roast = "ZERO SPARKS! You're straighter than a flatline, you boring-ass zombie!";
+        roast = "ZERO SPARKS! You're straighter than a flatline, you sleepy zombie!";
         emoji = "😴";
       } else if (percentage <= 6) {
-        roast = "BARELY A PULSE! You're so straight you'd trip over a rainbow and sue it, you pathetic drone!";
+        roast = "BARELY A PULSE! You're so straight you'd trip over a rainbow and sue it!";
         emoji = "🪨";
       } else if (percentage <= 8) {
-        roast = "FAINT WHIFF OF CURIOUSITY! You've glanced at someone's ass once and panicked, you spineless worm!";
+        roast = "FAINT WHIFF OF CURIOSITY! You glanced once and changed your mind, you cautious one!";
         emoji = "👀";
       } else if (percentage <= 10) {
-        roast = "TINY FLICKER! You've thought 'nice jawline' and then cried about it, you repressed fuck!";
+        roast = "TINY FLICKER! You've thought 'nice jawline' and then changed the subject!";
         emoji = "💡";
       } else if (percentage <= 12) {
-        roast = "SLIGHT TREMOR! You've stared a bit too long at a bro's abs, you sneaky little shit!";
+        roast = "SLIGHT TREMOR! You've stared a bit too long at a bro's abs, you keen observer!";
         emoji = "🤫";
       } else if (percentage <= 14) {
-        roast = "MINOR VIBES DETECTED! You'd sob at a gay love story but swear it's allergies, you fake-ass fraud!";
+        roast = "MINOR VIBES DETECTED! You'd sob at a gay love story but swear it's allergies!";
         emoji = "😢";
       } else if (percentage <= 16) {
         roast = "GETTING SUSSY! You've had a 'what if I'm not straight' Google search, you anxious mess!";
         emoji = "🧐";
       } else if (percentage <= 18) {
-        roast = "CAUGHT IN 4K! You're pretending it's just 'vibes,' but we all see through you, you lying prick!";
+        roast = "CAUGHT IN 4K! You're pretending it's just 'vibes,' but we all see through you!";
         emoji = "📸";
       } else if (percentage <= 20) {
-        roast = "TEETERING ON THE EDGE! You're one rom-com away from a full identity crisis, you chaotic dumbass!";
+        roast = "TEETERING ON THE EDGE! You're one rom-com away from a full identity crisis!";
         emoji = "🧭";
       } else if (percentage <= 22) {
-        roast = "RAINBOW DUST SPOTTED! You've tried on someone's glitter and liked it, you sneaky bastard!";
+        roast = "RAINBOW DUST SPOTTED! You've tried on someone's glitter and liked it, you sparkling sneak!";
         emoji = "✨";
       } else if (percentage <= 24) {
-        roast = "HALFWAY TO FABULOUS! You're dipping toes in the gay pool but too scared to dive, you cowardly twink!";
+        roast = "HALFWAY TO FABULOUS! You're dipping toes in the gay pool but too careful to dive!";
         emoji = "🏊";
       } else if (percentage <= 26) {
-        roast = "BI-CURIOUS CHAOS! You're one tequila shot from kissing your bestie, you reckless fuck!";
+        roast = "BI-CURIOUS CHAOS! You're one karaoke night from stealing the mic!";
         emoji = "🍹";
       } else if (percentage <= 28) {
         roast = "GAYDAR PINGS! You're hoarding glitter and lying about it, you duplicitous sparkle gremlin!";
         emoji = "🚨";
       } else if (percentage <= 30) {
-        roast = "VIBING HARD! You've got a secret Pinterest board for 'aesthetic' boys, you shady queer!";
+        roast = "VIBING HARD! You've got a secret Pinterest board for 'aesthetic' boys!";
         emoji = "📌";
       } else if (percentage <= 32) {
         roast = "RAINBOW TENDENCIES! You're pretending it's just 'fashion sense,' you delusional diva!";
@@ -123,7 +123,7 @@ export default {
         roast = "GAY VIBES RISING! You're one pride flag away from a full glow-up, you half-baked queen!";
         emoji = "🏳️‍🌈";
       } else if (percentage <= 38) {
-        roast = "NOT EVEN TRYING TO HIDE IT! Your straight act is crumbling like your dignity, you pathetic poser!";
+        roast = "NOT EVEN TRYING TO HIDE IT! Your straight act is crumbling, you dramatic one!";
         emoji = "🎭";
       } else if (percentage <= 40) {
         roast = "SOLID RAINBOW ENERGY! You're out here winking at everyone, you shameless flirt!";
@@ -132,7 +132,7 @@ export default {
         roast = "GAYDAR SCREAMING! You're vibing harder than a drag show finale, you fabulous menace!";
         emoji = "🔊";
       } else if (percentage <= 44) {
-        roast = "YOU'RE NOT FOOLING US! Your closet's made of glass, you transparent twink!";
+        roast = "YOU'RE NOT FOOLING US! Your closet's made of glass!";
         emoji = "🪞";
       } else if (percentage <= 46) {
         roast = "RAINBOW IN TRAINING! You're practicing your strut for the parade, you wannabe icon!";
@@ -144,10 +144,10 @@ export default {
         roast = "PERFECTLY BALANCED MESS! You're 50/50 and causing chaos everywhere, you unhinged bisexual disaster!";
         emoji = "⚖️";
       } else if (percentage <= 52) {
-        roast = "TIPPING INTO GAYNESS! You're leaning so hard you're about to fall into a rainbow, you clumsy fuck!";
+        roast = "TIPPING INTO GAYNESS! You're leaning so hard you're about to fall into a rainbow!";
         emoji = "🌈";
       } else if (percentage <= 54) {
-        roast = "GAY VIBES CONFIRMED! You're out here stealing hearts and lying about it, you sneaky slut!";
+        roast = "GAY VIBES CONFIRMED! You're out here stealing hearts and denying it!";
         emoji = "💖";
       } else if (percentage <= 56) {
         roast = "FULL-ON PRIDE MODE! You're waving the flag but calling it a towel, you delusional diva!";
@@ -156,13 +156,13 @@ export default {
         roast = "GLITTER IN YOUR BLOOD! You're gayer than a unicorn's fever dream, you sparkling freak!";
         emoji = "🦄";
       } else if (percentage <= 60) {
-        roast = "RAINBOW ROYALTY! You're ruling the queer scene with zero chill, you majestic bastard!";
+        roast = "RAINBOW ROYALTY! You're ruling the scene with zero chill, you majestic one!";
         emoji = "👑";
       } else if (percentage <= 62) {
         roast = "FABULOUS AND UNHINGED! You're so gay you make rainbows look basic, you chaotic icon!";
         emoji = "🌈🔥";
       } else if (percentage <= 64) {
-        roast = "GAY AS A DISCO BALL! You're shining so bright you're blinding us, you radiant slut!";
+        roast = "GAY AS A DISCO BALL! You're shining so bright you're blinding us!";
         emoji = "🪩";
       } else if (percentage <= 66) {
         roast = "PRIDE PARADE CAPTAIN! You're leading the charge with glitter cannons, you fearless queen!";
@@ -180,7 +180,7 @@ export default {
         roast = "FABULOUSNESS OVERLOAD! You're gayer than a drag brunch on steroids, you iconic mess!";
         emoji = "🍾";
       } else if (percentage <= 76) {
-        roast = "QUEER LEGEND VIBES! You're so gay you make the rainbow jealous, you radiant bastard!";
+        roast = "LEGEND VIBES! You're so radiant you make the rainbow jealous!";
         emoji = "🏳️‍🌈🔥";
       } else if (percentage <= 78) {
         roast = "GAY GOD ENERGY! You're out here creating new shades of fabulous, you divine queer!";
@@ -222,33 +222,33 @@ export default {
 
       let insult = "";
       if (percentage < 20) {
-        insult = " Go choke on your boring life, you irrelevant speck of lint!";
+        insult = " Go enjoy your wonderfully ordinary life!";
       } else if (percentage > 80) {
         insult = " The universe bows to your fabulousness, you untouchable rainbow deity!";
       } else {
-        const insults = [
-          " You're a walking trash fire!",
-          " Your life's a bigger flop than a dollar store wig!",
-          " Even your shadow thinks you're a loser!",
-          " You make roadkill look charismatic!",
-          " Your personality's a certified dumpster dive!",
-          " You're the human equivalent of expired milk!",
-          " Your existence is a cosmic typo!",
-          " You're so lame you make beige look exciting!",
-          " Your vibe screams 'I cry in parking lots'!",
-          " You're a discount knockoff of a real person!",
-          " Your life's a bigger mess than a clown's makeup!",
-          " You make bad decisions look like an art form!",
-          " Your aura's giving 'I peaked at 12'!",
-          " You're the reason people hate group chats!",
-          " Your face is a war crime against aesthetics!",
-          " You're so dull you make spreadsheets cry!",
-          " Your entire vibe is a 404 error!",
-          " You make elevator music sound thrilling!",
-          " Your life's a bigger tragedy than a soap opera!",
-          " You're the human equivalent of a wet sock!",
+        const quips = [
+          " You're a certified menace to boredom!",
+          " Your playlist is braver than you are!",
+          " Even your Wi-Fi has more confidence!",
+          " You make Monday mornings look charming!",
+          " Your personality has excellent reception!",
+          " You're the group chat's favorite plot twist!",
+          " Your existence is a delightful glitch!",
+          " You make beige look adventurous!",
+          " Your vibe screams 'mostly harmless'!",
+          " You're a limited edition, apparently!",
+          " Your life's a bigger hit than a trending reel!",
+          " You make bold choices look effortless!",
+          " Your aura's giving 'main character'!",
+          " You're the reason autocorrect gives up!",
+          " Your style is a bold experiment!",
+          " You're so calm you make spreadsheets jealous!",
+          " Your entire vibe is buffering!",
+          " You make elevator music sound exciting!",
+          " Your life's a bigger drama than a soap opera!",
+          " You're the human equivalent of a cozy blanket!",
         ];
-        insult = insults[Math.floor(Math.random() * insults.length)];
+        insult = quips[Math.floor(Math.random() * quips.length)];
       }
 
       const resultMsg = `╭─❏ 「 GAY METER」
@@ -257,9 +257,8 @@ export default {
 │ 
 │ *VERDICT:* ${roast}${insult}
 │ 
-│ *DISCLAIMER:* This is 100% accurate
-│ and scientific, you sensitive
-│ snowflake! Cry about it!
+│ *DISCLAIMER:* Completely accurate
+│ and 100% scientific, of course.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
 
@@ -283,6 +282,6 @@ export default {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       console.error(`Gaycheck command detonated: ${error.stack}`);
       await sendInteractive(client, m, `╭─❏ 「 Cʀᴀsʜᴇᴅ」
-│ This shit blew up harder than your\n│ ego! Can't check gay levels now,\n│ you doomed idiot!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ The meter blew a fuse.\n│ Couldn't check this time —\n│ try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }
   } };

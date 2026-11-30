@@ -5,7 +5,7 @@ export default async (context) => {
 
   if (text) {
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-    return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ 」\n│ What's with the extra crap, @${m.sender.split('@')[0].split(':')[0]}?\n│ Just say uptime, dumbass.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ 」\n│ Extra input detected, @${m.sender.split('@')[0].split(':')[0]}.\n│ Usage: uptime\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
   }
 
   try {
@@ -22,10 +22,10 @@ export default async (context) => {
     };
 
     const uptimeText = formatUptime(process.uptime());
-    const replyText = `╭─❏ 「 Uᴘᴛɪᴍᴇ」\n│ *${botname || 'MaloneX'} Uptime, Bitches*\n│ \n│ I've been awake for *${uptimeText}*,\n│ running shit like a boss.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const replyText = `╭─❏ 「 Uᴘᴛɪᴍᴇ」\n│ *${botname || 'MaloneX'} Uptime*\n│ \n│ Running for: *${uptimeText}*.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
     await sendInteractive(client, m, replyText);
   } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ Something's fucked up with the\n│ uptime check. Try again later, loser.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ Uptime check failed.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
   }
 };

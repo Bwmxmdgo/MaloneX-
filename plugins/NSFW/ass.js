@@ -18,7 +18,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, {
             image: { url: data.message },
             caption: `╭─❏ 「 NSFW」
-│ Type: ass\n│ Here you go, you degenerate.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+│ Type: ass\n│ Requested content.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
         });
 
     } catch (error) {

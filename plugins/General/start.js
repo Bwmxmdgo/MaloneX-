@@ -76,7 +76,7 @@ export default {
         const who = stillLid ? (m.pushName || m.name || 'there') : ('@' + String(displayJid).split('@')[0].split(':')[0].replace(/\D/g, ''));
         const mentionList = stillLid ? [] : [displayJid];
 
-        const bodyText = `╭─❏ 「 Sᴛᴀʀᴛ」\n│ Yo ${who}! You actually bothered\n│ to check if I'm alive?\n│ ${botname} is active 24/7, unlike\n│ your brain cells.\n│ Stop wasting my time and pick\n│ something useful below.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const bodyText = `╭─❏ 「 Sᴛᴀʀᴛ」\n│ Hello ${who}!\n│ ${botname} is active 24/7 and ready.\n│ Pick something useful below.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
 
         if (device === 'ios') {
             await client.sendMessage(m.chat, { text: bodyText, mentions: mentionList });
@@ -87,9 +87,9 @@ export default {
             const btnV2 = new ButtonV2(client);
             btnV2.setBody(bodyText)
 
-                .addButton('𝐌𝐞𝐧𝐮', `${effectivePrefix}menu`)
-                .addButton('𝐏𝐢𝐧𝐠', `${effectivePrefix}ping`)
-                .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${effectivePrefix}settings`);
+               .addButton('𝐌𝐞𝐧𝐮', `${effectivePrefix}menu`)
+               .addButton('𝐏𝐢𝐧𝐠', `${effectivePrefix}ping`)
+               .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${effectivePrefix}settings`);
             await btnV2.send(m.chat, { userJid: client.user?.id || '', mentions: mentionList });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         } catch {

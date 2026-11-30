@@ -43,7 +43,7 @@ export default async (context) => {
         if (!blockJid) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `╭─❏ 「 BLOCK」
-│ Couldn't figure out who that clown is. Try again. 😤\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Couldn't resolve that user. Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
 
         const _targetNum = blockJid.split('@')[0].replace(/\D/g, '');
@@ -59,11 +59,11 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             const parts = blockJid.split('@')[0];
             return sendInteractive(client, m, `╭─❏ 「 BLOCKED」
-│ +${parts} is blocked. Bye bye, loser. 😈\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ +${parts} is blocked.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `╭─❏ 「 BLOCK FAILED」
-│ Couldn't block that fool. Either they're already blocked\n│ or WhatsApp is being a little bitch. 😒\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Couldn't block that user. They may already be blocked.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
     });
 };

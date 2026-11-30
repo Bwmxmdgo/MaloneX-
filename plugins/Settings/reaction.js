@@ -21,7 +21,7 @@ export default async (context) => {
           if (currentEmoji === 'random') {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await client.sendMessage(m.chat, { text: fmtMsg('Already using random emojis, you brain-dead fool!') });
+            return await client.sendMessage(m.chat, { text: fmtMsg('Already using random emojis.') });
           }
           await updateSetting('autolikeemoji', 'random');
           await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
@@ -29,7 +29,7 @@ export default async (context) => {
         } else {
           if (currentEmoji === newEmoji) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await client.sendMessage(m.chat, { text: fmtMsg(`Already using ${newEmoji} emoji, moron!`) });
+            return await client.sendMessage(m.chat, { text: fmtMsg(`Already using ${newEmoji} emoji.`) });
           }
           await updateSetting('autolikeemoji', newEmoji);
           await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });

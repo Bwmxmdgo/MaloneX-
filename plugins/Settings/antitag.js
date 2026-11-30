@@ -19,7 +19,7 @@ export default async (context) => {
         if (!jid.endsWith('@g.us')) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await client.sendMessage(m.chat, { text: formatStylishReply("ANTITAG", "This command can only be used in groups, fool!") });
+            return await client.sendMessage(m.chat, { text: formatStylishReply("ANTITAG", "This command can only be used in groups.") });
         }
 
         let groupSettings = await getGroupSettings(jid);
@@ -32,7 +32,7 @@ export default async (context) => {
 
         if (value === 'on' && !isBotAdmin) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await client.sendMessage(m.chat, { text: formatStylishReply("ANTITAG", "I need admin privileges to enable Antitag, you clown!") });
+            return await client.sendMessage(m.chat, { text: formatStylishReply("ANTITAG", "I need admin privileges to enable Antitag.") });
         }
 
         const _ON  = new Set(['on','enable','enabled','activate','activated','true','1','yes','start']);

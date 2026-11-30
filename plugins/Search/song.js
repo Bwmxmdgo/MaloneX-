@@ -10,18 +10,18 @@ export default async (context) => {
 
   if (!text) {
     await client.sendMessage(m.chat, { react: { text:'❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, formatStylishReply("Yo, dumbass, give me a song name! 🎵 Don’t waste my time."));
+    return sendInteractive(client, m, formatStylishReply("Provide a song name. 🎵"));
   }
 
   if (text.length > 100) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, formatStylishReply("What’s this essay, loser? Keep the song name short, max 100 chars."));
+    return sendInteractive(client, m, formatStylishReply("Keep the song name short — max 100 characters."));
   }
 
   const { videos } = await yts(text);
   if (!videos || videos.length === 0) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, formatStylishReply("No songs found, you got shit taste. 😕 Try something else."));
+    return sendInteractive(client, m, formatStylishReply("No songs found. Try different keywords."));
   }
 
   const song = videos[0];

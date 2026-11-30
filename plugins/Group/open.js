@@ -28,7 +28,7 @@ export default async (context) => {
             await client.groupSettingUpdate(m.chat, 'not_announcement');
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             m.reply(`╭─❏ 「 OPENED」
-│ Group opened. Talk your trash.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Group opened. Everyone can send messages.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             m.reply(`│ Failed to open group: ${e.message?.slice(0, 60)}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);

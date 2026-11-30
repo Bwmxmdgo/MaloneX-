@@ -12,7 +12,7 @@ export default async (context) => {
   if (!/audio|video/.test(mime)) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Send or reply to an audio/video file with the caption _transcribe_ idiot\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Send or reply to an audio/video file with the caption _transcribe_\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
   }
 
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -68,8 +68,8 @@ async function transcribeWithTalknotes(buffer) {
     const tokenData = generateToken('w0erw90wr3rnhwoi3rwe98sdfihqio432033we8rhoeiw');
 
     const headers = {
-      ...form.getHeaders(),
-      ...tokenData,
+     ...form.getHeaders(),
+     ...tokenData,
       'referer': 'https://talknotes.io/',
       'origin': 'https://talknotes.io',
       'user-agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Mobile Safari/537.36' };

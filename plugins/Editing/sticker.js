@@ -71,7 +71,7 @@ export default async (context) => {
                 if (!mediaMsg) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
                     return sendInteractive(client, m, `╭─❏ 「 STICKER」
-│ Where's the fvcking image or\n│ short video, idiot.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Provide an image or\n│ short video.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
                 }
 
                 if (mediaType === 'video') {
@@ -84,7 +84,7 @@ export default async (context) => {
                     if (mediaMsg.seconds > 30) {
                         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
                         return sendInteractive(client, m, `╭─❏ 「 STICKER」
-│ Videos must be 30 seconds or shorter.\n│ Learn to read, moron.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Videos must be 30 seconds or shorter.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
                     }
                 }
 

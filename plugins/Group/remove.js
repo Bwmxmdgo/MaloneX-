@@ -54,7 +54,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         await client.sendMessage(m.chat, {
           text: `╭─❏ 「 KICKED」
-│ ${picked?.label || '@' + targetJid.split('@')[0]} got yeeted out.\n│ Good riddance, trash.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+│ ${picked?.label || '@' + targetJid.split('@')[0]} was removed.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
           mentions: [targetJid]
         });
       } catch (error) {

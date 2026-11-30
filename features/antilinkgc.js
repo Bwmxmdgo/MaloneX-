@@ -106,7 +106,7 @@ export default async (client, m) => {
             });
         } else {
             await client.sendMessage(m.chat, {
-                text: fmt(`⚠️ @${username}, warned!\n│ Reason: WhatsApp group/channel links are not allowed here.\n│ Message deleted.\n│ Warns: ${newCount}/${MAX_WARNS}\n│ ${remaining} more and you're GONE.`),
+                text: fmt(`⚠️ @${username}, warned!\n│ Reason: WhatsApp group/channel links are not allowed here.\n│ Message deleted.\n│ Warns: ${newCount}/${MAX_WARNS}\n│ ${remaining} warnings remaining.`),
                 mentions: [sender]
             });
         }

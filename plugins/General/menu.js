@@ -117,7 +117,7 @@ export default {
 
         if (cleanText !== '' && !['menu', 'commands', 'list', 'cmds', 'm', 'help', 'cmd', 'commandlist', 'allcmds'].includes(firstWord)) {
             const commandName = cleanText.split(' ')[0];
-            return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ Yo ${m.pushName}, what's with the\n│ extra bullshit after "${commandName}"?\n│ Just type *${prefix}menu* properly, moron.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ Unexpected text after "${commandName}".\n│ Use *${prefix}menu* on its own.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
 
         const greeting = getTimeGreeting();
@@ -214,9 +214,9 @@ export default {
         try {
             if (!pict?.length) throw new Error('no menu image');
             const resized = await sharp(pict)
-                .resize(800, 436, { fit: 'cover', position: 'center' })
-                .jpeg({ quality: 90 })
-                .toBuffer();
+               .resize(800, 436, { fit: 'cover', position: 'center' })
+               .jpeg({ quality: 90 })
+               .toBuffer();
             const media = await prepareWAMessageMedia(
                 { image: resized },
                 { upload: client.waUploadToServer }
@@ -345,11 +345,11 @@ export default {
         try {
             const btnV2 = new ButtonV2(client);
             btnV2.setBody(menuText)
-                .setFooter('> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗')
-                .setThumbnail(pict)
-                .addButton('𝐅𝐮𝐥𝐥𝐌𝐞𝐧𝐮', `${prefix}fullmenu`)
-                .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${prefix}settings`)
-                .addButton('𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫', `${prefix}dev`);
+               .setFooter('> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗')
+               .setThumbnail(pict)
+               .addButton('𝐅𝐮𝐥𝐥𝐌𝐞𝐧𝐮', `${prefix}fullmenu`)
+               .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${prefix}settings`)
+               .addButton('𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫', `${prefix}dev`);
             await btnV2.send(m.chat, { userJid: client.user.id, mentions: [m.sender] });
         } catch {
             try {
@@ -362,7 +362,7 @@ export default {
                             mentionedJid: [m.sender],
                             externalAdReply: {
                                 title: `${botname}`,
-                                body: `Yo, ${m.pushName}! Ready to fuck shit up?`,
+                                body: `Hello ${m.pushName}! Enjoy exploring the menu.`,
                                 mediaType: 1,
                                 thumbnail: pict,
                                 mediaUrl: '',
@@ -402,7 +402,7 @@ export default {
                     contextInfo: {
                         externalAdReply: {
                             title: `${botname}`,
-                            body: `Yo, ${m.pushName}! Ready to fuck shit up?`,
+                            body: `Hello ${m.pushName}! Enjoy exploring the menu.`,
                             mediaType: 1,
                             thumbnail: pict,
                             mediaUrl: '',

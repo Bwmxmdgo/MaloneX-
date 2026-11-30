@@ -31,7 +31,7 @@ export default async (context) => {
                 if (settings.packname === newStickerWM) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                     return await sendInteractive(client, m, `╭─❏ 「 STICKER WM 」
-│ Watermark already set to: ${newStickerWM}\n│ Stop wasting my time.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Watermark already set to: ${newStickerWM}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
                 }
                 await updateSetting('packname', newStickerWM);
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });

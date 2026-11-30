@@ -18,17 +18,17 @@ export default async (context) => {
         const quoted = m.quoted ? m.quoted : m;
         const quotedMime = quoted.mimetype || '';
         if (!/image/.test(quotedMime)) return sendInteractive(client, m, `╭─❏ 「 TO FIGURE」
-│ That is not an image. Are your eyes\n│ broken? Quote a real image, you imbecile.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ That is not an image.\n│ Quote a valid image.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         const media = await quoted.download();
         if (!media) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Failed to download your worthless image.\n│ Try sending something that actually exists.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Failed to download the image.\n│ Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
         if (media.length > 10 * 1024 * 1024) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Your image is too large. 10MB MAX,\n│ you digital hoarder.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Image too large. Maximum is 10MB.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
         const imageUrl = await uploadToCatbox(media);
         const apiURL = `https://api.fikmydomainsz.xyz/imagecreator/tofigur?url=${encodeURIComponent(imageUrl)}`;
@@ -42,11 +42,11 @@ export default async (context) => {
     } catch (err) {
         console.error('tofigur error:', err);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-        let userMessage = 'It failed. What a surprise.';
-        if (err.message.includes('timeout')) userMessage = 'Took too long. Your image is probably as heavy as your stupidity.';
+        let userMessage = 'Processing failed.';
+        if (err.message.includes('timeout')) userMessage = 'Processing timed out.';
         if (err.message.includes('Network Error')) userMessage = 'Network error. Are you on dial-up?';
-        if (err.message.includes('Upload Refused')) userMessage = "Couldn't even upload your image. Pathetic.";
-        if (err.message.includes('API vomited')) userMessage = 'The art service rejected your image. It has standards.';
+        if (err.message.includes('Upload Refused')) userMessage = "Image upload failed.";
+        if (err.message.includes('API vomited')) userMessage = 'The art service rejected this image.';
         await sendInteractive(client, m, `╭─❏ 「 FAILED」
 │ ${userMessage}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }

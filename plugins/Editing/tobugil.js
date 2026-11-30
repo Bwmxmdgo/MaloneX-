@@ -29,7 +29,7 @@ export default {
 
         if (!m.quoted) {
             return sendInteractive(client, m, `╭─❏ 「 TOBUGIL」
-│ Quote an image, you blind moron.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Quote an image.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
 
         const q = m.quoted || m;
@@ -37,7 +37,7 @@ export default {
 
         if (!mime.startsWith("image/")) {
             return sendInteractive(client, m, `╭─❏ 「 TOBUGIL」
-│ That's not an image, you\n│ illiterate fool.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ That's not an image.\n│ Quote a valid image.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
 
         try {
@@ -78,12 +78,12 @@ export default {
             console.error('Tobugil error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
 
-            let errorMessage = "Failed to process image, API probably hates your ugly picture. ";
+            let errorMessage = "Failed to process the image. ";
             
             if (error.message.includes('UPLOAD FAILED')) {
                 errorMessage += "Catbox upload failed.";
             } else if (error.message.includes('timeout')) {
-                errorMessage += "Processing took too long, your image is trash.";
+                errorMessage += "Processing timed out. Try a smaller image.";
             } else if (error.message.includes('Invalid response')) {
                 errorMessage += "API returned garbage.";
             } else if (error.message.includes('Network Error')) {

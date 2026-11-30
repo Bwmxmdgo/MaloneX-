@@ -93,7 +93,7 @@ export default {
             } else if (error.message.includes('ENOTFOUND')) {
                 errorMessage += "Can't reach API server. 🌐";
             } else if (error.message.includes('Invalid response')) {
-                errorMessage += "API returned garbage. 🗑️";
+                errorMessage += "API returned an invalid response.";
             } else {
                 errorMessage += `Error: ${error.message}`;
             }

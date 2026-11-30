@@ -72,7 +72,7 @@ export default {
             console.error('ToImg error:', err);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             
-            let userMessage = 'The conversion failed. Shocking.';
+            let userMessage = 'The conversion failed.';
             if (err.message.includes('timeout')) userMessage = 'Took too long. Your sticker is probably as bloated as your ego.';
             if (err.message.includes('Network Error')) userMessage = 'Network error. Is your router powered by hopes and dreams?';
             

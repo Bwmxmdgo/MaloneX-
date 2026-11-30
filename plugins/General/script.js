@@ -43,7 +43,7 @@ export default {
 │ 🔄 Last Update : ${lastUpdateDate}
 │ 👤 Owner : ${repoInfo.owner}
 ╰───────────────
-> xD`;
+> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
 
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 

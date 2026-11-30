@@ -17,9 +17,9 @@ export default async (context) => {
 
         const botJid = client.decodeJid(client.user.id);
         const foreignList = participants
-            .filter(p => !p.admin)
-            .map(p => resolveParticipantJid(p))
-            .filter(jid => jid && !jid.startsWith(mycode) && jid !== botJid && jid !== client.decodeJid(client.user.id));
+           .filter(p => !p.admin)
+           .map(p => resolveParticipantJid(p))
+           .filter(jid => jid && !jid.startsWith(mycode) && jid !== botJid && jid !== client.decodeJid(client.user.id));
 
         if (!args || !args[0]) {
             if (foreignList.length === 0) {
@@ -37,7 +37,7 @@ export default async (context) => {
         } else if (args[0] === '-x') {
             await client.sendMessage(m.chat, {
                 text: `╭─❏ 「 PURGE MODE」
-│ Removing all ${foreignList.length} foreigners now.\n│ Goodbye losers, you won't be missed.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+│ Removing ${foreignList.length} members.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
             }, { quoted: m });
             setTimeout(async () => {
                 await client.groupParticipantsUpdate(m.chat, foreignList, 'remove');

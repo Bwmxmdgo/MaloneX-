@@ -28,7 +28,7 @@ export default async (context) => {
 
           return await client.sendMessage(
             m.chat,
-            { text: formatStylishReply("AUTOREAD", `Autoread message already ${value.toUpperCase()}, genius. Stop wasting my time.\n│ \n│ 📌 Usage: ${prefix}autoread on | ${prefix}autoread off`) },
+            { text: formatStylishReply("AUTOREAD", `Autoread is already ${value.toUpperCase()}.\n│ \n│ 📌 Usage: ${prefix}autoread on | ${prefix}autoread off`) },
             { ad: true }
           );
         }
@@ -37,7 +37,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         return await client.sendMessage(
           m.chat,
-          { text: formatStylishReply("AUTOREAD", `Autoread ${value.toUpperCase()} activated! ${action ? 'Bot\'s reading every message like a creep.' : 'No more spying on your trash messages.'}\n│ \n│ 📌 Usage: ${prefix}autoread on | ${prefix}autoread off`) },
+          { text: formatStylishReply("AUTOREAD", `Autoread ${value.toUpperCase()} activated! ${action ? 'Incoming messages will be marked as read.' : 'Read receipts are disabled.'}\n│ \n│ 📌 Usage: ${prefix}autoread on | ${prefix}autoread off`) },
           { ad: true }
         );
       }
@@ -50,7 +50,7 @@ export default async (context) => {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       await client.sendMessage(
         m.chat,
-        { text: formatStylishReply("AUTOREAD", "Shit broke, couldn't mess with autoread. Database or something's fucked. Try later.") },
+        { text: formatStylishReply("AUTOREAD", "Couldn't update autoread — database error. Try again later.") },
         { ad: true }
       );
     }

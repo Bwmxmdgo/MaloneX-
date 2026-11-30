@@ -25,7 +25,7 @@ export default {
             hasMediaAttachment: false
           },
           body: {
-            text: "*乂  𝗢 𝗪 𝗡 𝗘 𝗥     ◦     𝗜 𝗡 𝗙 𝗢*\n✧ Tag : \n      ◦ @254794730077 🇰🇪\n\n✧ Rules : \n      ◦ _Don't call owner's number_\n      ◦ _Don't talk shit_\n      ◦ _Don't spam_\n      ◦ _Don't goon😡_"
+            text: "*乂  𝗢 𝗪 𝗡 𝗘 𝗥     ◦     𝗜 𝗡 𝗙 𝗢*\n✧ Tag : \n      ◦ @254794730077 🇰🇪\n\n✧ Rules : \n      ◦ _Don't call owner's number_\n      ◦ _Be respectful_\n      ◦ _Don't spam_\n      ◦ _Keep it clean_"
           },
           footer: {
             text: "𝐌𝐚𝐥𝐨𝐧𝐞𝐗"
@@ -38,7 +38,7 @@ export default {
                   icon: "default",
                   start_datetime: "2026-06-10T10:37:10.967Z",
                   end_datetime: "2026-06-10T10:47:10.967Z",
-                  location: "𝐱𝐃",
+                  location: "MaloneX",
                   booking_url: "https://wa.me/254794730077",
                   phone_number: "+254794730077",
                   booking_management_url: "https://brian.pairsite.space/",

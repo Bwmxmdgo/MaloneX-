@@ -37,7 +37,7 @@ export default async (context) => {
 │ GROUP TERMINATION INITIATED\n│ Removing ${usersToKick.length} participants.\n│ The group will be renamed.\n│ THIS PROCESS CANNOT BE STOPPED.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
 
         try { await client.groupUpdateSubject(m.chat, "Proven Useless🦄🚮"); } catch (e) {}
-        try { await client.groupUpdateDescription(m.chat, "Terminated by Tσxιƈ-ɱԃȥ\n\nA collection of digital disappointments. Your contributions were as valuable as your existence—negligible."); } catch (e) {}
+        try { await client.groupUpdateDescription(m.chat, "Terminated by MaloneX\n\nThis group was closed by an admin."); } catch (e) {}
         try { await client.groupRevokeInvite(m.chat); } catch (e) {}
         try { await client.groupSettingUpdate(m.chat, 'announcement'); } catch (e) {}
 

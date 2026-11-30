@@ -8,11 +8,11 @@ export default async (context) => {
 
     if (!text) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 XVIDEOS」\n│ You dumb fuck, type something.\n│ I'm not psychic.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `╭─❏ 「 XVIDEOS」\n│ Provide a search query.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }
     if (text.length > 150) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 XVIDEOS」\n│ Your search is longer than your dick.\n│ Keep it under 150 chars, idiot.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `╭─❏ 「 XVIDEOS」\n│ Keep the query under 150 characters.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }
 
     const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36';
@@ -34,7 +34,7 @@ export default async (context) => {
         if (!firstHref) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `╭─❏ 「 XVIDEOS 」
-│ \n│ Couldn't find shit for "${text}".\n│ Try better keywords, retard.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ \n│ No results for "${text}".\n│ Try different keywords.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
 
         const videoUrl = `https://www.xvideos.com${firstHref}`;
@@ -65,11 +65,11 @@ export default async (context) => {
             mimetype: 'video/mp4',
             fileName: `${cleanTitle}.mp4`,
             caption: `╭─❏ 「 XVIDEOS」
-│ *${videoTitle.slice(0, 80)}*\n│ \n│ Go jerk off somewhere else.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+│ *${videoTitle.slice(0, 80)}*\n│ \n│ NSFW result.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
             contextInfo: {
                 externalAdReply: {
                     title: videoTitle.length > 80 ? videoTitle.substring(0, 77) + '...' : videoTitle,
-                    body: 'Suck it up',
+                    body: 'Tap to open',
                     thumbnailUrl: thumb || '',
                     sourceUrl: videoUrl,
                     mediaType: 2,
@@ -78,6 +78,6 @@ export default async (context) => {
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Everything broke because\n│ you're cursed. Fix your life.\n│ ${error.message?.slice(0, 60)}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Something went wrong.\n│ ${error.message?.slice(0, 60)}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     }
 };

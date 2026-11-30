@@ -13,7 +13,7 @@ let cap = `╭─❏ 「 SCREENSHOT」
 if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, `╭─❏ 「 USAGE 」
-│ Provide a website link to screenshot, moron.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
+│ Provide a website link to screenshot.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
 }
 
 const url = /^https?:\/\//i.test(text) ? text : `https://${text}`;
@@ -26,7 +26,7 @@ await client.sendMessage(m.chat, { image: { url: image }, caption: cap});
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
 
 sendInteractive(client, m, `╭─❏ 「 ERROR 」
-│ Screenshot failed. Probably your garbage link.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
+│ Screenshot failed. Check the link and try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
 
 }
 

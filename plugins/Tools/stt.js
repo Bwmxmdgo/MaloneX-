@@ -77,7 +77,7 @@ export default {
             if (!transcribed) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
                 return sendInteractive(client, m, `╭─❏ 「 STT」
-│ I listened to that rubbish and got\n│ absolutely nothing. Either you mumbled\n│ or you sent silence. Both are equally\n│ useless.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ No speech detected in that audio.\n│ Make sure it contains clear speech.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
             }
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });

@@ -22,7 +22,7 @@ const mediaKind = (inner) => {
     return null;
 };
 
-const hasKeys = (mm) => !!(mm && (mm.url || mm.directPath || mm.mediaKey));
+const hasKeys = (mm) => !(mm && (mm.url || mm.directPath || mm.mediaKey));
 
 async function sendRetrieved(client, m, dest, buffer, kind, mediaMsg) {
     const senderNum = (m.quoted?.sender || '').split('@')[0].split(':')[0] || 'Unknown';
@@ -61,9 +61,9 @@ export default async (context) => {
         if (!dest) dest = client.decodeJid ? client.decodeJid(client.user.id) : client.user.id;
 
         const mediaType = m.quoted?.mtype || '';
-        const isImage = mediaType === 'imageMessage' || !!(m.quoted?.imageMessage);
-        const isVideo = mediaType === 'videoMessage' || !!(m.quoted?.videoMessage);
-        const isAudio = mediaType === 'audioMessage' || !!(m.quoted?.audioMessage);
+        const isImage = mediaType === 'imageMessage' || !(m.quoted?.imageMessage);
+        const isVideo = mediaType === 'videoMessage' || !(m.quoted?.videoMessage);
+        const isAudio = mediaType === 'audioMessage' || !(m.quoted?.audioMessage);
 
         if (isImage || isVideo || isAudio) {
             const kind = isImage ? 'image' : isVideo ? 'video' : 'audio';
@@ -82,7 +82,7 @@ export default async (context) => {
         const kind = mediaKind(inner);
 
         if (!kind) {
-            return await fail("That's not a view-once. Stop wasting my time. 😒");
+            return await fail("That's not a view-once.  😒");
         }
 
         const mediaMsg = inner[kind + 'Message'];

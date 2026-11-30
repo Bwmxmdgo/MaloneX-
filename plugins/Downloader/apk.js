@@ -6,7 +6,7 @@ export default async (context) => {
     try {
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, "╭─❏ 「 APK」\n│ Provide an app name, you brainless creature!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗");
+            return sendInteractive(client, m, "╭─❏ 「 APK」\n│ Provide an app name.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗");
         }
 
         await client.sendMessage(m.chat, { react: { text: "⌛", key: m.reactKey } });

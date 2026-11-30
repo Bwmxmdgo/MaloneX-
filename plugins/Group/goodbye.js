@@ -31,7 +31,7 @@ export default async (context) => {
                 await updateGroupSetting(jid, 'goodbye', action);
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                 return await client.sendMessage(m.chat, {
-                    text: fmt(`Goodbye messages ${value.toUpperCase()}! ${action ? "Leavers will get roasted on their way out" : "Let them leave in silence like the nobodies they are"}`)
+                    text: fmt(`Goodbye messages ${value.toUpperCase()}! ${action ? "Leaving members will be announced" : "Goodbye messages are disabled"}`)
                 });
             }
 
@@ -50,8 +50,8 @@ export default async (context) => {
                 const btnV2 = new ButtonV2(client);
                 btnV2.setBody(bodyText)
 
-                    .addButton('𝐎𝐍', `${prefix}goodbye on`)
-                    .addButton('𝐎𝐅𝐅', `${prefix}goodbye off`);
+                  .addButton('𝐎𝐍', `${prefix}goodbye on`)
+                  .addButton('𝐎𝐅𝐅', `${prefix}goodbye off`);
                 await btnV2.send(m.chat, { userJid: client.user?.id || '' });
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             } catch {

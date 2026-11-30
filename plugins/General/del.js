@@ -1,7 +1,7 @@
 export default {
   name: 'del',
   aliases: ['delete', 'd'],
-  description: 'Deletes the replied-to or quoted message, you lazy fuck',
+  description: 'Deletes the replied-to or quoted message',
   run: async (context) => {
     const { client, m, botname } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -32,7 +32,7 @@ export default {
           remoteJid: m.chat,
           fromMe: m.key.fromMe || false,
           id: m.key.id,
-          ...(isGroup && (m.participant || m.sender) ? { participant: m.participant || m.sender } : {})
+         ...(isGroup && (m.participant || m.sender) ? { participant: m.participant || m.sender } : {})
         };
         await client.sendMessage(m.chat, { delete: selfDeleteKey }).catch(() => {});
       }

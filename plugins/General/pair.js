@@ -21,14 +21,14 @@ export default {
         try {
             if (!text) {
                 return await sendInteractive(client, m, `╭─❏ 「 Pᴀɪʀɪɴɢ」
-│ Oi genius, give me a number\n│ to pair with. You think I can\n│ read your mind?\n│ \n│ Usage: *${prefix}pair <number>*\n│ Example: *${prefix}pair 254712345678*\n│ Example: *${prefix}pair +1 234 567 8901*\n│ \n│ Spaces, dashes, plus signs...\n│ I'll clean that mess up for you.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Oi genius, give me a number\n│ to pair with. You think I can\n│ read your mind?\n│ \n│ Usage: *${prefix}pair <number>*\n│ Example: *${prefix}pair 254712345678*\n│ Example: *${prefix}pair +1 234 567 8901*\n│ \n│ Spaces, dashes, plus signs..\n│ I'll clean that mess up for you.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
             }
 
             const number = cleanNumber(text);
 
             if (number.length < 6 || number.length > 15) {
                 return await sendInteractive(client, m, `╭─❏ 「 Iɴᴠᴀʟɪᴅ Nᴜᴍʙᴇʀ」
-│ That number is garbage.\n│ Cleaned: ${number}\n│ Need 6-15 digits with country code.\n│ Try again with a real number.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Invalid number.\n│ Cleaned: ${number}\n│ Needs 6-15 digits with country code.\n│ Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
             }
 
             if (isPairingActive(number)) {
@@ -37,7 +37,7 @@ export default {
             }
 
             await sendInteractive(client, m, `╭─❏ 「 Pᴀɪʀɪɴɢ」
-│ Generating code for: ${number}\n│ Hold on, this takes a sec...\n│ Don't spam the command, idiot.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Generating code for: ${number}\n│ Hold on, this takes a sec..\n│ This takes a moment.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
 
             await startPairing(number, {
                 newsletterJid: '120363425667150709@newsletter',

@@ -12,7 +12,7 @@ await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             if (!text) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, `╭─❏ 「 USAGE 」
-│ Provide a term to search, you lazy fool.\n│ E.g: What is JavaScript!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
+│ Provide a term to search.\n│ Example: What is JavaScript\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
             }
             const con = await wiki.summary(text);
             const texa = `╭─❏ 「 WIKIPEDIA」

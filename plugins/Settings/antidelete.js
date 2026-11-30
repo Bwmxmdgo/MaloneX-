@@ -28,7 +28,7 @@ export default async (context) => {
 
           return await client.sendMessage(
             m.chat,
-            { text: formatStylishReply("ANTIDELETE", `Antidelete's already ${value.toUpperCase()}, you brain-dead fool! Stop wasting my time.\n│ \n│ 📌 Usage: ${prefix}antidelete on | ${prefix}antidelete off`) },
+            { text: formatStylishReply("ANTIDELETE", `Antidelete is already ${value.toUpperCase()}.\n│ \n│ 📌 Usage: ${prefix}antidelete on | ${prefix}antidelete off`) },
             { ad: true }
           );
         }
@@ -37,7 +37,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         return await client.sendMessage(
           m.chat,
-          { text: formatStylishReply("ANTIDELETE", `Antidelete ${value.toUpperCase()} activated! ${action ? 'No one\'s erasing shit on my watch, king!' : 'Deletions are free to slide, you\'re not worth catching.'}\n│ \n│ 📌 Usage: ${prefix}antidelete on | ${prefix}antidelete off`) },
+          { text: formatStylishReply("ANTIDELETE", `Antidelete ${value.toUpperCase()} activated! ${action ? 'Nothing gets deleted unnoticed now.' : 'Deletions are free to slide, deleted messages will not be retrieved.'}\n│ \n│ 📌 Usage: ${prefix}antidelete on | ${prefix}antidelete off`) },
           { ad: true }
         );
       }
@@ -50,7 +50,7 @@ export default async (context) => {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       await client.sendMessage(
         m.chat,
-        { text: formatStylishReply("ANTIDELETE", "Shit broke, couldn't mess with antidelete. Database or something's fucked. Try later.") },
+        { text: formatStylishReply("ANTIDELETE", "Couldn't update antidelete — database error. Try again later.") },
         { ad: true }
       );
     }

@@ -63,7 +63,7 @@ export default async (context) => {
         if (!sudoUsers.includes(numberToRemove)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return await sendInteractive(client, m, `╭─❏ 「 DELSUDO」
-│ This number isn't even a sudo user, idiot.
+│ That number is not a sudo user.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
@@ -73,7 +73,6 @@ export default async (context) => {
 
         await sendInteractive(client, m, `╭─❏ 「 DELSUDO」
 │ ${numberToRemove} removed from Sudo Users.
-│ Power revoked. Sucks to be them.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
     });

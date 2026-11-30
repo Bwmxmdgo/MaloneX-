@@ -20,7 +20,7 @@ export default async (context) => {
   if (text) {
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
     return client.sendMessage(m.chat, { text: `╭─❏ 「 Eʀʀᴏʀ」
-│ Yo, @${m.sender.split('@')[0].split(':')[0]}, what's with the extra\n│ bullshit? Just say ${prefix}credits, you moron.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` }, { mentions: [m.sender] });
+│ Extra input detected, @${m.sender.split('@')[0].split(':')[0]}.\n│ Usage: ${prefix}credits\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` }, { mentions: [m.sender] });
   }
 
   try {
@@ -36,6 +36,6 @@ export default async (context) => {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     console.error('Error in credits command:', error);
     await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Shit went sideways, can't show credits.\n│ Try again later, loser.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+│ Couldn't load credits.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
   }
 };

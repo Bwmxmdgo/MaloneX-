@@ -167,7 +167,7 @@ export default async (client, m) => {
         }
 
         return client.sendMessage(m.chat, {
-            text: fmt(`⚠️ @${sNum}, stop spamming!\n│ Reason: ${reason}\n│ Warns: ${warnCount}/${MAX_WARNS}\n│ Banned from using the bot.\n│ Keep it up and you're gone.`),
+            text: fmt(`⚠️ @${sNum}, stop spamming!\n│ Reason: ${reason}\n│ Warns: ${warnCount}/${MAX_WARNS}\n│ Banned from using the bot.\n│ Further violations will result in removal.`),
             mentions: [sender]
         });
     } catch (e) {

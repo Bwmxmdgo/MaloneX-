@@ -15,7 +15,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         return await sendInteractive(client, m, 
           `╭─❏ 「 PREFIX 」
-│ Already prefixless, you clueless twit! 😈
+│ No prefix is currently set.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
         );
@@ -24,8 +24,8 @@ export default async (context) => {
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
       await sendInteractive(client, m, 
         `╭─❏ 「 PREFIX 」
-│ Prefix obliterated! 🔥
-│ I’m prefixless now, bow down! 😈
+│ Prefix removed.
+│ Commands now run without a prefix.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
       );
@@ -34,8 +34,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         return await sendInteractive(client, m, 
           `╭─❏ 「 PREFIX 」
-│ Prefix is already ${newPrefix}, moron! 😈
-│ Try something new, fool! 🥶
+│ Prefix is already ${newPrefix}.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
         );
@@ -44,16 +43,15 @@ export default async (context) => {
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
       await sendInteractive(client, m, 
         `╭─❏ 「 PREFIX 」
-│ New prefix set to ${newPrefix}! 🔥
-│ Obey the new order, king! 😈
+│ New prefix set to ${newPrefix}.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
       );
     } else {
       await sendInteractive(client, m, 
         `╭─❏ 「 PREFIX 」
-│ Current Prefix: ${settings.prefix || 'No prefix, peasant! 🥶'}
-│ Use "${settings.prefix || '.'}prefix null" to go prefixless or "${settings.prefix || '.'}prefix <symbol>" to set one, noob!
+│ Current Prefix: ${settings.prefix || 'none'}
+│ Use "${settings.prefix || '.'}prefix null" to go prefixless or "${settings.prefix || '.'}prefix <symbol>" to set one.
 ╰───────────────
 > ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
       );
