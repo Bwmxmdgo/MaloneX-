@@ -1,5 +1,5 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
-import { dlFetchJson, pickDownload, mediaBuffer, verifyLink } from '../../lib/downloaderChain.js';
+import { resolveYoutubeVideo, resolveYoutubeAudio, extractYtId, dlFetchJson, pickDownload, mediaBuffer, verifyLink } from '../../lib/downloaderChain.js';
 
 const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -35,7 +35,26 @@ export default {
     }
 
     try {
-      const r = await faaAio(text.trim());
+      const url = text.trim();
+      if (/youtube\.com|youtu\.be/i.test(url)) {
+        const id = extractYtId(url);
+        if (!id) throw new Error('Invalid YouTube URL');
+        const wantsAudio = /\b(mp3|audio)\b/i.test(url);
+        const media = wantsAudio
+          ? await resolveYoutubeAudio(`https://youtube.com/watch?v=${id}`)
+          : await resolveYoutubeVideo(`https://youtube.com/watch?v=${id}`, '720');
+        const buf = await mediaBuffer(media);
+        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+        if (wantsAudio) {
+          return client.sendMessage(m.chat, {
+            audio: buf, mimetype: 'audio/mpeg', ptt: false,
+            fileName: `${(media.title || 'youtube-audio').slice(0, 60)}.mp3`
+          });
+        }
+        return client.sendMessage(m.chat, { video: buf, mimetype: 'video/mp4', caption: box('ALL IN ONE', String(media.title || 'YouTube Video').slice(0, 100)) });
+      }
+
+      const r = await faaAio(url);
       const link = pickDownload(r, 'video') || pickDownload(r, 'audio');
       if (!link) throw new Error('No downloadable media found for that link');
       await verifyLink(link);
