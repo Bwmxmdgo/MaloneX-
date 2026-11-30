@@ -1,6 +1,7 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { herokuAppName, getHerokuApiKey } from '../../config/settings.js';
+import { cmpVer, fetchLatestVersion, fetchRemoteHead, readDeployCommit, writeDeployCommit, evaluateBotSync } from '../../lib/updateCheck.js';
 import { exec, spawn } from 'child_process';
 import { promisify } from 'util';
 import axios from 'axios';
@@ -10,7 +11,7 @@ import path from 'path';
 const execAsync = promisify(exec);
 const fmt = (msg) => `╭─❏ 「 UPDATE」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
 const REPO = (process.env.GITHUB_REPO || 'brianmalone63/MaloneX-').replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '');
-const SKIP = new Set(['.git','node_modules','.env','config.env','session.json','creds.json','auth','Session','session']);
+const SKIP = new Set(['.git', 'node_modules', '.env', 'config.env', 'session.json', 'creds.json', 'auth', 'Session', 'session', '.deploy_commit']);
 const doRestart = (root) => {
     setTimeout(() => {
         exec('pm2 restart malonex || pm2 restart all', { cwd: root }, (err) => {
@@ -30,6 +31,13 @@ function readVersion(file) {
     try { return JSON.parse(fs.readFileSync(file, 'utf8')).version || null; } catch { return null; }
 }
 
+async function localHeadSha(opts) {
+    try {
+        const { stdout } = await execAsync('git rev-parse HEAD', opts);
+        return stdout.trim() || null;
+    } catch { return null; }
+}
+
 function baileysInfo(root) {
     try {
         const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
@@ -40,28 +48,11 @@ function baileysInfo(root) {
     return { repo: 'xhclintohn/Baileys', branch: 'test', installSpec: '@whiskeysockets/baileys@github:xhclintohn/Baileys#test' };
 }
 
-async function fetchLatestVersion(repo, branch) {
-    const res = await axios.get('https://raw.githubusercontent.com/' + repo + '/' + branch + '/package.json', {
-        timeout: 20000,
-        headers: { 'User-Agent': 'MaloneX' }
-    });
-    return res.data?.version || null;
-}
-
-function cmpVer(a, b) {
-    const pa = String(a).split('-')[0].split('.').map(n => parseInt(n, 10) || 0);
-    const pb = String(b).split('-')[0].split('.').map(n => parseInt(n, 10) || 0);
-    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-        if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
-    }
-    return 0;
-}
-
 async function reinstallBaileys(root, opts, installSpec) {
     await execAsync('npm install --no-audit --no-fund ' + installSpec, { ...opts, timeout: 10 * 60 * 1000 });
 }
 
-async function performGitUpdate(client, m, opts) {
+async function performGitUpdate(client, m, opts, root) {
     await sendInteractive(client, m, fmt('Git repo — pulling latest code...'));
     let branch = 'main';
     try {
@@ -70,6 +61,10 @@ async function performGitUpdate(client, m, opts) {
     } catch {}
     await execAsync('git fetch origin', opts);
     await execAsync('git reset --hard origin/' + branch, opts);
+    const { stdout: full } = await execAsync('git rev-parse HEAD', opts);
+    // record what this deployment now corresponds to, so future .update runs can
+    // verify sync by commit instead of relying on version bumps
+    writeDeployCommit(root, full.trim());
     const { stdout: head } = await execAsync('git rev-parse --short HEAD', opts);
     let depNote = 'deps ok';
     try { await execAsync('npm install --no-audit --no-fund', opts); depNote = 'deps installed'; } catch (e) { depNote = String(e.message||e).split('\n')[0]; }
@@ -120,6 +115,10 @@ async function performZipUpdate(client, m, opts, root) {
     fs.rmSync(exRoot, { recursive: true, force: true });
     let depNote = 'deps ok';
     try { await execAsync('npm install --no-audit --no-fund', opts); depNote = 'deps installed'; } catch (e) { depNote = String(e.message||e).split('\n')[0]; }
+    // the zip was cut from main's HEAD at download time; record the matching
+    // commit (tiny race if a push lands between download and this API call)
+    const headSha = await fetchRemoteHead(REPO, 'main').catch(() => null);
+    if (headSha) writeDeployCommit(root, headSha);
     return { depNote };
 }
 
@@ -142,15 +141,26 @@ export default {
 
                 let botLatest = null;
                 let bailsLatest = null;
-                let checkFailed = false;
-                try { botLatest = await fetchLatestVersion(REPO, 'main'); } catch { checkFailed = true; }
-                try { bailsLatest = await fetchLatestVersion(bInfo.repo, bInfo.branch); } catch { checkFailed = true; }
+                let remoteHead = null;
+                try { botLatest = await fetchLatestVersion(REPO, 'main'); } catch {}
+                try { bailsLatest = await fetchLatestVersion(bInfo.repo, bInfo.branch); } catch {}
+                try { remoteHead = await fetchRemoteHead(REPO, 'main'); } catch {}
+                const checkFailed = !botLatest && !remoteHead;
 
-                const botOutdated = !botLocal || (botLatest ? cmpVer(botLatest, botLocal) > 0 : false);
+                let isGit = false;
+                try { await execAsync('git rev-parse --is-inside-work-tree', opts); isGit = true; } catch {}
+                // git deployments: compare HEAD; zip deployments: compare the recorded commit
+                const localCommit = isGit ? await localHeadSha(opts) : readDeployCommit(root);
+
+                const sync = evaluateBotSync({ botLocal, botLatest, localCommit, remoteHead });
+                const botOutdated = sync.botOutdated;
                 const bailsOutdated = !bailsLocal || (bailsLatest ? cmpVer(bailsLatest, bailsLocal) > 0 : false);
 
+                const shortSha = (sha) => (sha ? String(sha).slice(0, 7) : 'unknown');
                 const statusLines = [
-                    'MaloneX: ' + (botLocal || 'unknown') + ' → ' + (botLatest || 'unknown') + (botOutdated ? ' ⬆️' : ' ✅'),
+                    'MaloneX: ' + (botLocal || 'unknown') + ' @ ' + shortSha(localCommit) + ' → '
+                        + (botLatest || 'unknown') + ' @ ' + shortSha(remoteHead)
+                        + (botOutdated ? ' ⬆️' : sync.unverified ? ' ⚠️' : sync.commitKnown ? ' ✅' : ''),
                     'Baileys: ' + (bailsLocal || 'not installed') + ' → ' + (bailsLatest || 'unknown') + (bailsOutdated ? ' ⬆️' : ' ✅')
                 ];
 
@@ -158,18 +168,26 @@ export default {
                     client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
                     const verdict = (botOutdated || bailsOutdated)
                         ? 'Update available — run .update to apply it.'
-                        : 'Everything is up to date.';
+                        : sync.unverified
+                            ? 'Version matches, but the deployed commit is not recorded.\n│ Run .update to sync and record the commit.'
+                            : sync.commitKnown
+                                ? 'Everything is up to date.'
+                                : 'Versions match, but the commit check could not reach GitHub.\n│ Run .update force to sync to be certain.';
                     return sendInteractive(client, m, fmt(statusLines.join('\n│ ') + '\n│ ' + verdict));
                 }
 
                 if (checkFailed && mode !== 'force') {
                     client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                    return sendInteractive(client, m, fmt(statusLines.join('\n│ ') + '\n│ Could not reach GitHub to check versions.\n│ Nothing was changed. Try again, or use .update force.'));
+                    return sendInteractive(client, m, fmt(statusLines.join('\n│ ') + '\n│ Could not reach GitHub to check for updates.\n│ Nothing was changed. Try again, or use .update force.'));
                 }
 
-                if (mode !== 'force' && !botOutdated && !bailsOutdated) {
+                if (mode !== 'force' && !botOutdated && !bailsOutdated && !sync.unverified) {
                     client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-                    return sendInteractive(client, m, fmt(statusLines.join('\n│ ') + '\n│ Already up to date — nothing to update.'));
+                    if (!sync.commitKnown) {
+                        return sendInteractive(client, m, fmt(statusLines.join('\n│ ')
+                            + '\n│ Versions match, but the commit check could not reach GitHub — sync cannot be verified.\n│ Nothing was changed. Run .update force to sync to be certain.'));
+                    }
+                    return sendInteractive(client, m, fmt(statusLines.join('\n│ ') + '\n│ Already up to date — verified at commit ' + shortSha(localCommit) + '.'));
                 }
 
                 await sendInteractive(client, m, fmt(statusLines.join('\n│ ') + '\n│ Updating' + (mode === 'force' ? ' (forced)' : '') + '...'));
@@ -186,11 +204,9 @@ export default {
                 }
 
                 const notes = [];
-                if (botOutdated || mode === 'force') {
-                    let isGit = false;
-                    try { await execAsync('git rev-parse --is-inside-work-tree', opts); isGit = true; } catch {}
+                if (botOutdated || sync.unverified || mode === 'force') {
                     if (isGit) {
-                        const r = await performGitUpdate(client, m, opts);
+                        const r = await performGitUpdate(client, m, opts, root);
                         notes.push('MaloneX updated to ' + r.head + ' (' + r.depNote + ')');
                     } else {
                         const r = await performZipUpdate(client, m, opts, root);

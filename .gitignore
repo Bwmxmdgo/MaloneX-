@@ -7,3 +7,4 @@ creds.json
 whatsasena.json
 .DS_Store
 *.session
+.deploy_commit
