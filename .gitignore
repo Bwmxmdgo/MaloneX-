@@ -4,5 +4,6 @@ node_modules/
 config.env
 session.json
 creds.json
+whatsasena.json
 .DS_Store
 *.session

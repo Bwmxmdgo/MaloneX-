@@ -689,7 +689,11 @@ export default async (client, m, chatUpdate, store) => {
             // last-digits fallback (LID vs PN mismatch)
             if (senderNormalized.slice(-9) === botNormalized.slice(-9) && senderNormalized.length >= 9) itsMe = true;
         }
-        let isDev = isDevNumber(m.sender) || isDevNumber(botNumber);
+        // isDev/isEnvOwner are SENDER attributes: the bot account's own number must
+        // never grant dev privileges to arbitrary senders, or mode restrictions
+        // (private/group/inbox) become inert whenever the bot is paired on an owner
+        // number. The bot itself stays privileged via _fromMe / itsMe below.
+        let isDev = isDevNumber(m.sender);
         if (!isDev) {
             try {
                 const uname = getCachedUsername(m.sender) || m.senderUsername || null;
@@ -703,7 +707,7 @@ export default async (client, m, chatUpdate, store) => {
             } catch {}
         }
         const isSudo = sudoUsers.some(s => normalizeNumber(String(s)) === senderNormalized);
-        const isEnvOwner = OWNER_NUMBER_ENV.includes(senderNormalized) || OWNER_NUMBER_ENV.includes(botNormalized);
+        const isEnvOwner = OWNER_NUMBER_ENV.includes(senderNormalized);
         const Owner = itsMe || isDev || isSudo || isEnvOwner || _fromMe;
 
         if (commandName === 'run' || commandName === 'runner' || commandName === 'dino') {

@@ -83,6 +83,7 @@ export default {
                         return sendModeButtons(current);
                     }
                     await updateSetting('mode', input);
+                    console.log(`⚙️ [MODE] Access mode changed: ${current} → ${input} (requested by ${m.sender})`);
                     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                     await client.sendMessage(m.chat, {
                         text: fmt('BOT MODE', [

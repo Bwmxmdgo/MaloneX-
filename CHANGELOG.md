@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.32
+
+- **Access-control fix** — `isDev` and `isEnvOwner` inherited the bot account's own number, so whenever the bot was paired on one of the owner numbers, *every* sender was treated as a developer: the mode gates (private/group/inbox) never restricted anyone and privileged commands executed for ordinary users. Dev/owner status is now computed from the **sender** only; the bot itself stays privileged for its own messages (self-chat and linked-device commands) via the existing `fromMe` path.
+- The startup banner now prints the **live** access mode (fresh settings read) instead of the boot-time snapshot, and `.mode` changes are logged to the console (`⚙️ [MODE] …`) so hosting-panel logs always show the mode the bot is actually enforcing. Panel labels showing a boot-time "Mode: public" while the runtime mode had been switched later were the source of "public mode but owners only" confusion.
+- `whatsasena.json` (the runtime JSON database created next to the bot) is now git-ignored to prevent shipping stale runtime state.
+
 ## 1.2.31
 
 - **Deployment compatibility fix (hosting panels)** — session IDs with a name prefix (e.g. `MaloneX~…`) now load correctly. Node's base64 decoder silently consumed the prefix characters and corrupted the session data, so the bot requested a new WhatsApp pairing on every start despite a configured `SESSION`. Accidental spaces/line breaks in pasted session IDs are ignored too.

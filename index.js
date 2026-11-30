@@ -1285,7 +1285,11 @@ async function startToxic() {
         console.log(chalk.green(`\n╭───(    `) + chalk.bold.cyan(`𝐌𝐚𝐥𝐨𝐧𝐞𝐗`) + chalk.green(`    )───`));
         console.log(chalk.green(`> ───≫ `) + chalk.yellow(`🚀 Connected Successfully`) + chalk.green(`<<───`));
         console.log(chalk.green(`> `) + chalk.white(`\`々\` 𝐒𝐭𝐚𝐭𝐮𝐬 : `) + chalk.green(`Started Successfully ✓`));
-        console.log(chalk.green(`> `) + chalk.white(`\`々\` 𝐌𝐨𝐝𝐞 : `) + chalk.cyan(`${settingss.mode || 'public'}`));
+        // print the LIVE access mode (fresh read), not the boot-time snapshot:
+        // a .mode change after startup must not leave the banner showing a stale value
+        let _bootMode = settingss?.mode || 'public';
+        try { const _freshMode = await getCachedSettings(); if (_freshMode?.mode) _bootMode = _freshMode.mode; } catch {}
+        console.log(chalk.green(`> `) + chalk.white(`\`々\` 𝐌𝐨𝐝𝐞 : `) + chalk.cyan(`${_bootMode}`));
         console.log(chalk.green(`╰───────────────\n`));
         global._toxicConnectTime = Date.now();
         if (global._toxicDrainTimer) clearTimeout(global._toxicDrainTimer);
