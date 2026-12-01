@@ -22,7 +22,9 @@ export default async (context) => {
       }
       url = video.url;
     }
-    const media = await resolveYoutubeVideo(url, '720');
+    // pass the search hit through so the resolver skips its own metadata lookup
+    const meta = video ? { title: video.title, channel: video.author?.name, duration: video.timestamp, seconds: video.seconds, thumbnail: video.thumbnail } : null;
+    const media = await resolveYoutubeVideo(url, '720', meta);
     const buf = await mediaBuffer(media);
     const title = (media.title || video?.title || 'video').slice(0, 80);
     await client.sendMessage(m.chat, {
