@@ -10,6 +10,15 @@ const MAX_GROUP_CACHE   = 150;
 const TRIM_GROUP_CACHE  = 75;
 const MAX_PRESENCE_MAP  = 300;
 const TRIM_PRESENCE_MAP = 150;
+const MAX_COUNT_KEYS    = 4000;
+
+// plain-object counters (per-sender / per-group) grow without bound over weeks
+function capCountObject(obj) {
+    if (!obj || typeof obj !== 'object') return;
+    const keys = Object.keys(obj);
+    if (keys.length <= MAX_COUNT_KEYS) return;
+    for (const k of keys.slice(0, keys.length - MAX_COUNT_KEYS)) delete obj[k];
+}
 
 function cleanTmp(maxAgeMs = MAX_AGE_MS) {
     const now = Date.now();
@@ -53,6 +62,14 @@ function cleanMemory() {
         if (global._statusSeen instanceof Set && global._statusSeen.size > 200) {
             global._statusSeen.clear();
         }
+    } catch {}
+
+    try {
+        capCountObject(global._toxicMsgCounts);
+        capCountObject(global._toxicMsgCountsToday);
+        capCountObject(global._toxicMsgCountsByGroup);
+        capCountObject(global._toxicStickerCounts);
+        capCountObject(global._toxicStickerCountsByGroup);
     } catch {}
 
     if (typeof global.gc === 'function') {

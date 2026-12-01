@@ -8,3 +8,9 @@ whatsasena.json
 .DS_Store
 *.session
 .deploy_commit
+Session/
+store.json
+database/bin/
+tmp/
+temp/
+*.db

@@ -569,8 +569,8 @@ export default async (client, m, chatUpdate, store) => {
         const rawBannedUsers = getCachedBannedSync();
         const rawBannedGroups = getCachedBannedGroupsSync();
         const fetchedSettings = getCachedSettingsSync();
-        getCachedSettings().catch(() => {});
-        getCachedBannedGroups().catch(() => {});
+        // NOTE: settingsCache.js self-refreshes on a 60s timer and invalidates on
+        // setting changes — per-message refresh calls here would be pure waste.
         const sudoUsers = Array.isArray(rawSudoUsers) ? rawSudoUsers : [];
         const bannedUsers = Array.isArray(rawBannedUsers) ? rawBannedUsers : [];
         const bannedGroups = Array.isArray(rawBannedGroups) ? rawBannedGroups : [];
