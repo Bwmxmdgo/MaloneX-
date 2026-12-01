@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Malone.jpg" width="100%" alt="MaloneX" />
+<img src="assets/malonex-logo.png" width="220" alt="MaloneX" />
 
 # MaloneX — WhatsApp Bot
 
