@@ -554,7 +554,12 @@ export default async (client, m, chatUpdate, store) => {
         };
         let _fmBody = (m.text || m.body || _deepText(m.message) || '').trim();
         if (!_fmBody) _fmBody = _deepText(m.message?.deviceSentMessage?.message || m.message).trim();
-        if (!_fmBody || !_allPfx.some(p => _fmBody.startsWith(p))) return;
+        let _curPfx = '';
+        try {
+            const _fmSettings = await getCachedSettings();
+            _curPfx = typeof _fmSettings?.prefix === 'string' ? _fmSettings.prefix.trim() : '';
+        } catch {}
+        if (!_fmBody || !(_allPfx.some(p => _fmBody.startsWith(p)) || (_curPfx && _fmBody.startsWith(_curPfx)))) return;
         m.text = _fmBody;
         m.body = _fmBody;
     }

@@ -15,6 +15,28 @@ function looksLikeCreds(obj) {
     return obj && typeof obj === 'object' && (obj.me || obj.signedIdentityKey || obj.noiseKey || obj.signedPreKey);
 }
 
+function sameLinkedDevice(a, b) {
+    try {
+        if (!a || !b) return false;
+        if (a.advSecretKey && b.advSecretKey) return a.advSecretKey === b.advSecretKey;
+        return !!a.signedIdentityKey && JSON.stringify(a.signedIdentityKey) === JSON.stringify(b.signedIdentityKey);
+    } catch { return false; }
+}
+
+let _keptLiveSessionLogged = false;
+function liveSessionOnDisk(credsPath, incomingCreds) {
+    try {
+        if (!fs.existsSync(credsPath)) return false;
+        const existing = JSON.parse(fs.readFileSync(credsPath, 'utf8'));
+        if (!looksLikeCreds(existing) || !sameLinkedDevice(existing, incomingCreds)) return false;
+        if (!_keptLiveSessionLogged) {
+            _keptLiveSessionLogged = true;
+            console.log('✅ Session already on disk — keeping existing keys (not overwriting from SESSION)');
+        }
+        return true;
+    } catch { return false; }
+}
+
 async function authenticationn() {
     try {
         const sessionDir = path.join(__dirname, '..', 'Session');
@@ -129,6 +151,7 @@ async function authenticationn() {
                 console.log('❌ Wrong session! — session bundle is missing valid credentials, existing session was not overwritten');
                 return;
             }
+            if (liveSessionOnDisk(credsPath, credsObj)) return;
             let written = 0;
             for (const [name, b64] of Object.entries(parsed.files)) {
                 if (!isSafeAuthFileName(name) || typeof b64 !== 'string') continue;
@@ -148,6 +171,7 @@ async function authenticationn() {
             console.log('❌ Wrong session! — session data is missing valid credentials, existing session was not overwritten');
             return;
         }
+        if (liveSessionOnDisk(credsPath, parsed)) return;
 
         fs.writeFileSync(credsPath, decodedText, 'utf8');
         console.log('✅ Session Successfully loaded');

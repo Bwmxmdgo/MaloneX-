@@ -1357,6 +1357,17 @@ async function startToxic() {
           return;
         }
 
+        if (reason === DisconnectReason.connectionReplaced || reason === 440) {
+          global._toxicShuttingDown = true;
+          if (global._toxicReconnectTimer) { clearTimeout(global._toxicReconnectTimer); global._toxicReconnectTimer = null; }
+          console.log(chalk.red('\n╭─❏ 「 SESSION REPLACED 」'));
+          console.log(chalk.red('│ Another instance is connected with this same SESSION (440).'));
+          console.log(chalk.yellow('│ Stop any other deployment using it. Exiting this one.'));
+          console.log(chalk.red('╰───────────────\n'));
+          setTimeout(() => process.exit(0), 1500);
+          return;
+        }
+
         if (reason === DisconnectReason.connectionClosed || reason === DisconnectReason.connectionLost || reason === DisconnectReason.timedOut || reason === 408 || reason === 503 || reason === 500 || reason === 515) {
           const delay = Math.min(baseReconnectDelay * Math.pow(1.5, reconnectAttempts), 30000);
           reconnectAttempts++;
