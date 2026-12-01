@@ -98,7 +98,8 @@ import { isUrl, generateMessageTag, getBuffer, getSizeMedia, fetchJson, sleep } 
 import authenticationn from './auth/auth.js';
 import { smsg } from './handlers/smsg.js';
 import { rememberPoll } from './lib/pollSecrets.js';
-import { getBannedUsers, banUser, mapLidToPhone, getPhoneFromLid } from './database/config.js';
+import { getBannedUsers, banUser, getSudoUsers, mapLidToPhone, getPhoneFromLid } from './database/config.js';
+import { createAnticall } from './lib/anticall.js';
 import { restoreFromGist, startBackupInterval } from './lib/dbBackup.js';
 import { getCachedSettings, getCachedSettingsSync, invalidateSettings } from './lib/settingsCache.js';
 import { botname } from './config/settings.js';
@@ -864,32 +865,21 @@ async function startToxic() {
       }, 60 * 1000);
     }
 
-    const processedCalls = new Set();
-    processedCallsInterval = setInterval(() => { processedCalls.clear(); }, 10 * 60 * 1000);
+    const anticall = createAnticall({
+      getSettings: () => getCachedSettings(),
+      getSudo: () => getSudoUsers(),
+      getBanned: () => getBannedUsers(),
+      ban: (num) => banUser(num),
+      isOwner: (jid) => isDevNumber(jid),
+      normalizeNumber,
+      resolveJid: resolveLidToJid,
+      reject: (callId, callFrom) => client.rejectCall(callId, callFrom),
+      send: (jid, content) => client.sendMessage(jid, content)
+    });
+    processedCallsInterval = setInterval(() => anticall.cleanup(), 10 * 60 * 1000);
 
-    client.ws.on('CB:call', async (json) => {
-      try {
-        const settingszs = await getCachedSettings();
-        if (!settingszs?.anticall) return;
-        const callId = json.content?.[0]?.attrs?.['call-id'];
-        let callerJid;
-        if (json.content?.[0]?.attrs?.['call-creatorAlt']) {
-          callerJid = json.content[0].attrs['call-creatorAlt'];
-        } else {
-          callerJid = json.content?.[0]?.attrs?.['call-creator'];
-        }
-        if (!callId || !callerJid) return;
-        if (callerJid.endsWith('@g.us')) return;
-        callerJid = resolveLidToJid(callerJid);
-        const callerNumber = normalizeNumber(callerJid);
-        if (processedCalls.has(callId)) return;
-        processedCalls.add(callId);
-        const fakeQuoted = { key: { participant: '0@s.whatsapp.net', remoteJid: '0@s.whatsapp.net', id: callId }, message: { conversation: "Verified" }, contextInfo: { mentionedJid: [callerJid], forwardingScore: 999, isForwarded: true } };
-        await client.rejectCall(callId, callerJid);
-        await client.sendMessage(callerJid, { text: "> Calling without permission is highly prohibited ⚠️!" }, { quoted: fakeQuoted });
-        const bannedUsers = await getBannedUsers();
-        if (!bannedUsers.includes(callerNumber)) await banUser(callerNumber);
-      } catch (callError) {}
+    client.ws.on('CB:call', (json) => {
+      anticall.onCallStanza(json).catch((e) => console.log('❌ [ANTICALL]:', e?.message || e));
     });
 
     if (!client._stealthPatched) {
