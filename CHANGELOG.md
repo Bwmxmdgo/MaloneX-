@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.0 — MaloneX identity redesign & update-system overhaul
+
+- **MaloneX design system** — new centralized formatter `lib/brand.js`: panel titles (`ICON MALONEX · MODULE`), short rules, bold-label rows, blockquoted hints, `👑 MaloneX · tagline · time` footers, ✅/❌ status indicators and branded error/success cards. Every redesigned response now speaks one visual language (see the official mockup) — no more `╭─❏` box walls or fancy-font command dumps.
+- **Menus redesigned** — `.menu` welcome card (greeting, version, prefix, mode, live command count, category browsing, navigation hints) keeps every delivery path (interactive product card → ButtonV2 → link-preview → plain list + menu audio). `.menu2` full text list and `.menu3` numbered interactive menu follow the same identity. `.fullmenu` reuses the shared category engine with the NSFW display restriction kept.
+- **Category menus unified** — all 18 `xxmenu` commands (`.downloadmenu`, `.ownermenu`, …) now render through one shared renderer `lib/categoryMenu.js`; the downloader menu shows the mockup's grouped layout (APK & Apps / Media Tools / Music & Audio / Video Tools / Others). Command names, aliases and descriptions unchanged.
+- **Command responses redesigned** — `.ping` now reports REAL measured latency (message round-trip) instead of a hardcoded fake, plus uptime, memory, Node version, bot version, platform and connection status. `.settings` is sectioned (Automation / Protection / Bot Control) with one readable block per setting — all 20 settings kept. `.owner`/`.dev` shows the premium owner-details card with live stats while keeping the interactive buttons and vcard.
+- **Update system fixed (root causes)** —
+  1. `session.json` (the deployed SESSION_ID) was tracked in git, so `git reset --hard` overwrote the deployed session on every update and forced re-pairing. It is now untracked, and the updater additionally snapshots/restores it around resets for legacy checkouts.
+  2. The Heroku rebuild posted a hardcoded repo/branch tarball; it now rebuilds from the deployment's own repo and branch.
+  3. Update temp files renamed `.toxic_update.*` → `.malonex_update.*` (legacy names still skipped during zip extraction).
+  4. Post-restart verification: the updater records the expected commit in `.update_pending` before restarting; on reconnect the bot reports the REAL outcome — "UPDATE VERIFIED" with version+commit, or a truthful failure with expected-vs-running and the ephemeral-host advice.
+  5. Update, Baileys-update and verification messages all use the MaloneX card language; `.update` permissions unchanged (public; owner bypasses the anti-spam cooldown).
+- Version bumped to 1.3.0 to mark the release.
+
 ## 1.2.32
 
 - **Access-control fix** — `isDev` and `isEnvOwner` inherited the bot account's own number, so whenever the bot was paired on one of the owner numbers, *every* sender was treated as a developer: the mode gates (private/group/inbox) never restricted anyone and privileged commands executed for ordinary users. Dev/owner status is now computed from the **sender** only; the bot itself stays privileged for its own messages (self-chat and linked-device commands) via the existing `fromMe` path.

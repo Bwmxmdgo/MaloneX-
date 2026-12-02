@@ -1,5 +1,7 @@
 import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { getSudoUsers, getBannedUsers } from '../../database/config.js';
+import { BRAND, version, rule, section, row, footer, note } from '../../lib/brand.js';
 
 export default {
   name: 'dev',
@@ -7,29 +9,59 @@ export default {
   description: 'Shows developer info with interactive contact card',
   run: async (context) => {
     const { client, m } = context;
-    await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
+    await client.sendMessage(m.chat, { react: { text: '👑', key: m.reactKey } });
 
     const devPhone = '254794730077';
-    const devName = 'MaloneX Dev';
+    const devName = 'Brian Malone';
     const devOrg = 'MaloneX Bot';
-    const githubUrl = 'https://github.com/brianmalone63/MaloneX-';
+    const githubUrl = BRAND.repo;
     const waUrl = `https://wa.me/${devPhone}`;
+
+    // Live bot stats for the info section (best-effort — never block the card).
+    let totalUsers = '—';
+    let bannedUsers = '—';
+    let totalGroups = '—';
+    try {
+      const [sudo, banned] = await Promise.all([getSudoUsers(), getBannedUsers()]);
+      totalUsers = String(sudo.length);
+      bannedUsers = String(banned.length);
+    } catch {}
+    try {
+      totalGroups = String(Object.keys(await client.groupFetchAllParticipating()).length);
+    } catch {}
+
+    const bodyText =
+      `*👑 ${BRAND.upper} · OWNER DETAILS*\n` + rule() + '\n' +
+      section('Owner') + '\n' +
+      row('Owner', `@${devPhone} 🇰🇪`, '👤') + '\n' +
+      row('Tag', `@${devName}`, '📌') + '\n' +
+      row('Status', 'Developer', '⚡') + '\n' +
+      '' + '\n' +
+      section('Info') + '\n' +
+      row('Total Users', totalUsers, '👥') + '\n' +
+      row('Banned Users', bannedUsers, '🚫') + '\n' +
+      row('Total Groups', totalGroups, '💬') + '\n' +
+      '' + '\n' +
+      section('Rules') + '\n' +
+      `• Don't call the owner's number\n` +
+      `• Be respectful — no spam\n` +
+      `• Serious bugs only` + '\n' +
+      note(`Respect the owner ❤️`) + '\n' +
+      rule() + '\n' +
+      footer(BRAND.taglines.owner, { withTime: false });
 
     try {
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-      
+
       await client.relayMessage(m.chat, {
         interactiveMessage: {
           header: {
-            title: "𝗢 𝗪 𝗡 𝗘 𝗥   ◦   𝗗 𝗘 𝗧 𝗔 𝗜 𝗟 𝗦",
+            title: `${BRAND.name} v${version()}`,
+            subtitle: BRAND.tagline,
             hasMediaAttachment: false
           },
-          body: {
-            text: "*乂  𝗢 𝗪 𝗡 𝗘 𝗥     ◦     𝗜 𝗡 𝗙 𝗢*\n✧ Tag : \n      ◦ @254794730077 🇰🇪\n\n✧ Rules : \n      ◦ _Don't call owner's number_\n      ◦ _Be respectful_\n      ◦ _Don't spam_\n      ◦ _Keep it clean_"
-          },
-          footer: {
-            text: "𝐌𝐚𝐥𝐨𝐧𝐞𝐗"
-          },
+          body: { text: bodyText },
+          footer: { text: footer('', { withTime: false }) },
           nativeFlowMessage: {
             buttons: [
               {
@@ -39,19 +71,19 @@ export default {
                   start_datetime: "2026-06-10T10:37:10.967Z",
                   end_datetime: "2026-06-10T10:47:10.967Z",
                   location: "MaloneX",
-                  booking_url: "https://wa.me/254794730077",
-                  phone_number: "+254794730077",
+                  booking_url: waUrl,
+                  phone_number: `+${devPhone}`,
                   booking_management_url: "https://brian.pairsite.space/",
-                  description: "*◦ 👤 Name  :*  𝐁𝐫𝐢𝐚𝐧 𝐌𝐚𝐥𝐨𝐧𝐞\n*◦ 📞 Number  :*  +254794730077\n*◦ 💭 Bio  :*  ABYSS🧃 \n*◦ ⚡ Status  :*  _Developer_\n*◦ Country  :*  Kenya\n",
+                  description: `*👤 Name:* ${devName}\n*📞 Number:* +${devPhone}\n*⚡ Status:* Developer\n*Country:* Kenya`,
                   email: "",
-                  display_text: "𝐌𝐨𝐫𝐞 𝐎𝐰𝐧𝐞𝐫𝐈𝐧𝐟𝐨",
+                  display_text: "Owner Info",
                   display_content: {
                     display_language: "en",
-                    display_meeting_type: "𝐈𝐧𝐟𝐨",
-                    display_bottom_sheet_header: "々   P R O F I L E     ◦     I N F O   々",
+                    display_meeting_type: "Info",
+                    display_bottom_sheet_header: "OWNER · PROFILE",
                     display_add_to_calendar_cta_text: "CALENDAR",
-                    display_view_on_maps_cta_text: "O W N E R     ◦     C O U N T R Y",
-                    display_manage_booking_cta_text: "🔥 𝐅𝐨𝐥𝐥𝐨𝐰",
+                    display_view_on_maps_cta_text: "COUNTRY",
+                    display_manage_booking_cta_text: "Follow",
                     display_manage_booking_not_supported_text: "OWNER NOT REGISTERED",
                     display_read_more: "READ MORE"
                   }
@@ -60,8 +92,15 @@ export default {
               {
                 name: "cta_url",
                 buttonParamsJson: JSON.stringify({
-                  display_text: "🟩 𝐎𝐰𝐧𝐞𝐫 𝐍𝐮𝐦𝐛𝐞𝐫",
-                  url: "https://wa.me/254794730077"
+                  display_text: "Owner Number",
+                  url: waUrl
+                })
+              },
+              {
+                name: "cta_url",
+                buttonParamsJson: JSON.stringify({
+                  display_text: "GitHub Repo",
+                  url: githubUrl
                 })
               }
             ],
@@ -69,7 +108,7 @@ export default {
           },
           contextInfo: {
             mentionedJid: [
-              "254794730077@s.whatsapp.net"
+              `${devPhone}@s.whatsapp.net`
             ]
           }
         }
@@ -86,8 +125,7 @@ export default {
     } catch (error) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${devName}\nORG:${devOrg};\nTEL;type=CELL;type=VOICE;waid=${devPhone}:+${devPhone}\nEND:VCARD`;
-      const fallbackText = `╭─❏ 「 DEVELOPER INFO」\n│ 👤 Name: ${devName}\n│ 🏢 Project: ${devOrg}\n│ 📞 Contact: +${devPhone}\n│ \n│ Don't spam the dev or you'll regret your existence.\n│ Serious bugs only — no "how do I use this" questions.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
-      await sendInteractive(client, m, fallbackText);
+      await sendInteractive(client, m, bodyText);
       await client.sendMessage(m.chat, { contacts: { displayName: devName, contacts: [{ vcard }] } });
     }
   }

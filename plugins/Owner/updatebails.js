@@ -4,9 +4,12 @@ import { exec } from 'child_process';
 import { promisify } from 'util';
 import fs from 'fs';
 import path from 'path';
+import { BRAND, rule, footer, note } from '../../lib/brand.js';
 
 const execAsync = promisify(exec);
 const BAILEYS_SPEC = '@whiskeysockets/baileys@github:xhclintohn/Baileys#test';
+
+const card = (body) => `*🚀 ${BRAND.upper} · BAILEYS UPDATE*\n${rule()}\n${body}\n${rule()}\n${footer(BRAND.taglines.update)}`;
 
 function readBaileysVersion(root) {
     try {
@@ -30,15 +33,10 @@ export default {
             const before = readBaileysVersion(root);
 
             try {
-                await sendInteractive(client, m,
-`╭─❏ 「 UPDATEBAILS 」
-│ Updating Baileys only...
-│ Installed now: ${before}
-│ node_modules is left in place — nothing is wiped.
-│ This is much lighter than a full reinstall.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
-                );
+                await sendInteractive(client, m, card(
+                    `Updating Baileys only…\nInstalled now: ${before}\n\n` +
+                    note('node_modules is left in place — nothing is wiped. Much lighter than a full reinstall.')
+                ));
 
                 const { stdout, stderr } = await execAsync(`npm install --no-audit --no-fund ${BAILEYS_SPEC}`, {
                     cwd: root,
@@ -51,35 +49,21 @@ export default {
                 const out = String(stdout || '').trim().split('\n').slice(-8).join('\n') || 'done';
                 const errTail = String(stderr || '').trim().split('\n').slice(-4).join('\n');
 
-                await sendInteractive(client, m,
-`╭─❏ 「 UPDATEBAILS 」
-│ Baileys updated ✅
-│ ${before} → ${after}
-│ 
-│ ${out.split('\n').map(l => '│ ' + l).join('\n')}
-${errTail ? '│ \n│ notes:\n' + errTail.split('\n').map(l => '│ ' + l).join('\n') + '\n' : ''}│ 
-│ Restart the bot from the panel so the new Baileys loads.
-│ The version number may stay the same if the test branch
-│ did not bump it — the install still pulls the latest test code.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
-                );
+                await sendInteractive(client, m, card(
+                    `*✅ Baileys updated*\n${before} → ${after}\n\n` +
+                    out +
+                    (errTail ? `\n\n*Notes:*\n${errTail}` : '') + '\n\n' +
+                    note('Restart the bot from the panel so the new Baileys loads. The version number may stay the same if the test branch did not bump it — the install still pulls the latest test code.')
+                ));
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
             } catch (e) {
                 const msg = e?.stderr || e?.message || String(e);
                 const short = String(msg).trim().split('\n').slice(-12).join('\n');
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                await sendInteractive(client, m,
-`╭─❏ 「 UPDATEBAILS 」
-│ Update failed ❌
-│ 
-${short.split('\n').map(l => '│ ' + l).join('\n')}
-│ 
-│ Nothing was deleted — the bot is still running on Baileys ${before}.
-│ Safe to try again, or restart from the panel instead.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
-                );
+                await sendInteractive(client, m, card(
+                    `*❌ Update failed*\n\n${short}\n\n` +
+                    note(`Nothing was deleted — the bot is still running on Baileys ${before}. Safe to try again, or restart from the panel instead.`)
+                ));
             }
         });
     }

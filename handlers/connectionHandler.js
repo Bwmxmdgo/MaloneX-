@@ -7,6 +7,8 @@ import { commands, totalCommands } from '../handlers/commandHandler.js';
 import { getDeviceMode } from '../lib/deviceMode.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 import { isToxicHosting } from '../lib/hostPlatform.js';
+import { buildUpdateReport } from '../lib/updateVerify.js';
+import { BRAND, version, rule, row, footer } from '../lib/brand.js';
 
 const botName = process.env.BOTNAME || "MaloneX";
 let hasSentStartMessage = false;
@@ -160,6 +162,13 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
       }
     }
 
+    // Report the true outcome of a pending update (post-restart verification).
+    // The marker is consumed on read, so this fires exactly once per update.
+    try {
+      const report = await buildUpdateReport();
+      if (report) await socket.sendMessage(botJid, { text: report });
+    } catch {}
+
     if (!hasSentStartMessage) {
       const isNewUser = !sudoUsers.includes(userId);
       if (isNewUser) {
@@ -174,32 +183,34 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
 
       const firstMessage = isNewUser
         ? [
-            `◈━━━━━━━━━━━━━━━━◈`,
-            `│❒ *${getGreeting()}*`,
-            `│❒ Welcome to *${botName}*! You're now connected.`,
-            ``,
-            `✨ *Bot Name*: ${botName}`,
-            `🔧 *Mode*: ${settings.mode}`,
-            `➡️ *Prefix*: ${settings.prefix}`,
-            `📦 *Commands*: ${totalCommands}`,
-            `🕒 *Time*: ${getCurrentTime()}`,
-            ``,
-            `│❒ *New User Alert*: You've been added to the sudo list.`,
-            ``,
-            `◈━━━━━━━━━━━━━━━━◈`
+            `*👑 ${BRAND.upper} · CONNECTED*`,
+            rule(),
+            `${getGreeting()}`,
+            '',
+            `Welcome to *${BRAND.name} v${version()}* — you're connected.`,
+            '',
+            row('Mode', settings.mode, '📡'),
+            row('Prefix', settings.prefix, '⌨️'),
+            row('Commands', String(totalCommands), '📦'),
+            row('Time', getCurrentTime(), '🕒'),
+            '',
+            `> *New user alert:* you've been added to the sudo list.`,
+            rule(),
+            footer(BRAND.taglines.menu)
           ].join("\n")
         : [
-            `◈━━━━━━━━━━━━━━━━◈`,
-            `│❒ *${getGreeting()}*`,
-            `│❒ Welcome back to *${botName}*! Connection established.`,
-            ``,
-            `✨ *Bot Name*: ${botName}`,
-            `🔧 *Mode*: ${settings.mode}`,
-            `➡️ *Prefix*: ${settings.prefix}`,
-            `📦 *Commands*: ${totalCommands}`,
-            `🕒 *Time*: ${getCurrentTime()}`,
-            ``,
-            `◈━━━━━━━━━━━━━━━━◈`
+            `*👑 ${BRAND.upper} · CONNECTED*`,
+            rule(),
+            `${getGreeting()}`,
+            '',
+            `Welcome back to *${BRAND.name} v${version()}* — connection established.`,
+            '',
+            row('Mode', settings.mode, '📡'),
+            row('Prefix', settings.prefix, '⌨️'),
+            row('Commands', String(totalCommands), '📦'),
+            row('Time', getCurrentTime(), '🕒'),
+            rule(),
+            footer(BRAND.taglines.menu)
           ].join("\n");
 
       const effectivePrefix = settings.prefix || '.';
@@ -214,36 +225,35 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
 
         if (device === 'ios') {
           const iosQuickText = [
-            `╭─❏ 「 Quick Start 」`,
-            `│ Use the commands below to get started:`,
-            `│`,
-            `│ ${effectivePrefix}menu — View all commands`,
-            `│ ${effectivePrefix}settings — Bot configuration`,
-            `│ ${effectivePrefix}ping — Check bot speed`,
-            `│ ${effectivePrefix}uptime — Bot uptime`,
-            `╰───────────────`,
-            `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
-            ``
+            `*⚡ ${BRAND.upper} · QUICK START*`,
+            rule(),
+            `• ${effectivePrefix}menu — view all commands`,
+            `• ${effectivePrefix}settings — bot configuration`,
+            `• ${effectivePrefix}ping — bot speed`,
+            `• ${effectivePrefix}uptime — bot uptime`,
+            rule(),
+            footer('')
           ].join('\n');
           await socket.sendMessage(botJid, { text: iosQuickText });
         } else {
           try {
             const btnV2 = new ButtonV2(socket);
-            btnV2.setBody(`*Bot is ready!*\n*Pick an option below to get started.*`)
-                .setFooter('> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗')
+            btnV2.setBody(`*${BRAND.name} is ready.*\nPick an option below to get started.`)
+                .setFooter(footer('', { withTime: false }))
                 .addButton('𝐌𝐞𝐧𝐮', `${effectivePrefix}menu`)
                 .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${effectivePrefix}settings`)
                 .addButton('𝐏𝐢𝐧𝐠', `${effectivePrefix}ping`);
             await btnV2.send(botJid, { userJid: socket.user?.id || '' });
           } catch {
             const quickText = [
-              `╭─❏ 「 Quick Start 」`,
-              `│ ${effectivePrefix}menu — View all commands`,
-              `│ ${effectivePrefix}settings — Bot configuration`,
-              `│ ${effectivePrefix}ping — Check bot speed`,
-              `│ ${effectivePrefix}uptime — Bot uptime`,
-              `╰───────────────`,
-              `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+              `*⚡ ${BRAND.upper} · QUICK START*`,
+              rule(),
+              `• ${effectivePrefix}menu — view all commands`,
+              `• ${effectivePrefix}settings — bot configuration`,
+              `• ${effectivePrefix}ping — bot speed`,
+              `• ${effectivePrefix}uptime — bot uptime`,
+              rule(),
+              footer('')
             ].join('\n');
             await socket.sendMessage(botJid, { text: quickText });
           }

@@ -1,5 +1,5 @@
 import { getCommandCategories } from '../../lib/menuCommands.js';
-import { getGreeting } from '../../lib/language.js';
+import { BRAND, version, rule, section, footer, menuHead, timeGreeting, ICON } from '../../lib/brand.js';
 
 const activeMenus = new Map();
 
@@ -15,11 +15,14 @@ const locationQuoted = (pushName) => ({
 
 const getCategoryText = (category) => {
     const cmds = category.commands || [];
+    if (!cmds.length) return null;
     return (
-        `╭─❏ 「 ${category.name}」\n` +
-        cmds.map(cmd => `│ *${cmd}*`).join('\n') +
-        `\n╰───────────────\n` +
-        `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+        `${ICON.menu} *${BRAND.upper} · ${category.name}*\n` +
+        rule() + '\n' +
+        section(`${category.name} — ${cmds.length} commands`) + '\n' +
+        cmds.map(cmd => `• *${cmd}*`).join('\n') + '\n' +
+        rule() + '\n' +
+        footer(BRAND.taglines.menu)
     );
 };
 
@@ -27,10 +30,10 @@ export default {
     name: 'menu3',
     description: 'Interactive category-based menu (reply with number)',
     run: async (context) => {
-        const { client, m, pict, botname, prefix, mode } = context;
+        const { client, m, pict, prefix, mode } = context;
         const userId = m.sender;
 
-        await client.sendMessage(m.chat, { react: { text: '🤖', key: m.key } });
+        await client.sendMessage(m.chat, { react: { text: '👑', key: m.key } });
 
         if (activeMenus.has(userId)) {
             const { handler } = activeMenus.get(userId);
@@ -40,23 +43,18 @@ export default {
 
         const { categories, total } = await getCommandCategories();
 
-        let greeting = 'Hello';
-        try { greeting = getGreeting(); } catch {}
-
+        const senderName = m.pushName || m.sender.split('@')[0].split(':')[0];
         const menuText =
-            `╭─❏ 「 Mᴇɴᴜ」\n` +
-            `│ \n` +
-            `│ ${greeting}, @${m.sender.split('@')[0].split(':')[0]}\n` +
-            `│ \n` +
-            `│ Bot: MALONEX\n` +
-            `│ Prefix: ${prefix}\n` +
-            `│ Mode: ${mode}\n` +
-            `│ Total Commands: ${total}\n` +
-            `│ \n` +
-            `│ Reply with a number:\n` +
-            categories.map((cat, i) => `│ ${i + 1}. ${cat.name}`).join('\n') + '\n' +
-            `╰───────────────\n` +
-            `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            `${ICON.menu} *${BRAND.upper} · MENU*\n` +
+            rule() + '\n' +
+            `*${BRAND.name.toUpperCase()}* — _${BRAND.tagline}_\n` +
+            menuHead({ senderName, prefix, mode, totalCommands: total }).join('\n') + '\n' +
+            rule() + '\n' +
+            section('Categories — reply with a number') + '\n' +
+            categories.map((cat, i) => `• *${i + 1}.* ${cat.name} (${cat.commands.length})`).join('\n') + '\n' +
+            `> Reply with a number to open a category. Send *0* to return here.\n` +
+            rule() + '\n' +
+            footer(BRAND.taglines.menu);
 
         const quoted = locationQuoted(m.pushName);
 

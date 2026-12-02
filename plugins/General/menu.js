@@ -12,14 +12,11 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 import { getGreeting } from '../../lib/language.js';
 import { getCommandCategories } from '../../lib/menuCommands.js';
+import { BRAND, version, timeGreeting, row, rule, footer, menuHead, note, ICON } from '../../lib/brand.js';
 
 const getTimeGreeting = () => {
     try { return getGreeting(); } catch {
-        const hour = new Date().getHours();
-        if (hour >= 5 && hour < 12) return 'Good morning';
-        if (hour >= 12 && hour < 17) return 'Good afternoon';
-        if (hour >= 17 && hour < 21) return 'Good evening';
-        return 'Good night';
+        return timeGreeting();
     }
 };
 
@@ -87,7 +84,10 @@ const registerCategoryHandler = async (client, m, pict, categories) => {
             const catName = selectedId.replace('menu_cat_', '');
             const cat = categories.find(c => c.name === catName);
             if (!cat) return;
-            const text = `╭─❏ 「 ${cat.name}」\n` + cat.commands.map(c => `│ *${c}*`).join('\n') + `\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            const text =
+                `${ICON.menu} *${BRAND.upper} · ${cat.name}*\n` + rule() + '\n' +
+                cat.commands.map(c => `• *${c}*`).join('\n') + '\n' + rule() + '\n' +
+                footer(BRAND.taglines.menu);
             await client.sendMessage(m.chat, { image: pict, caption: text, mentions: [m.sender] }, { quoted: msg });
         } catch (e) {
         }
@@ -109,7 +109,7 @@ export default {
     run: async (context) => {
         const { client, m, mode, pict, botname, prefix, totalCommands } = context;
 
-        await client.sendMessage(m.chat, { react: { text: '🤖', key: m.key } });
+        await client.sendMessage(m.chat, { react: { text: '👑', key: m.key } });
 
         const bodyText = m.body || '';
         const cleanText = bodyText.trimStart().slice(prefix.length).trimStart();
@@ -117,21 +117,24 @@ export default {
 
         if (cleanText !== '' && !['menu', 'commands', 'list', 'cmds', 'm', 'help', 'cmd', 'commandlist', 'allcmds'].includes(firstWord)) {
             const commandName = cleanText.split(' ')[0];
-            return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ Unexpected text after "${commandName}".\n│ Use *${prefix}menu* on its own.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m,
+                `*${ICON.error} ${BRAND.upper} · MENU*\n` + rule() + '\n' +
+                `*❌ UNEXPECTED TEXT*\n\nText after "${commandName}" was ignored.\n` +
+                note(`Use ${prefix}menu on its own.`) + '\n' + rule() + '\n' + footer());
         }
 
-        const greeting = getTimeGreeting();
+        const senderName = m.pushName || m.sender.split('@')[0].split(':')[0];
+        const menuHeadLines = [
+            `*${BRAND.name.toUpperCase()}* — _${BRAND.tagline}_`,
+            '',
+            ...menuHead({ senderName, prefix, mode, totalCommands }),
+            '',
+            note(`Browse categories below, send ${prefix}menu3 to pick by number, or ${prefix}menu2 for the full text list.`)
+        ];
+        const menuCaption = menuHeadLines.join('\n');
+
         const menuText =
-            `╭─❏ 「 Mᴇɴᴜ」\n` +
-            `│ \n` +
-            `│ ${greeting}, @${m.sender.split('@')[0].split(':')[0]}\n` +
-            `│ \n` +
-            `│ Bot: MALONEX\n` +
-            `│ Prefix: ${prefix}\n` +
-            `│ Mode: ${mode}\n` +
-            `│ \n` +
-            `│ Select a category below.\n` +
-            `╰───────────────`;
+            `${ICON.menu} *${BRAND.upper} · MENU*\n` + rule() + '\n' + menuCaption + '\n' + rule() + '\n' + footer(BRAND.taglines.menu);
 
         const sections = [
             {
@@ -172,38 +175,23 @@ export default {
 
         if (device === 'ios') {
             const iosMenuText =
-                `╭─❏ 「 Mᴇɴᴜ」\n` +
-                `│ \n` +
-                `│ ${greeting}, @${m.sender.split('@')[0].split(':')[0]}\n` +
-                `│ \n` +
-                `│ Bot: MALONEX\n` +
-                `│ Prefix: ${prefix}\n` +
-                `│ Mode: ${mode}\n` +
-                `│ \n` +
-                `│ ⌜ 𝘾𝙤𝙧𝙚 𝘾𝙤𝙢𝙢𝙖𝙣𝙙𝙨 ⌟\n` +
-                `│ ${prefix}fullmenu — Display all commands\n` +
-                `│ ${prefix}dev — Send developer contact\n` +
-                `│ ${prefix}bug — Report a bug to dev\n` +
-                `│ \n` +
-                `│ 𝙄𝙣𝙛𝙤 𝘽𝙤𝙩\n` +
-                `│ ${prefix}ping — Check bot speed\n` +
-                `│ ${prefix}settings — Show bot settings\n` +
-                `│ ${prefix}mode — Toggle bot mode\n` +
-                `│ ${prefix}uptime — Check bot uptime\n` +
-                `│ \n` +
-                `│ 𝘾𝙖𝙩𝙚𝙜𝙤𝙧𝙮 𝙈𝙚𝙣𝙪𝙨\n` +
-                `│ ${prefix}generalmenu — General commands\n` +
-                `│ ${prefix}settingsmenu — Bot settings commands\n` +
-                `│ ${prefix}ownermenu — Owner only commands\n` +
-                `│ ${prefix}groupmenu — Group management\n` +
-                `│ ${prefix}aimenu — AI & chat commands\n` +
-                `│ ${prefix}downloadmenu — Media downloaders\n` +
-                `│ ${prefix}editingmenu — Media editing tools\n` +
-                `│ ${prefix}effectsmenu — Text effect commands\n` +
-                `│ ${prefix}utilsmenu — Utility commands\n` +
-                `│ ${prefix}privacymenu — Privacy commands\n` +
-                `╰───────────────\n` +
-                `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+                `${ICON.menu} *${BRAND.upper} · MENU*\n` + rule() + '\n' +
+                `*${BRAND.name.toUpperCase()}* — _${BRAND.tagline}_\n` +
+                menuHead({ senderName, prefix, mode, totalCommands }).join('\n') + '\n' + rule() + '\n' +
+                `*▸ CORE*\n` +
+                `• ${prefix}fullmenu — all commands\n` +
+                `• ${prefix}dev — developer contact\n` +
+                `• ${prefix}bug — report a bug\n\n` +
+                `*▸ INFO*\n` +
+                `• ${prefix}ping — bot speed\n` +
+                `• ${prefix}settings — bot settings\n` +
+                `• ${prefix}mode — toggle mode\n` +
+                `• ${prefix}uptime — bot uptime\n\n` +
+                `*▸ CATEGORIES*\n` +
+                `• ${prefix}generalmenu · ${prefix}settingsmenu · ${prefix}ownermenu\n` +
+                `• ${prefix}groupmenu · ${prefix}aimenu · ${prefix}downloadmenu\n` +
+                `• ${prefix}editingmenu · ${prefix}effectsmenu · ${prefix}utilsmenu\n` +
+                `• ${prefix}privacymenu\n` + rule() + '\n' + footer(BRAND.taglines.menu);
             await client.sendMessage(m.chat, {
                 text: iosMenuText, mentions: [m.sender]
             });
@@ -226,35 +214,23 @@ export default {
                 rows: [
                     {
                         title: cat.name,
-                        description: `There are ${cat.commands.length} commands`,
+                        description: `${cat.commands.length} commands`,
                         id: `menu_cat_${cat.name}`
                     }
                 ]
             }));
             const quoted = locationQuoted(m.pushName);
-            const caption =
-                `╭─❏ 「 Mᴇɴᴜ」\n` +
-                `│ \n` +
-                `│ ${greeting}, @${m.sender.split('@')[0].split(':')[0]}\n` +
-                `│ \n` +
-                `│ Bot: MALONEX\n` +
-                `│ Prefix: ${prefix}\n` +
-                `│ Mode: ${mode}\n` +
-                `│ Total Commands: ${totalCommands}\n` +
-                `│ \n` +
-                `│ Select a category below.\n` +
-                `╰───────────────`;
             const payload = {
                 interactiveMessage: {
                     header: {
-                        title: botname || 'Menu',
-                        subtitle: '',
+                        title: botname || BRAND.name,
+                        subtitle: BRAND.tagline,
                         hasMediaAttachment: true,
                         productMessage: {
                             product: {
                                 productImage: media.imageMessage,
-                                title: botname || 'Menu',
-                                description: 'Official MaloneX pairing site',
+                                title: botname || BRAND.name,
+                                description: `v${version()} · ${BRAND.tagline}`,
                                 currencyCode: '',
                                 retailerId: '',
                                 url: HOSTING_URL,
@@ -263,12 +239,9 @@ export default {
                             businessOwnerJid: '0@s.whatsapp.net'
                         }
                     },
-                    body: { text: caption },
+                    body: { text: menuCaption },
                     footer: {
-                        text: `You can as well use:
-> ${prefix}menu2 (Full Text List)
-> ${prefix}menu3 (Interactive Reply Menu)
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                        text: `${footer(BRAND.taglines.menu)}\n> ${prefix}menu2 (full list) · ${prefix}menu3 (numbered)`
                     },
                     nativeFlowMessage: {
                         buttons: [
@@ -312,8 +285,8 @@ export default {
                                 button_title: 'Tap Here!'
                             },
                             tap_target_configuration: {
-                                title: botname || 'Menu',
-                                description: 'WhatsApp Bot',
+                                title: botname || BRAND.name,
+                                description: BRAND.tagline,
                                 canonical_url: HOSTING_URL,
                                 domain: HOSTING_URL,
                                 button_index: 0
@@ -345,7 +318,7 @@ export default {
         try {
             const btnV2 = new ButtonV2(client);
             btnV2.setBody(menuText)
-               .setFooter('> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗')
+               .setFooter(footer(''))
                .setThumbnail(pict)
                .addButton('𝐅𝐮𝐥𝐥𝐌𝐞𝐧𝐮', `${prefix}fullmenu`)
                .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${prefix}settings`)
@@ -356,17 +329,17 @@ export default {
                 const msg = generateWAMessageFromContent(m.chat, proto.Message.fromObject({
                     interactiveMessage: {
                         body: { text: menuText },
-                        footer: { text: '> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗' },
+                        footer: { text: footer('') },
                         header: { hasMediaAttachment: false },
                         contextInfo: {
                             mentionedJid: [m.sender],
                             externalAdReply: {
-                                title: `${botname}`,
-                                body: `Hello ${m.pushName}! Enjoy exploring the menu.`,
+                                title: botname || BRAND.name,
+                                body: BRAND.tagline,
                                 mediaType: 1,
                                 thumbnail: pict,
                                 mediaUrl: '',
-                                sourceUrl: 'https://github.com/brianmalone63/MaloneX-',
+                                sourceUrl: BRAND.repo,
                                 showAdAttribution: false,
                                 renderLargerThumbnail: true }
                         },
@@ -377,8 +350,8 @@ export default {
                                     name: 'cta_url',
                                     buttonParamsJson: JSON.stringify({
                                         display_text: 'GitHub Repo',
-                                        url: 'https://github.com/brianmalone63/MaloneX-',
-                                        merchant_url: 'https://github.com/brianmalone63/MaloneX-'
+                                        url: BRAND.repo,
+                                        merchant_url: BRAND.repo
                                     })
                                 },
                                 {
@@ -397,23 +370,23 @@ export default {
             } catch {
                 await client.sendMessage(m.chat, {
                     image: pict,
-                    caption: menuText + '\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗',
+                    caption: menuText,
                     mentions: [m.sender],
                     contextInfo: {
                         externalAdReply: {
-                            title: `${botname}`,
-                            body: `Hello ${m.pushName}! Enjoy exploring the menu.`,
+                            title: botname || BRAND.name,
+                            body: BRAND.tagline,
                             mediaType: 1,
                             thumbnail: pict,
                             mediaUrl: '',
-                            sourceUrl: 'https://github.com/brianmalone63/MaloneX-',
+                            sourceUrl: BRAND.repo,
                             showAdAttribution: false,
                             renderLargerThumbnail: true }
                     }
                 });
                 await client.sendMessage(m.chat, {
                     listMessage: {
-                        title: '𝐕𝐈𝐄𝐖 𝐎𝐏𝐓𝐈𝐎𝐍𝐒',
+                        title: 'VIEW OPTIONS',
                         description: 'Select a category to view its commands.',
                         buttonText: 'Browse Commands',
                         listType: 1,
@@ -421,7 +394,7 @@ export default {
                             title: s.title,
                             rows: s.rows.map(r => ({ title: r.title, description: r.description, rowId: r.id }))
                         })),
-                        footer: '' } });
+                        footer: BRAND.name } });
             }
         }
         }

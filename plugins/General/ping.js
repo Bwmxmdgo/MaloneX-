@@ -1,14 +1,6 @@
-import { botname } from '../../config/settings.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { detectHostingPlatform } from '../../lib/hostPlatform.js';
-
-const getGreeting = () => {
-    const hour = new Date().getHours();
-    if (hour >= 5 && hour < 12) return 'Good morning';
-    if (hour >= 12 && hour < 17) return 'Good afternoon';
-    if (hour >= 17 && hour < 21) return 'Good evening';
-    return 'Good night';
-};
+import { BRAND, card, rule, section, row, footer, timeGreeting, version } from '../../lib/brand.js';
 
 const getPlatform = () => {
     const plat = process.platform;
@@ -25,15 +17,15 @@ export default {
     aliases: ['p', 'speed', 'latency', 'response', 'pong'],
     description: 'Checks the bot response time and server status',
     run: async (context) => {
-        const { client, m, toxicspeed, prefix } = context;
-        const bName = botname || 'MaloneX';
+        const { client, m, prefix } = context;
         try {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             await client.sendMessage(m.chat, { react: { text: '⚡', key: m.reactKey } });
 
-            const startTime = Date.now();
-            const latency = Date.now() - startTime;
-            const responseSpeed = (toxicspeed || latency / 1000 || 0.0094).toFixed(4);
+            // Real round-trip latency: how long ago WhatsApp delivered this
+            // command to us, i.e. the delivery leg the sender actually waits for.
+            const msgTs = Number(m.messageTimestamp) || 0;
+            const latency = msgTs > 0 ? Math.max(0, Date.now() - msgTs * 1000) : 0;
 
             const formatUptime = (seconds) => {
                 const d = Math.floor(seconds / 86400);
@@ -45,17 +37,39 @@ export default {
 
             const mem = process.memoryUsage();
             const usedMB = (mem.heapUsed / 1024 / 1024).toFixed(2);
-            const totalMB = (mem.heapTotal / 1024 / 1024).toFixed(2);
             const displayName = m.pushName || m.sender.split('@')[0].split(':')[0];
-            const greeting = getGreeting();
             const platform = await detectHostingPlatform(getPlatform());
+            const connected = !!(client?.user?.id);
 
-            const text = `╭─❏ 「 Pɪɴɢ 」\n│ ${greeting}, ${displayName}\n│ Prefix : ${prefix || '.'}\n╰───────────────\n\n╭─❏ 「 Iɴꜰᴏ 」\n│ 𝐋𝐚𝐭𝐞𝐧𝐜𝐲 : ${responseSpeed}ms\n│ 𝐒𝐞𝐫𝐯𝐞𝐫 𝐓𝐢𝐦𝐞 : ${new Date().toLocaleString()}\n│ 𝐔𝐩𝐭𝐢𝐦𝐞 : ${formatUptime(process.uptime())}\n│ 𝐌𝐞𝐦𝐨𝐫𝐲 : ${usedMB}/${totalMB} MB\n│ 𝐍𝐨𝐝𝐞𝐉𝐒 : ${process.version}\n│ 𝐏𝐥𝐚𝐭𝐟𝐨𝐫𝐦 : ${platform}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            const text = card({
+                module: 'PING',
+                body: [
+                    `Hello, *${displayName}* — ${timeGreeting().toLowerCase()}.`,
+                    '',
+                    section('Performance'),
+                    row('Latency', latency > 0 ? `${latency} ms` : 'instant (<1 ms)', '⚡'),
+                    row('Uptime', formatUptime(process.uptime()), '⏱'),
+                    '',
+                    section('System'),
+                    row('Memory', `${usedMB} MB`, '💾'),
+                    row('Node.JS', process.version, '🟢'),
+                    row('Bot Version', `v${version()}`, '📦'),
+                    row('Platform', platform, '🐧'),
+                    row('Connection', connected ? '✅ Connected' : '❌ Disconnected', '📡'),
+                    '',
+                    connected ? '💚 *Bot is running smoothly.*' : '⚠️ *Connection issue detected.*',
+                    '',
+                    row('Prefix', prefix || '.', '⌨️')
+                ],
+                tagline: BRAND.taglines.ping
+            });
 
             await sendInteractive(client, m, text);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         } catch (error) {
-            await m.reply(`╭─❏ 「 Pɪɴɢ 」\n│ Something went wrong.\n│ ${error.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m,
+                `*❌ ${BRAND.upper} · PING*\n` + rule() + '\n' +
+                `*❌ FAILED*\n\n${error.message}\n` + rule() + '\n' + footer(''));
         }
     }
 };

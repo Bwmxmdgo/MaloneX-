@@ -2,18 +2,9 @@ import { prepareWAMessageMedia } from '@whiskeysockets/baileys';
 import sharp from 'sharp';
 import { DateTime } from 'luxon';
 import { getCommandCategories } from '../../lib/menuCommands.js';
+import { BRAND, version, row, rule, sectionRaw, footer, menuHead, commandList, timeGreeting } from '../../lib/brand.js';
 
 const HOSTING_URL = 'https://brian.pairsite.space/';
-
-const toFancyFont = (text) => {
-    const fonts = {
-        'A': '𝘼', 'B': '𝘽', 'C': '𝘾', 'D': '𝙿', 'E': '𝙀', 'F': '𝙁', 'G': '𝙂', 'H': '𝙃', 'I': '𝙄', 'J': '𝙅', 'K': '𝙆', 'L': '𝙇', 'M': '𝙈',
-        'N': '𝙉', 'O': '𝙊', 'P': '𝙋', 'Q': '𝙌', 'R': '𝙍', 'S': '𝙎', 'T': '𝙏', 'U': '𝙐', 'V': '𝙑', 'W': '𝙒', 'X': '𝙓', 'Y': '𝙔', 'Z': '𝙕',
-        'a': '𝙖', 'b': '𝙗', 'c': '𝙘', 'd': '𝙙', 'e': '𝙚', 'f': '𝙛', 'g': '𝙜', 'h': '𝙝', 'i': '𝙞', 'j': '𝙟', 'k': '𝙠', 'l': '𝙡', 'm': '𝙢',
-        'n': '𝙣', 'o': '𝙤', 'p': '𝙥', 'q': '𝙦', 'r': '𝙧', 's': '𝙨', 't': '𝙩', 'u': '𝙪', 'v': '𝙫', 'w': '𝙬', 'x': '𝙭', 'y': '𝙮', 'z': '𝙯'
-    };
-    return text.toLowerCase().split('').map(char => fonts[char] || char).join('');
-};
 
 export default {
     name: 'menu2',
@@ -22,33 +13,26 @@ export default {
     run: async (context) => {
         const { client, m, pict, botname, prefix, mode } = context;
 
-        await client.sendMessage(m.chat, { react: { text: '🤖', key: m.key } });
+        await client.sendMessage(m.chat, { react: { text: '👑', key: m.key } });
 
         const { categories, total } = await getCommandCategories();
 
-        const hour = DateTime.now().setZone('Africa/Nairobi').hour;
-        const greeting = hour >= 5 && hour < 12 ? 'Good Morning' : hour >= 12 && hour < 18 ? 'Good Afternoon' : hour >= 18 && hour < 22 ? 'Good Evening' : 'Good Night';
-        const time = DateTime.now().setZone('Africa/Nairobi').toLocaleString(DateTime.TIME_SIMPLE);
-
-        let menuText = `${HOSTING_URL}\n\n` +
-            `╭─❏ 「 Fᴜʟʟ Mᴇɴᴜ」\n` +
-            `│ ${greeting}, @${m.sender.split('@')[0].split(':')[0]}\n` +
-            `│ \n` +
-            `│ Bot: ${botname}\n` +
-            `│ Total Commands: ${total}\n` +
-            `│ Time: ${time}\n` +
-            `│ Prefix: ${prefix || 'None'}\n` +
-            `│ Mode: ${mode}\n` +
-            `│ Library: Baileys\n` +
-            `╰───────────────\n\n`;
-
-        categories.forEach(cat => {
-            menuText += `╭─❏ 「 ${cat.name}」\n`;
-            menuText += cat.commands.map(cmd => `│ *${toFancyFont(cmd)}*`).join('\n');
-            menuText += `\n╰───────────────\n\n`;
-        });
-
-        menuText += `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const senderName = m.pushName || m.sender.split('@')[0].split(':')[0];
+        const menuTextParts = [
+            `*👑 ${BRAND.upper} · FULL MENU*`,
+            rule(),
+            `Hello, *${senderName}* — ${timeGreeting().toLowerCase()}.`,
+            ...menuHead({ senderName, prefix, mode, totalCommands: total }),
+            rule()
+        ];
+        for (const cat of categories) {
+            menuTextParts.push(sectionRaw(`${cat.name} (${cat.commands.length})`));
+            menuTextParts.push(commandList(cat.commands, { perLine: 3 }).join('\n'));
+            menuTextParts.push('');
+        }
+        menuTextParts.push(rule());
+        menuTextParts.push(footer(BRAND.taglines.menu));
+        const menuText = menuTextParts.join('\n').trim();
 
         try {
             if (!pict?.length) throw new Error('no menu image');
@@ -65,10 +49,10 @@ export default {
             const payload = {
                 extendedTextMessage: {
                     endCardTiles: [],
-                    text: menuText.trim(),
+                    text: menuText,
                     matchedText: HOSTING_URL,
-                    description: `Powered by ${botname || 'MaloneX'}`,
-                    title: botname || 'Menu',
+                    description: `Powered by ${botname || BRAND.name}`,
+                    title: botname || BRAND.name,
                     previewType: 0,
                     jpegThumbnail: media.imageMessage.jpegThumbnail,
                     thumbnailDirectPath: media.imageMessage.directPath,
@@ -92,7 +76,7 @@ export default {
             await client.relayMessage(m.chat, payload, {});
         } catch {
             await client.sendMessage(m.chat, {
-                text: menuText.trim(),
+                text: menuText,
                 mentions: [m.sender]
             });
         }
