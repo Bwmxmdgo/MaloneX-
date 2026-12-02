@@ -1,6 +1,8 @@
 import { getGroupSettings, addWarn, resetWarn, getWarnLimit } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
+import { legacyCard } from '../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
@@ -12,7 +14,7 @@ const _pNum = (p) => {
     return _num(p.lid || base);
 };
 
-const fmt = (msg) => `╭─❏ 「 ANTISTICKER 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const fmt = (msg) => `${legacyCard(`ANTISTICKER`, `\${msg}`)}`;
 
 export default async (client, m) => {
     try {
@@ -42,7 +44,8 @@ export default async (client, m) => {
         if (isAdmin) return;
         if (!isBotAdmin) {
             return client.sendMessage(m.chat, {
-                text: fmt(`@${sNum} sent a sticker.\nMake me admin to enforce anti-sticker.`),
+                text: fmt(`@${sNum} sent a sticker.
+Make me admin to enforce anti-sticker.`),
                 mentions: [sender]
             });
         }
@@ -60,7 +63,8 @@ export default async (client, m) => {
 
         if (mode === 'delete' || mode === 'on') {
             return client.sendMessage(m.chat, {
-                text: fmt(`🚫 @${sNum}, stickers are not allowed here.\n│ Sticker deleted.`),
+                text: fmt(`🚫 @${sNum}, stickers are not allowed here.
+Sticker deleted.`),
                 mentions: [sender]
             });
         }
@@ -68,7 +72,9 @@ export default async (client, m) => {
         if (mode === 'kick') {
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch (kErr) {}
             return client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${sNum} KICKED!\n│ Reason: stickers are not allowed here.\n│ Stickers are not allowed here.`),
+                text: fmt(`🚨 @${sNum} KICKED!
+Reason: stickers are not allowed here.
+Stickers are not allowed here.`),
                 mentions: [sender]
             });
         }
@@ -81,12 +87,18 @@ export default async (client, m) => {
             await resetWarn(m.chat, sNum);
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch (kErr) {}
             return client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${sNum} KICKED!\n│ Reason: stickers are not allowed here\n│ Warns: ${count}/${MAX_WARNS}.`),
+                text: fmt(`🚨 @${sNum} KICKED!
+Reason: stickers are not allowed here
+Warns: ${count}/${MAX_WARNS}.`),
                 mentions: [sender]
             });
         }
         return client.sendMessage(m.chat, {
-            text: fmt(`⚠️ @${sNum}, warned!\n│ Reason: stickers are not allowed here\n│ Sticker deleted.\n│ Warns: ${count}/${MAX_WARNS}\n│ ${remaining} more and you're out. 😈`),
+            text: fmt(`⚠️ @${sNum}, warned!
+Reason: stickers are not allowed here
+Sticker deleted.
+Warns: ${count}/${MAX_WARNS}
+${remaining} more and you're out. 😈`),
             mentions: [sender]
         });
     } catch (e) {}

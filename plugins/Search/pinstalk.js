@@ -1,10 +1,12 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { nexrayGet } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `╭─❏ 「 PINTEREST PROFILE」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const fmt = (msg) => `${legacyCard(`PINTEREST PROFILE`, `\${msg}`)}`;
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, fmt(`Example: ${prefix}pinstalk username`));
@@ -16,14 +18,14 @@ export default async (context) => {
     const num = (v) => (v === undefined || v === null ? '-' : Number(v).toLocaleString('en-US'));
     const lines = [
       `📌 Name: ${d.full_name || '-'}`,
-      `│ @${d.username || username}`,
-      `│ Bio: ${(d.bio || '-').slice(0, 200)}`,
-      `│ Followers: ${num(d.stats?.followers)}`,
-      `│ Following: ${num(d.stats?.following)}`,
-      `│ Pins: ${num(d.stats?.pins)}`,
-      `│ Boards: ${num(d.stats?.boards)}`,
-      `│ Website: ${d.website || '-'}`,
-      `│ Profile: ${d.profile_url || '-'}`
+      `@${d.username || username}`,
+      `Bio: ${(d.bio || '-').slice(0, 200)}`,
+      `Followers: ${num(d.stats?.followers)}`,
+      `Following: ${num(d.stats?.following)}`,
+      `Pins: ${num(d.stats?.pins)}`,
+      `Boards: ${num(d.stats?.boards)}`,
+      `Website: ${d.website || '-'}`,
+      `Profile: ${d.profile_url || '-'}`
     ].join('\n');
     const avatar = d.avatar || d.avatarUrl || d.image || d.thumbnail;
     if (avatar) {

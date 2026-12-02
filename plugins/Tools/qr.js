@@ -1,6 +1,8 @@
 import QRCode from 'qrcode';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'qr',
     alias: ['qrcode', 'qrgen'],
@@ -10,8 +12,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 QR CODE」
-│ Usage: ${prefix}qr <text or link>\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`QR CODE`, `Usage: \${prefix}qr <text or link>`)}`);
         }
         try {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -21,8 +22,7 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             await client.sendMessage(m.chat, {
                 image: imgBuffer,
-                caption: `╭─❏ 「 QR CODE」
-│ Scan with any QR reader.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                caption: `${legacyCard(`QR CODE`, `Scan with any QR reader.`)}`
             });
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

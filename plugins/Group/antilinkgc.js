@@ -1,10 +1,12 @@
 import { getGroupSettings, updateGroupSetting, getWarnLimit } from '../../database/config.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     const { client, m, args, isAdmin, isBotAdmin, prefix } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-    const fmt = (msg) => `╭─❏ 「 ANTILINKGC」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const fmt = (msg) => `${legacyCard(`ANTILINKGC`, `\${msg}`)}`;
 
     if (!m.isGroup) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -41,12 +43,18 @@ export default async (context) => {
                 value === 'warn' ? "Delete + warn. Kick at warn limit." :
                 value === 'delete' ? "Delete only. No warn/kick." :
                 "Instant kick on WA group/channel links.";
-            return await client.sendMessage(m.chat, { text: fmt(`Antilinkgc set to *${value.toUpperCase()}*.\n│ ${desc}`) });
+            return await client.sendMessage(m.chat, { text: fmt(`Antilinkgc set to *${value.toUpperCase()}*.
+${desc}`) });
         }
 
         const currentMode = String(groupSettings.antilinkgc || "off").toUpperCase();
         const warnLimit = await getWarnLimit(m.chat);
-        const bodyText = fmt(`Current mode: *${currentMode}*\n│ Warn limit: *${warnLimit}*\n│ \n│ Usage: ${prefix}antilinkgc off | on | delete | warn | kick\n│ \n│ Only flags chat.whatsapp.com and whatsapp.com/channel links.`);
+        const bodyText = fmt(`Current mode: *${currentMode}*
+Warn limit: *${warnLimit}*
+
+Usage: ${prefix}antilinkgc off | on | delete | warn | kick
+
+Only flags chat.whatsapp.com and whatsapp.com/channel links.`);
         await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
         return await client.sendMessage(m.chat, { text: bodyText });
     } catch (error) {

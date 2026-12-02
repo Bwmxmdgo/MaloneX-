@@ -1,6 +1,8 @@
 import { getGroupSettings, getKnownBots } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
+import { legacyCard } from '../lib/brand.js';
+
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 const _pNum = (p) => {
     const phone = p.phoneNumber || p.phone_number || '';
@@ -10,7 +12,7 @@ const _pNum = (p) => {
     return _num(p.lid || base);
 };
 
-const fmt = (msg) => `╭─❏ 「 ANTIBOT 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const fmt = (msg) => `${legacyCard(`ANTIBOT`, `\${msg}`)}`;
 
 const BURST_WINDOW_MS = 3000;
 const BURST_THRESHOLD = 10;
@@ -98,7 +100,8 @@ async function punish(client, m, senderNum, trackKey, mode, forceKick) {
         if (_isRecentlyKicked(noAdminKey)) return;
         _markKicked(noAdminKey);
         return client.sendMessage(m.chat, {
-            text: fmt(`🤖 Spotted @${sNum} looking bot-like, but I can't act.\n│ Make me admin so ANTIBOT can kick bots.`),
+            text: fmt(`🤖 Spotted @${sNum} looking bot-like, but I can't act.
+Make me admin so ANTIBOT can kick bots.`),
             mentions: [sender]
         }).catch(() => {});
     }
@@ -108,7 +111,8 @@ async function punish(client, m, senderNum, trackKey, mode, forceKick) {
         _markKicked(trackKey);
         try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
         return client.sendMessage(m.chat, {
-            text: fmt(`🤖 @${sNum} was removed.\n│ Bot accounts are not allowed here.`),
+            text: fmt(`🤖 @${sNum} was removed.
+Bot accounts are not allowed here.`),
             mentions: [sender]
         });
     }
@@ -119,7 +123,8 @@ async function punish(client, m, senderNum, trackKey, mode, forceKick) {
 
     if (count < MAX_WARNS) {
         return client.sendMessage(m.chat, {
-            text: fmt(`👀 @${sNum} looks like a bot. Bots aren't allowed.\n│ Warning ${count}/${MAX_WARNS}.`),
+            text: fmt(`👀 @${sNum} looks like a bot. Bots aren't allowed.
+Warning ${count}/${MAX_WARNS}.`),
             mentions: [sender]
         });
     }
@@ -128,7 +133,8 @@ async function punish(client, m, senderNum, trackKey, mode, forceKick) {
     _markKicked(trackKey);
     try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
     return client.sendMessage(m.chat, {
-        text: fmt(`🤖 @${sNum} was removed.\n│ Bot accounts are not allowed here.`),
+        text: fmt(`🤖 @${sNum} was removed.
+Bot accounts are not allowed here.`),
         mentions: [sender]
     });
 }

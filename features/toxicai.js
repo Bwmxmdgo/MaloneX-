@@ -1,5 +1,7 @@
 import fetch from 'node-fetch';
 
+import { legacyCard } from '../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 const GH_USERNAME = process.env.GITHUB_OWNER || '';
@@ -60,16 +62,15 @@ function boxWrap(text, title) {
         if (!t) { processed.push('├'); continue; }
         if (/https?:\/\/\S+/.test(t)) {
             processed.push('├');
-            processed.push(`│ ${t}`);
+            processed.push(`${t}`);
             processed.push('├');
         } else {
-            processed.push(`│ ${line}`);
+            processed.push(`${line}`);
         }
     }
     const body = processed.join('\n');
-    return `╭─❏ 「 ${title}」
-│
-${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    return `${legacyCard(`\${title}`, `
+\${body}`)}`;
 }
 
 function isClearIntent(text) {
@@ -112,14 +113,17 @@ async function processEmbeddedCalls(content, executeTool) {
         let toolResult;
         try { toolResult = await executeTool(call.name, call.args); }
         catch (e) { toolResult = 'ran into an error. Try again.'; }
-        cleaned = cleaned.replace(call.full, `\n[${call.name}]: ${toolResult}\n`);
+        cleaned = cleaned.replace(call.full, `
+[${call.name}]: ${toolResult}
+`);
         results.push(toolResult);
     }
     return { cleaned: cleaned.replace(/\n{3 }/g, '\n\n').trim(), results };
 }
 
 function buildSystemPrompt(lastRepo) {
-    const repoCtx = lastRepo ? `\nLast repo you worked with this session: "${lastRepo}". When the user says "it", "that repo", "the one I just made", "the same one" — they mean "${lastRepo}".` : '';
+    const repoCtx = lastRepo ? `
+Last repo you worked with this session: "${lastRepo}". When the user says "it", "that repo", "the one I just made", "the same one" — they mean "${lastRepo}".` : '';
     return `You are MaloneAgent — a capable GitHub AI assistant working exclusively for your owner.
 
 PERSONALITY:
@@ -256,7 +260,9 @@ export default async (context) => {
             if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.message || 'failed'); }
             const r = await res.json();
             setLastRepo(m.sender, r.name);
-            return `created "${r.name}" (${r.private ? '🔒 private' : '🌐 public'}) — done 🤦🏻\n\n${r.html_url}`;
+            return `created "${r.name}" (${r.private ? '🔒 private' : '🌐 public'}) — done 🤦🏻
+
+${r.html_url}`;
         } catch (e) { return `couldn't create repo 😒 — ${e.message}`; }
     }
 
@@ -285,7 +291,9 @@ export default async (context) => {
             if (!res.ok) return `rename failed 😒 check names`;
             const r = await res.json();
             setLastRepo(m.sender, newName);
-            return `renamed "${oldName}" → "${newName}" — that's done ✅\n\n${r.html_url}`;
+            return `renamed "${oldName}" → "${newName}" — that's done ✅
+
+${r.html_url}`;
         } catch { return 'ran into an error renaming 😒'; }
     }
 
@@ -299,7 +307,9 @@ export default async (context) => {
             if (!res.ok) return 'upload failed 😒 check the repo and path';
             const r = await res.json();
             setLastRepo(m.sender, repo);
-            return `uploaded "${filePath}" to ${repo} — complete ✅\n\n${r.content?.html_url || `https://github.com/${owner}/${repo}/blob/main/${filePath}`}`;
+            return `uploaded "${filePath}" to ${repo} — complete ✅
+
+${r.content?.html_url || `https://github.com/${owner}/${repo}/blob/main/${filePath}`}`;
         } catch { return 'ran into an error uploading 😒'; }
     }
 
@@ -322,7 +332,8 @@ export default async (context) => {
             const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`, { headers: ghHeaders });
             if (!res.ok) return `couldn't find that file 😒`;
             const data = await res.json();
-            if (Array.isArray(data)) return `Contents of ${filePath}:\n` + data.map(f => `- ${f.name} (${f.type})`).join('\n');
+            if (Array.isArray(data)) return `Contents of ${filePath}:
+` + data.map(f => `- ${f.name} (${f.type})`).join('\n');
             if (!data.content) return 'file found but no readable content';
             const content = Buffer.from(data.content, 'base64').toString('utf8');
             setLastRepo(m.sender, repo);
@@ -335,7 +346,9 @@ export default async (context) => {
             const res = await fetch('https://api.github.com/user', { headers: ghHeaders });
             if (!res.ok) return 'something went wrong 😒';
             const u = await res.json();
-            return `${u.login} | ${u.name || 'no name set'} | ${u.public_repos} public repos | ${u.followers} followers\n\nhttps://github.com/${u.login}`;
+            return `${u.login} | ${u.name || 'no name set'} | ${u.public_repos} public repos | ${u.followers} followers
+
+https://github.com/${u.login}`;
         } catch { return 'ran into an error 😒'; }
     }
 
@@ -345,7 +358,11 @@ export default async (context) => {
             if (!res.ok) return `repo "${repo}" not found or no access 😒`;
             const r = await res.json();
             setLastRepo(m.sender, r.name);
-            return `${r.full_name} — ${r.description || 'no description'}\n⭐ ${r.stargazers_count} | 🍴 ${r.forks_count} | ${r.private ? '🔒 private' : '🌐 public'}\nLang: ${r.language || 'unknown'}\n\n${r.html_url}`;
+            return `${r.full_name} — ${r.description || 'no description'}
+⭐ ${r.stargazers_count} | 🍴 ${r.forks_count} | ${r.private ? '🔒 private' : '🌐 public'}
+Lang: ${r.language || 'unknown'}
+
+${r.html_url}`;
         } catch { return 'ran into an error 😒'; }
     }
 
@@ -368,7 +385,9 @@ export default async (context) => {
             if (!res.ok) return 'issue creation failed 😒';
             const r = await res.json();
             setLastRepo(m.sender, repo);
-            return `issue created in "${repo}" — done 😤\n\n${r.html_url}`;
+            return `issue created in "${repo}" — done 😤
+
+${r.html_url}`;
         } catch { return 'ran into an error creating the issue 😒'; }
     }
 
@@ -379,7 +398,9 @@ export default async (context) => {
             });
             if (res.status === 204) {
                 setLastRepo(m.sender, repo);
-                return `starred "${repo}" ⭐ done, you're welcome.\n\nhttps://github.com/${owner}/${repo}`;
+                return `starred "${repo}" ⭐ done, you're welcome.
+
+https://github.com/${owner}/${repo}`;
             }
             return 'star failed 😒 check the repo name';
         } catch { return 'ran into an error starring 😒'; }
@@ -485,7 +506,8 @@ export default async (context) => {
                               const toolResult = await executeTool(fm[1].trim(), args);
                               toolsRan.push(toolResult);
                               turnMessages.push({ role: 'assistant', content: `[executed ${fm[1]}]` });
-                              turnMessages.push({ role: 'user', content: `Tool result: ${toolResult}\nNow give your final reply.` });
+                              turnMessages.push({ role: 'user', content: `Tool result: ${toolResult}
+Now give your final reply.` });
                               continue;
                           } catch {}
                       }
@@ -536,7 +558,9 @@ export default async (context) => {
         if (finalReply && toolsRan.length) {
             for (const _tr of toolsRan) {
                 const _ghM = String(_tr).match(/https:\/\/github\.com\/\S+/);
-                if (_ghM && !finalReply.includes(_ghM[0])) finalReply += `\n\n${_ghM[0]}`;
+                if (_ghM && !finalReply.includes(_ghM[0])) finalReply += `
+
+${_ghM[0]}`;
             }
         }
 
@@ -544,9 +568,8 @@ export default async (context) => {
         await client.sendMessage(m.chat, { text: boxWrap(finalReply, 'MALONEAGENT') });
         if (imageUploadedUrl) {
             await client.sendMessage(m.chat, {
-                text: `╭─❏ 「 IMAGE UPLOADED」
-│
-│ 🔗 ${imageUploadedUrl}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                text: `${legacyCard(`IMAGE UPLOADED`, `
+🔗 \${imageUploadedUrl}`)}`
             });
         }
         try { await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }); } catch {}

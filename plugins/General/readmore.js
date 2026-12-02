@@ -1,4 +1,6 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 const MORE = String.fromCharCode(8206);
 const READ_MORE = MORE.repeat(4001);
 
@@ -11,8 +13,8 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 READ MORE」
-│ Usage: ${prefix}readmore visible text|hidden text\n│ The text after | will be hidden.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`READ MORE`, `Usage: \${prefix}readmore visible text|hidden text
+The text after | will be hidden.`)}`);
         }
         const parts = text.split('|');
         const visible = parts[0] || '';

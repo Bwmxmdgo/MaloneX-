@@ -1,7 +1,9 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
   import { sendInteractive } from '../../lib/sendInteractive.js';
 
-  const fmt = (msg) => `╭─❏ 「 GCNAME 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+  const fmt = (msg) => `${legacyCard(`GCNAME`, `\${msg}`)}`;
 
   export default {
     name: 'gcname',
@@ -31,7 +33,7 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
         const newName = (text || '').trim();
         if (!newName) {
           client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-          return sendInteractive(client, m, fmt('Provide a new group name.\n│ Usage: .gcname NewGroupName'));
+          return sendInteractive(client, m, fmt('Provide a new group name.\nUsage: .gcname NewGroupName'));
         }
 
         if (newName.length > 100) {

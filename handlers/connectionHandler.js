@@ -238,7 +238,8 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
         } else {
           try {
             const btnV2 = new ButtonV2(socket);
-            btnV2.setBody(`*${BRAND.name} is ready.*\nPick an option below to get started.`)
+            btnV2.setBody(`*${BRAND.name} is ready.*
+Pick an option below to get started.`)
                 .setFooter(footer('', { withTime: false }))
                 .addButton('𝐌𝐞𝐧𝐮', `${effectivePrefix}menu`)
                 .addButton('𝐒𝐞𝐭𝐭𝐢𝐧𝐠𝐬', `${effectivePrefix}settings`)

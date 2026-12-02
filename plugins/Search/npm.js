@@ -1,6 +1,8 @@
 import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'npm',
     aliases: ['npmsearch', 'npmjs'],
@@ -13,8 +15,7 @@ export default {
             const query = (text || '').trim();
             if (!query) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 NPM 」
-│ Give me a package name, you useless human.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`NPM`, `Give me a package name, you useless human.`)}`);
             }
 
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -27,24 +28,31 @@ export default {
             const objects = data?.objects || [];
             if (objects.length === 0) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                return sendInteractive(client, m, `│ No packages found for "${query}".\n│ Your search skills are as bad as your life choices.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `No packages found for "${query}".
+Your search skills are as bad as your life choices.
+━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`);
             }
 
-            let resultText = `╭─❏ 「 NPM SEARCH」
-`;
+            let resultText = `${legacyCard(`NPM SEARCH`, ``)}`;
 
             objects.forEach((obj, index) => {
                 const pkg = obj.package;
-                resultText += `│ ${index + 1}. ${pkg.name} v${pkg.version}\n`;
-                if (pkg.description) resultText += `│   ${pkg.description.slice(0, 60)}\n`;
-                resultText += `│   npmjs.com/package/${pkg.name}\n│ \n`;
+                resultText += `${index + 1}. ${pkg.name} v${pkg.version}
+`;
+                if (pkg.description) resultText += `  ${pkg.description.slice(0, 60)}
+`;
+                resultText += `  npmjs.com/package/${pkg.name}
+
+`;
             });
 
             if (data.total > 5) {
-                resultText += `│ ...and ${data.total - 5} more results\n`;
+                resultText += `...and ${data.total - 5} more results
+`;
             }
 
-            resultText += "╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗";
+            resultText += '';
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             await sendInteractive(client, m, resultText);
@@ -52,8 +60,7 @@ export default {
         } catch (error) {
             console.error('NPM search error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 NPM ERROR」
-│ NPM search failed. ${error.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`NPM ERROR`, `NPM search failed. \${error.message}`)}`);
         }
     }
 };

@@ -3,6 +3,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const MODES = {
     public:  { emoji: '🌐', label: 'PUBLIC',  desc: 'Everyone can use commands, anywhere.' },
     private: { emoji: '🔒', label: 'PRIVATE', desc: 'Only you (the owner) can use commands.' },
@@ -25,8 +27,9 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
             const fmt = (title, lines) => {
-                const body = (Array.isArray(lines) ? lines : [lines]).map(l => `│ ${l}`).join('\n');
-                return `╭─❏ 「 ${title}」\n│\n${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+                const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
+                return `${legacyCard(`\${title}`, `
+\${body}`)}`;
             };
 
             const sendModeButtons = async (currentMode) => {
@@ -51,7 +54,7 @@ export default {
                 try {
                     const btnV2 = new ButtonV2(client);
                     btnV2.setBody(bodyText)
-                        .setFooter('> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗')
+                        .setFooter('> 👑 *MaloneX*')
                         .addButton('🌐 PUBLIC', `${prefix}mode public`)
                         .addButton('🔒 PRIVATE', `${prefix}mode private`)
                         .addButton('👥 GROUP', `${prefix}mode group`);

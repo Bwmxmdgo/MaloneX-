@@ -1,13 +1,15 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { nexrayGet, mediaBuffer } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
   name: 'threads',
   alias: ['threadsdl', 'tdl'],
   run: async (context) => {
     const { client, m, text, prefix } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-    const fmt = (msg) => `╭─❏ 「 THREADS」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const fmt = (msg) => `${legacyCard(`THREADS`, `\${msg}`)}`;
     if (!text) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       return sendInteractive(client, m, fmt(`Example: ${prefix}threads https://www.threads.net/@user/post/xxx`));

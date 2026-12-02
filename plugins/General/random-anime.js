@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const QUERY = `query ($page: Int) { Page(page: $page, perPage: 1) { media(type: ANIME, sort: POPULARITY_DESC) { title { romaji english } coverImage { large } averageScore episodes status format seasonYear description siteUrl } } }`;
 
 export default async (context) => {
@@ -24,15 +26,12 @@ export default async (context) => {
         const status = data.status || 'Unknown';
         const score = data.averageScore ? `${data.averageScore}%` : 'Unknown';
 
-        const message = `╭─❏ 「 Rᴀɴᴅᴏᴍ Aɴɪᴍᴇ」
-│ Title: ${title}
-│ Episodes: ${episodes}
-│ Status: ${status}
-│ Score: ${score}
-│ Synopsis: ${synopsis}
-│ URL: ${data.siteUrl}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const message = `${legacyCard(`RANDOM ANIME`, `Title: \${title}
+Episodes: \${episodes}
+Status: \${status}
+Score: \${score}
+Synopsis: \${synopsis}
+URL: \${data.siteUrl}`)}`;
 
         if (imageUrl) {
             await client.sendMessage(m.chat, { image: { url: imageUrl }, caption: message });
@@ -42,7 +41,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ An error occurred fetching anime.\n│ Try again, weeb.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        sendInteractive(client, m, `${legacyCard(`ERROR`, `An error occurred fetching anime.
+Try again, weeb.`)}`);
     }
 };

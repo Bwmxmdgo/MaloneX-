@@ -1,5 +1,7 @@
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import { promises as fs } from 'fs';
@@ -55,7 +57,7 @@ export default async (context) => {
         const { client, m, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 ADDCMD」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`ADDCMD`, `\${msg}`)}`;
 
         const trimmed = (text || '').trim();
         const firstSpace = trimmed.search(/\s/);
@@ -99,7 +101,8 @@ export default async (context) => {
         try { await fs.access(targetPath); exists = true; } catch {}
         if (exists) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, fmt(`A command named "${name}" already exists in General.\n│ Use delcmd ${name} first to replace it.`));
+            return sendInteractive(client, m, fmt(`A command named "${name}" already exists in General.
+Use delcmd ${name} first to replace it.`));
         }
 
         try {
@@ -113,7 +116,8 @@ export default async (context) => {
         }
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        await sendInteractive(client, m, fmt(`Command "${name}" added to General.\n│ Restarting to load it...`));
+        await sendInteractive(client, m, fmt(`Command "${name}" added to General.
+Restarting to load it...`));
         setTimeout(() => { process.exit(0); }, 2000);
     });
 };

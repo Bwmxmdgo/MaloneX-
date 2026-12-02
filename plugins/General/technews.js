@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'technews',
     aliases: ['techupdates', 'latestnews'],
@@ -13,18 +15,18 @@ export default {
             const articles = res.data || [];
             if (!articles.length) throw new Error('No articles');
             const headlines = articles.map((a, i) =>
-                `│ [${i+1}] ${(a.title?.rendered||'').replace(/&amp;/g,'&').replace(/&#8217;/g,"'").replace(/&#8216;/g,"'")}\n│     🔗 ${a.link||''}`
-            ).join(`\n│
+                `[${i+1}] ${(a.title?.rendered||'').replace(/&amp;/g,'&').replace(/&#8217;/g,"'").replace(/&#8216;/g,"'")}
+    🔗 ${a.link||''}`
+            ).join(`
+
 `);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Tᴇᴄʜ Nᴇᴡs」
-│
-${headlines}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`TECH NEWs`, `
+\${headlines}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Tᴇᴄʜ Nᴇᴡs」
-│
-│ Tech world went offline. How ironic.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`TECH NEWs`, `
+Tech world went offline. How ironic.`)}`);
         }
     }
 };

@@ -1,15 +1,14 @@
 import { youtubeSearch } from '../../lib/downloaderChain.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
 
   const fmt = (message) =>
-`╭─❏ 「 YTS 」
-│ ${message}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+`${legacyCard(`YTS`, `\${message}`)}`;
 
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -37,7 +36,8 @@ export default async (context) => {
     const first = videos[0];
     await client.sendMessage(m.chat, {
       image: { url: first.thumbnail },
-      caption: fmt(`🎬 First result: *${first.title}*\n📎 ${first.url}`)
+      caption: fmt(`🎬 First result: *${first.title}*
+📎 ${first.url}`)
     });
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
   } catch (error) {

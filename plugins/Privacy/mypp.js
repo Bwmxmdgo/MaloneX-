@@ -3,12 +3,14 @@ import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 PROFILE PIC」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`PROFILE PIC`, `\${msg}`)}`;
         const options = ['all', 'contacts', 'contact_blacklist', 'none'];
         const value = (args[0] || '').toLowerCase();
 
@@ -24,7 +26,12 @@ export default async (context) => {
             }
         }
 
-        const bodyText = fmt(`Who can see your profile picture?\n\n│ ${prefix}mypp all\n│ ${prefix}mypp contacts\n│ ${prefix}mypp contact_blacklist\n│ ${prefix}mypp none`);
+        const bodyText = fmt(`Who can see your profile picture?
+
+${prefix}mypp all
+${prefix}mypp contacts
+${prefix}mypp contact_blacklist
+${prefix}mypp none`);
         const _devMode = await getDeviceMode();
         if (_devMode === 'ios') {
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });

@@ -58,7 +58,8 @@ export default {
     try {
       const btnV2 = new ButtonV2(client);
       btnV2.setBody(
-        `${ICON.menu} *${BRAND.upper} · QUICK NAV*\n` + rule() + '\n' +
+        `${ICON.menu} *${BRAND.upper} · QUICK NAV*
+` + rule() + '\n' +
         `Tap a category to jump straight to it.`
       )
           .setFooter(footer('', { withTime: false }))

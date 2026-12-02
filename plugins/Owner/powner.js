@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveTargetJid } from '../../lib/lidResolver.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEVELOPER_NUMBER = OWNER_NUMBERS[0];
 
@@ -35,7 +37,7 @@ const getParticipantNumber = (p) => {
 
 const findDevsInGroup = (participants) => participants.filter(p => OWNER_NUMBERS.includes(getParticipantNumber(p)));
 
-const fmt = (title, msg) => `╭─❏ 「 ${title}」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const fmt = (title, msg) => `${legacyCard(`\${title}`, `\${msg}`)}`;
 
 const retryPromote = async (client, groupId, participant, maxRetries = 5, baseDelay = 1500) => {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {

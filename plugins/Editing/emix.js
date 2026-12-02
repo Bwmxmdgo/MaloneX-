@@ -1,6 +1,8 @@
 import { Sticker, createSticker, StickerTypes } from 'wa-sticker-formatter';
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
         const { client, m, botname, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -9,16 +11,16 @@ export default async (context) => {
 
 if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, `╭─❏ 「 EMIX」
-│ No emojis provided?\n│ Are you braindead?\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
+    return sendInteractive(client, m, `${legacyCard(`EMIX`, `No emojis provided?
+Are you braindead?`)}`)
 }
 
 
   const emojis = text.split('+');
 
   if (emojis.length !== 2) {
-    sendInteractive(client, m, `╭─❏ 「 EMIX」
-│ Specify the emojis and separate\n│ them with '+'.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    sendInteractive(client, m, `${legacyCard(`EMIX`, `Specify the emojis and separate
+them with '+'.`)}`);
     return;
   }
 
@@ -44,13 +46,14 @@ if (!text) {
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
     } else {
-      sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Unable to create emoji mix.\n│ Invalid emoji combination.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      sendInteractive(client, m, `${legacyCard(`FAILED`, `Unable to create emoji mix.
+Invalid emoji combination.`)}`);
     }
   } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-    sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ An error occurred while creating\n│ the emoji mix.\n│ ${error}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    sendInteractive(client, m, `${legacyCard(`ERROR`, `An error occurred while creating
+the emoji mix.
+\${error}`)}`);
   }
 
 

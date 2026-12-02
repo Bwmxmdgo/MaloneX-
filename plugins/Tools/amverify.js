@@ -1,7 +1,9 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { verifyAmAccount } from '../../lib/alightmotion.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 
 export default {
   name: 'amverify',
@@ -16,13 +18,17 @@ export default {
     const link = parts.slice(1).join(' ');
     if (!email || !link || !email.includes('@') || !link.startsWith('http')) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('ALIGHT MOTION', 'Format: .amverify <email> <verification link>\n│ Example: .amverify user@example.com https://alightcreative.com/signin?oobCode=xxxx'));
+      return sendInteractive(client, m, box('ALIGHT MOTION', 'Format: .amverify <email> <verification link>\nExample: .amverify user@example.com https://alightcreative.com/signin?oobCode=xxxx'));
     }
 
     try {
       const res = await verifyAmAccount(email, link);
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('ALIGHT MOTION', `Verified!\n│ Email: ${email}\n│ Order ID: ${res?.orderId || '-'}\n│ UID: ${res?.uid || '-'}\n│ Status: Successfully verified`));
+      return sendInteractive(client, m, box('ALIGHT MOTION', `Verified!
+Email: ${email}
+Order ID: ${res?.orderId || '-'}
+UID: ${res?.uid || '-'}
+Status: Successfully verified`));
     } catch (e) {
       console.error('amverify error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

@@ -1,14 +1,16 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     const { client, m, text, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     if (!text) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 Wᴇʙ2Zɪᴩ」
-│ Downloads entire websites as ZIP files\n│ Example: ${prefix}web2zip https://example.com\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`WEB2ZIᴩ`, `Downloads entire websites as ZIP files
+Example: \${prefix}web2zip https://example.com`)}`);
     }
 
     try {
@@ -41,9 +43,12 @@ export default async (context) => {
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
-        const caption = `╭─❏ 「 Wᴇʙsɪᴛᴇ Zɪᴩ」
-│ *URL:* ${result.url}\n│ *Files Copied:* ${result.copiedFilesAmount}\n│ *Download Link:*\n│ ${result.downloadUrl}\n│
-│ Click the link above to download the ZIP\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const caption = `${legacyCard(`WEBsITE ZIᴩ`, `*URL:* \${result.url}
+*Files Copied:* \${result.copiedFilesAmount}
+*Download Link:*
+\${result.downloadUrl}
+
+Click the link above to download the ZIP`)}`;
 
         await client.sendMessage(m.chat, { text: caption });
 
@@ -66,7 +71,6 @@ export default async (context) => {
             errorMessage = "Can't reach the website. Is it even real?";
         }
 
-        await sendInteractive(client, m, `╭─❏ 「 Fᴀɪʟᴇᴅ」
-│ ${errorMessage}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${errorMessage}`)}`);
     }
 };

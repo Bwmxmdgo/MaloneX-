@@ -2,6 +2,8 @@ import middleware from '../../utils/botUtil/middleware.js';
 import { parseDelay, scheduleAction, cancelScheduled } from '../../lib/groupTimers.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await middleware(context, async () => {
         const { client, m, args } = context;
@@ -14,24 +16,25 @@ export default async (context) => {
             scheduleAction(m.chat, 'open', delayMs, async () => {
                 try {
                     await client.groupSettingUpdate(m.chat, 'not_announcement');
-                    await sendInteractive(client, m, `╭─❏ 「 OPENED」
-│ ⏰ Scheduled open executed!\n│ Group is now open.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                    await sendInteractive(client, m, `${legacyCard(`OPENED`, `⏰ Scheduled open executed!
+Group is now open.`)}`);
                 } catch {}
             });
             await client.sendMessage(m.chat, { react: { text: '⏰', key: m.reactKey } });
-            return m.reply(`╭─❏ 「 TIMER SET」
-│ ⏰ Group will open in *${label}*.\n│ Use .open to cancel & open now.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return m.reply(`${legacyCard(`TIMER SET`, `⏰ Group will open in *\${label}*.
+Use .open to cancel & open now.`)}`);
         }
 
         try {
             cancelScheduled(m.chat, 'open');
             await client.groupSettingUpdate(m.chat, 'not_announcement');
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            m.reply(`╭─❏ 「 OPENED」
-│ Group opened. Everyone can send messages.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            m.reply(`${legacyCard(`OPENED`, `Group opened. Everyone can send messages.`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            m.reply(`│ Failed to open group: ${e.message?.slice(0, 60)}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            m.reply(`Failed to open group: ${e.message?.slice(0, 60)}
+━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`);
         }
     });
 };

@@ -1,7 +1,9 @@
 import { getGroupSettings, updateGroupSetting, getGroupSettingsFresh, getWarnLimit } from '../../database/config.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (msg) => `╭─❏ 「 ANTIGROUPSTATUS」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`ANTIGROUPSTATUS`, `\${msg}`)}`;
 
 const validModes = ['off', 'warn', 'kick', 'delete'];
 
@@ -32,13 +34,24 @@ export default {
                 current === 'delete' ? 'DELETE 🗑️' : 'OFF ❌';
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, fmt(
-                `Status: *${modeLabel}*\n│ \n│ Watches this group for group\n│ statuses and punishes non-admins\n│ who post one.\n│ \n│ Usage:\n│ *${prefix}antigroupstatus warn*   → warn first, kick on repeat\n│ *${prefix}antigroupstatus kick*   → delete + instant kick\n│ *${prefix}antigroupstatus delete* → delete only, no punishment\n│ *${prefix}antigroupstatus off*    → disable`
+                `Status: *${modeLabel}*
+
+Watches this group for group
+statuses and punishes non-admins
+who post one.
+
+Usage:
+*${prefix}antigroupstatus warn*   → warn first, kick on repeat
+*${prefix}antigroupstatus kick*   → delete + instant kick
+*${prefix}antigroupstatus delete* → delete only, no punishment
+*${prefix}antigroupstatus off*    → disable`
             ));
         }
 
         if (!validModes.includes(normalised)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, fmt(`Invalid option: *${val}*\n│ Use: *warn*, *kick*, *delete*, or *off*`));
+            return sendInteractive(client, m, fmt(`Invalid option: *${val}*
+Use: *warn*, *kick*, *delete*, or *off*`));
         }
 
         if (current === normalised) {
@@ -52,10 +65,12 @@ export default {
 
         const warnLimit = await getWarnLimit(m.chat);
         const desc =
-            normalised === 'off'    ? 'Anti-Group Status *DISABLED ❌*\n│ Group statuses are now allowed.' :
-            normalised === 'warn'   ? `Anti-Group Status set to *WARN ⚠️*\n│ Message deleted + sender warned.\n│ At *${warnLimit}* warns they're auto-kicked.` :
-            normalised === 'kick'   ? 'Anti-Group Status set to *KICK 🚫*\n│ Non-admins posting = Instant kick.' :
-                                     'Anti-Group Status set to *DELETE 🗑️*\n│ Message deleted, no warning or kick.';
+            normalised === 'off'    ? 'Anti-Group Status *DISABLED ❌*\nGroup statuses are now allowed.' :
+            normalised === 'warn'   ? `Anti-Group Status set to *WARN ⚠️*
+Message deleted + sender warned.
+At *${warnLimit}* warns they're auto-kicked.` :
+            normalised === 'kick'   ? 'Anti-Group Status set to *KICK 🚫*\nNon-admins posting = Instant kick.' :
+                                     'Anti-Group Status set to *DELETE 🗑️*\nMessage deleted, no warning or kick.';
         return sendInteractive(client, m, fmt(desc));
     }
 };

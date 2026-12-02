@@ -21,7 +21,8 @@ export default {
 
       // One compact block per setting: name, what it does, status, how to change.
       const block = (name, desc, status, cmd, args) =>
-        `*${name}*\n` +
+        `*${name}*
+` +
         note(desc) + '\n' +
         `${status}  ·  \`${cmd}\`` + '\n';
 

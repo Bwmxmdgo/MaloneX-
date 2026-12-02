@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'quote',
     aliases: ['inspire', 'motivation', 'qotd'],
@@ -13,15 +15,14 @@ export default {
             const q = res.data?.[0];
             if (!q) throw new Error('empty');
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Qᴜᴏᴛᴇ」
-│
-│ ❝ ${q.q} ❞\n│
-│ — ${q.a}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`QUOTE`, `
+❝ \${q.q} ❞
+
+— \${q.a}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 Qᴜᴏᴛᴇ」
-│
-│ No quotes today. Universe is offline.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`QUOTE`, `
+No quotes today. Universe is offline.`)}`);
         }
     }
 };

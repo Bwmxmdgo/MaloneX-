@@ -2,6 +2,8 @@ import { getBuffer } from '../../lib/botFunctions.js';
 import links from './links.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const getTarget = (m) => {
     const jid = (m.mentionedJid && m.mentionedJid[0]) || (m.quoted && m.quoted.sender) || null;
     if (!jid) return null;
@@ -37,8 +39,7 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             if (!target) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 KISS 」
-│ Tag or quote someone to kiss.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`KISS`, `Tag or quote someone to kiss.`)}`);
             }
             const resolvedTarget = resolveDisplayJid(target);
             const tNum = resolvedTarget.split('@')[0];
@@ -57,13 +58,11 @@ export default {
                 `@${sNum} kissed @${tNum}. The group just got awkward. 💋`,
             ];
             await client.sendMessage(m.chat, {
-                text: `╭─❏ 「 KISS 」
-│ ${lines[Math.floor(Math.random() * lines.length)]}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+                text: `${legacyCard(`KISS`, `\${lines[Math.floor(Math.random() * lines.length)]}`)}`,
                 mentions: [m.sender, resolvedTarget]
             });
         } catch {
-            await sendInteractive(client, m, `╭─❏ 「 KISS 」
-│ Kiss failed. Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`KISS`, `Kiss failed. Try again.`)}`);
         }
     }
 };

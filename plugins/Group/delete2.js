@@ -1,9 +1,11 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const box = (title, body) => {
-    const lines = String(body).split('\n').map(l => l.startsWith('│') ? l : `│ ${l}`).join('\n');
-    return `╭─❏ 「 ${title} 」\n${lines}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const lines = String(body).split('\n').map(l => l.startsWith('') ? l : `${l}`).join('\n');
+    return `${legacyCard(`\${title}`, `\${lines}`)}`;
 };
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));

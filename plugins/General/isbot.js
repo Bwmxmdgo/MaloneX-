@@ -2,6 +2,8 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveSenderJid } from '../../lib/lidResolver.js';
 import { getDevice } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
 const getDeviceId = (rawJid) => {
@@ -120,32 +122,56 @@ export default {
             if (isLid) lidTag = lidResolved ? ' ✅ (LID resolved)' : ' ⚠️ (LID unresolved)';
 
             const report =
-                `*「 ISBOT CHECKER 」*\n\n` +
-                `*Target*\n` +
-                `- Sender : @${displayNum}${lidTag}\n` +
-                `- Platform : ${platform}\n` +
-                `- Device Status : ${deviceStatus}\n` +
-                `- Device ID : ${deviceId}\n` +
-                `- Message Type : ${mtype || 'unknown'}\n` +
-                `- Message ID : ${id || 'N/A'}\n` +
-                `- ID Length : ${id.length}\n\n` +
-                `*Engine*\n` +
-                `- TK Check : ${fmtCheck(tkFail)}\n` +
-                `- DV Check : ${fmtCheck(dvFail)}\n` +
-                `- PF Check : ${fmtCheck(pfFail)}\n` +
-                `- ID Check : ${fmtCheck(idFail)}\n\n` +
-                `*Detection*\n` +
-                `- isUseDevice : ${isUseDevice}\n` +
-                `- isBot : ${isBot}\n\n` +
-                `*Verdict*\n` +
-                `${verdict}\n\n` +
+                `*ISBOT CHECKER*
+
+` +
+                `*Target*
+` +
+                `- Sender : @${displayNum}${lidTag}
+` +
+                `- Platform : ${platform}
+` +
+                `- Device Status : ${deviceStatus}
+` +
+                `- Device ID : ${deviceId}
+` +
+                `- Message Type : ${mtype || 'unknown'}
+` +
+                `- Message ID : ${id || 'N/A'}
+` +
+                `- ID Length : ${id.length}
+
+` +
+                `*Engine*
+` +
+                `- TK Check : ${fmtCheck(tkFail)}
+` +
+                `- DV Check : ${fmtCheck(dvFail)}
+` +
+                `- PF Check : ${fmtCheck(pfFail)}
+` +
+                `- ID Check : ${fmtCheck(idFail)}
+
+` +
+                `*Detection*
+` +
+                `- isUseDevice : ${isUseDevice}
+` +
+                `- isBot : ${isBot}
+
+` +
+                `*Verdict*
+` +
+                `${verdict}
+
+` +
                 `#${id || 'UNKNOWN'}`;
 
             await client.sendMessage(m.chat, { react: { text: isBot ? '🤖' : '✅', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, report);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 ISBOT ERROR」\n│ ${e?.message || e}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`ISBOT ERROR`, `\${e?.message || e}`)}`);
         }
     }
 };

@@ -2,7 +2,9 @@ import { getGroupSettings, updateGroupSetting } from '../../database/config.js';
   import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
   import { sendInteractive } from '../../lib/sendInteractive.js';
 
-  const fmt = (message) => `╭─❏ 「 GCPRESENCE 」\n│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+  const fmt = (message) => `${legacyCard(`GCPRESENCE`, `\${message}`)}`;
 
   const ON_VALUES  = new Set(['on', 'enable', 'enabled', 'true', '1', 'start']);
   const OFF_VALUES = new Set(['off', 'disable', 'disabled', 'false', '0', 'stop']);
@@ -40,7 +42,8 @@ import { getGroupSettings, updateGroupSetting } from '../../database/config.js';
               await updateGroupSetting(jid, 'gcpresence', action);
               client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
               return sendInteractive(client, m,
-                  fmt(`GCPresence turned ${action ? '*ON* ✅' : '*OFF* ❌'}\n│ The bot will ${action ? 'now fake' : 'stop faking'} typing/recording in this group.`)
+                  fmt(`GCPresence turned ${action ? '*ON* ✅' : '*OFF* ❌'}
+The bot will ${action ? 'now fake' : 'stop faking'} typing/recording in this group.`)
               );
           }
 
@@ -51,7 +54,13 @@ import { getGroupSettings, updateGroupSetting } from '../../database/config.js';
 
           client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
           return sendInteractive(client, m, fmt(
-              `Status: ${statusLine}\n│ \n│ *Toggle:*\n│  ${prefix}gcpresence on  — Enable\n│  ${prefix}gcpresence off — Disable\n│ \n│ Also works: enable/disable, true/false`
+              `Status: ${statusLine}
+
+*Toggle:*
+ ${prefix}gcpresence on  — Enable
+ ${prefix}gcpresence off — Disable
+
+Also works: enable/disable, true/false`
           ));
       });
   };

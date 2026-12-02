@@ -1,6 +1,8 @@
 import { describeTarget, resolveTarget } from '../../lib/usernameResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const digits = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
 const looksLikeNumber = (s) => !s || /^\+?[\d\s\-()]+$/.test(String(s).trim());
@@ -96,17 +98,17 @@ export default {
             const mentionDigits = useLidMention ? lidNum : (phone || lidNum);
             const mentionJid = useLidMention ? lidJid : (pnJid || lidJid);
             const lines = [
-                '╭─❏ 「 LOOKUP 」',
-                `│  *Lookup For - 〔 @${mentionDigits} 〕*`,
-                '│',
-                `│  *Username:* ${username ? '@' + username : 'Not set'}`,
-                `│  *Name:* ${name}`,
-                `│  *LID:* ${lidNum || 'Unknown'}`,
-                `│  *JID:* ${pnJid || 'Unknown'}`,
-                `│  *LID JID:* ${lidJid || 'Unknown'}`,
-                `│  *PhoneNum (PN):* ${phone ? '+' + phone : 'Unknown'}`,
-                '╰───────────────',
-                '> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗'
+                legacyCard(`LOOKUP`, ``),
+                ` *Lookup For - 〔 @${mentionDigits} 〕*`,
+                '',
+                ` *Username:* ${username ? '@' + username : 'Not set'}`,
+                ` *Name:* ${name}`,
+                ` *LID:* ${lidNum || 'Unknown'}`,
+                ` *JID:* ${pnJid || 'Unknown'}`,
+                ` *LID JID:* ${lidJid || 'Unknown'}`,
+                ` *PhoneNum (PN):* ${phone ? '+' + phone : 'Unknown'}`,
+                '',
+                '> 👑 *MaloneX*'
             ];
 
             const mentions = [mentionJid].filter(Boolean);
@@ -115,7 +117,7 @@ export default {
         } catch (error) {
             console.error('Lookup error:', error.message);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            await sendInteractive(client, m, `╭─❏ 「 LOOKUP 」\n│ Couldn't look that user up.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`LOOKUP`, `Couldn't look that user up.`)}`);
         }
     }
 };

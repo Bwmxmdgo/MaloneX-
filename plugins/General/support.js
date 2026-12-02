@@ -1,19 +1,18 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-  const message = `╭─❏ 「 Sᴜᴘᴘᴏʀᴛ Lɪɴᴋs」
-│ *Owner*
-│ https:
-│ 
-│ *Channel Link*
-│ https:
-│ 
-│ *Group*
-│ https:
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const message = `${legacyCard(`SUPPORT LINKs`, `*Owner*
+https:
+
+*Channel Link*
+https:
+
+*Group*
+https:`)}`;
 
   try {
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -24,7 +23,7 @@ export default async (context) => {
   } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     console.error("Support command error:", error);
-    await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Failed to send support links.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    await sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed to send support links.
+Try again later.`)}`);
   }
 };

@@ -1,7 +1,9 @@
 import { getGroupSettings, updateGroupSetting, getGroupSettingsFresh, getWarnLimit, getBadWords, addBadWord, removeBadWord } from '../../database/config.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (msg) => `╭─❏ 「 ANTIBADWORD」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`ANTIBADWORD`, `\${msg}`)}`;
 
 const validModes = ['off', 'warn', 'kick', 'delete'];
 
@@ -32,13 +34,27 @@ export default {
                 current === 'delete' ? 'DELETE 🗑️' : 'OFF ❌';
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, fmt(
-                `Status: *${modeLabel}*\n│ \n│ Detects a preset list of bad words plus\n│ any words your group has added.\n│ \n│ Usage:\n│ *${prefix}antibadword warn*   → warn first, kick on repeat\n│ *${prefix}antibadword kick*   → delete + instant kick\n│ *${prefix}antibadword delete* → delete only, no punishment\n│ *${prefix}antibadword off*    → disable\n│ \n│ *${prefix}addbadword <word>* → add a custom bad word\n│ *${prefix}removebadword <word>* → remove a custom bad word\n│ *${prefix}badwordlist* → show custom bad words`
+                `Status: *${modeLabel}*
+
+Detects a preset list of bad words plus
+any words your group has added.
+
+Usage:
+*${prefix}antibadword warn*   → warn first, kick on repeat
+*${prefix}antibadword kick*   → delete + instant kick
+*${prefix}antibadword delete* → delete only, no punishment
+*${prefix}antibadword off*    → disable
+
+*${prefix}addbadword <word>* → add a custom bad word
+*${prefix}removebadword <word>* → remove a custom bad word
+*${prefix}badwordlist* → show custom bad words`
             ));
         }
 
         if (!validModes.includes(normalised)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, fmt(`Invalid option: *${val}*\n│ Use: *warn*, *kick*, *delete*, or *off*`));
+            return sendInteractive(client, m, fmt(`Invalid option: *${val}*
+Use: *warn*, *kick*, *delete*, or *off*`));
         }
 
         if (current === normalised) {
@@ -52,10 +68,12 @@ export default {
 
         const warnLimit = await getWarnLimit(m.chat);
         const desc =
-            normalised === 'off'    ? 'Anti-Bad Word *DISABLED ❌*\n│ Bad words are now allowed in this group.' :
-            normalised === 'warn'   ? `Anti-Bad Word set to *WARN ⚠️*\n│ Message deleted + sender warned.\n│ At *${warnLimit}* warns they're auto-kicked.` :
-            normalised === 'kick'   ? 'Anti-Bad Word set to *KICK 🚫*\n│ Bad words = Instant kick. No second chances.' :
-                                     'Anti-Bad Word set to *DELETE 🗑️*\n│ Message deleted, no warning or kick.';
+            normalised === 'off'    ? 'Anti-Bad Word *DISABLED ❌*\nBad words are now allowed in this group.' :
+            normalised === 'warn'   ? `Anti-Bad Word set to *WARN ⚠️*
+Message deleted + sender warned.
+At *${warnLimit}* warns they're auto-kicked.` :
+            normalised === 'kick'   ? 'Anti-Bad Word set to *KICK 🚫*\nBad words = Instant kick. No second chances.' :
+                                     'Anti-Bad Word set to *DELETE 🗑️*\nMessage deleted, no warning or kick.';
         return sendInteractive(client, m, fmt(desc));
     }
 };
@@ -71,7 +89,8 @@ export const badwordManage = async (context, action) => {
         const words = await getBadWords(m.chat);
         await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
         if (!words.length) return sendInteractive(client, m, fmt('No custom bad words added yet.'));
-        return sendInteractive(client, m, fmt(`Custom bad words:\n│ ${words.join('\n│ ')}`));
+        return sendInteractive(client, m, fmt(`Custom bad words:
+${words.join('\n│ ')}`));
     }
 
     const word = args.join(' ').toLowerCase().trim();

@@ -2,7 +2,9 @@ import { getTrustedLinks, addTrustedLink, removeTrustedLink } from '../../databa
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (title, msg) => `╭─❏ 「 ${title}」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (title, msg) => `${legacyCard(`\${title}`, `\${msg}`)}`;
 
 function normalizeDomain(raw) {
     try {
@@ -32,10 +34,16 @@ export default [
                     const trusted = await getTrustedLinks(m.chat);
                     await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
                     if (!trusted || trusted.length === 0) {
-                        return sendInteractive(client, m, fmt("TRUSTLINK", `No trusted links set.\n│ Usage: ${prefix}trustlink <domain>\n│ Example: ${prefix}trustlink youtube.com`));
+                        return sendInteractive(client, m, fmt("TRUSTLINK", `No trusted links set.
+Usage: ${prefix}trustlink <domain>
+Example: ${prefix}trustlink youtube.com`));
                     }
-                    const list = trusted.map((d, i) => `${i + 1}. ${d}`).join('\n│ ');
-                    return sendInteractive(client, m, fmt("TRUSTED LINKS", `${trusted.length} trusted domain(s):\n│ ${list}\n│ \n│ Add: ${prefix}trustlink <domain>\n│ Remove: ${prefix}untrustlink <domain>`));
+                    const list = trusted.map((d, i) => `${i + 1}. ${d}`).join('\n');
+                    return sendInteractive(client, m, fmt("TRUSTED LINKS", `${trusted.length} trusted domain(s):
+${list}
+
+Add: ${prefix}trustlink <domain>
+Remove: ${prefix}untrustlink <domain>`));
                 }
 
                 const domain = normalizeDomain(text.trim());
@@ -52,7 +60,8 @@ export default [
 
                 await addTrustedLink(m.chat, domain);
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                return sendInteractive(client, m, fmt("TRUSTLINK", `\`${domain}\` added to trusted links.\n│ Antilink will now allow this domain.`));
+                return sendInteractive(client, m, fmt("TRUSTLINK", `\`${domain}\` added to trusted links.
+Antilink will now allow this domain.`));
             });
         }
     },
@@ -106,7 +115,8 @@ export default [
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
                 if (!trusted || trusted.length === 0) {
-                    return sendInteractive(client, m, fmt("TRUSTED LINKS", `No trusted links set.\n│ Add one: ${prefix}trustlink <domain>`));
+                    return sendInteractive(client, m, fmt("TRUSTED LINKS", `No trusted links set.
+Add one: ${prefix}trustlink <domain>`));
                 }
 
                 const rows = [

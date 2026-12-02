@@ -2,6 +2,8 @@ import { getBuffer } from '../../lib/botFunctions.js';
 import links from './links.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const getTarget = (m) => {
     const jid = (m.mentionedJid && m.mentionedJid[0]) || (m.quoted && m.quoted.sender) || null;
     if (!jid) return null;
@@ -37,8 +39,7 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             if (!target) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 FUCK 」
-│ Tag or quote someone first.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`FUCK`, `Tag or quote someone first.`)}`);
             }
             const resolvedTarget = resolveDisplayJid(target);
             const tNum = resolvedTarget.split('@')[0];
@@ -57,13 +58,11 @@ export default {
                 `@${sNum} told @${tNum} exactly what they think. No filter whatsoever. 💀`,
             ];
             await client.sendMessage(m.chat, {
-                text: `╭─❏ 「 FUCK 」
-│ ${lines[Math.floor(Math.random() * lines.length)]}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+                text: `${legacyCard(`FUCK`, `\${lines[Math.floor(Math.random() * lines.length)]}`)}`,
                 mentions: [m.sender, resolvedTarget]
             });
         } catch {
-            await sendInteractive(client, m, `╭─❏ 「 FUCK 」
-│ Command failed. Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`FUCK`, `Command failed. Try again.`)}`);
         }
     }
 };

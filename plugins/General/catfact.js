@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'catfact',
     aliases: ['catfacts', 'meowfact'],
@@ -12,14 +14,12 @@ export default {
             const res = await axios.get('https://catfact.ninja/fact', { timeout: 8000 });
             const f = res.data?.fact || 'Cats are superior. That\'s the only fact.';
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Cᴀᴛ Fᴀᴄᴛ」
-│
-│ 🐱 ${f}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`CAT FACT`, `
+🐱 \${f}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 Cᴀᴛ Fᴀᴄᴛ」
-│
-│ Even the cats won't talk to me right now.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`CAT FACT`, `
+Even the cats won't talk to me right now.`)}`);
         }
     }
 };

@@ -1,3 +1,5 @@
+import { legacyCard } from '../../lib/brand.js';
+
 const games = new Map();
 
 const numberEmojis = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣'];
@@ -160,8 +162,10 @@ render();
 async function sendBoard(sock, m, prefix, botNumber, board, statusLine, ended) {
   const { AIRich } = await import('../../lib/WABuilder.js');
 
-  const displayBoard = renderBoard(board).split('\n').map(l => `│ ${l}`).join('\n');
-  const txt = `╭─❏ 「 TIC TAC TOE 」\n│ ${statusLine}\n│\n${displayBoard}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const displayBoard = renderBoard(board).split('\n').map(l => `${l}`).join('\n');
+  const txt = `${legacyCard(`TIC TAC TOE`, `\${statusLine}
+
+\${displayBoard}`)}`;
 
   const builder = new AIRich(sock)
     .setTitle('🎮 Tic Tac Toe MiniApp')
@@ -169,13 +173,18 @@ async function sendBoard(sock, m, prefix, botNumber, board, statusLine, ended) {
     .addText('\n✨ *Tap a move below (opens a prefilled reply, then hit send):*');
 
   if (ended) {
-    builder.addText(`\n${buildMoveLink(botNumber, prefix, '🔁 Play Again', 'ttt')}`);
+    builder.addText(`
+${buildMoveLink(botNumber, prefix, '🔁 Play Again', 'ttt')}`);
   } else {
     emptyIndexes(board).forEach(i => {
-      builder.addText(`\n${buildMoveLink(botNumber, prefix, `Slot ${i + 1} ➔ Choose Place`, `ttt ${i + 1}`)}`);
+      builder.addText(`
+${buildMoveLink(botNumber, prefix, `Slot ${i + 1} ➔ Choose Place`, `ttt ${i + 1}`)}`);
     });
-    builder.addText(`\n${buildMoveLink(botNumber, prefix, '🚫 Quit Current Session', 'ttt end')}`);
-    builder.addText(`\n\n_Or just reply with a number 1-9._`);
+    builder.addText(`
+${buildMoveLink(botNumber, prefix, '🚫 Quit Current Session', 'ttt end')}`);
+    builder.addText(`
+
+_Or just reply with a number 1-9._`);
   }
 
   await builder.send(m.chat, { quoted: m });
@@ -209,11 +218,11 @@ export default {
     try {
       if (input === 'end' || input === 'quit') {
         if (!games.has(key)) {
-          await client.sendMessage(m.chat, { text: `╭─❏ 「 TIC TAC TOE 」\n│ You have no active game.\n╰───────────────` });
+          await client.sendMessage(m.chat, { text: `${legacyCard(`TIC TAC TOE`, `You have no active game.`)}` });
           return;
         }
         games.delete(key);
-        await client.sendMessage(m.chat, { text: `╭─❏ 「 TIC TAC TOE 」\n│ Game ended.\n╰───────────────` });
+        await client.sendMessage(m.chat, { text: `${legacyCard(`TIC TAC TOE`, `Game ended.`)}` });
         return;
       }
 
@@ -226,13 +235,14 @@ export default {
 
       const pos = parseInt(input, 10);
       if (isNaN(pos) || pos < 1 || pos > 9) {
-        await client.sendMessage(m.chat, { text: `╭─❏ 「 TIC TAC TOE 」\n│ Usage: ${prefix}ttt to start\n│ ${prefix}ttt <1-9> to play\n╰───────────────` });
+        await client.sendMessage(m.chat, { text: `${legacyCard(`TIC TAC TOE`, `Usage: \${prefix}ttt to start
+\${prefix}ttt <1-9> to play`)}` });
         return;
       }
 
       const board = games.get(key);
       if (!board) {
-        await client.sendMessage(m.chat, { text: `╭─❏ 「 TIC TAC TOE 」\n│ No active game. Start one with ${prefix}ttt\n╰───────────────` });
+        await client.sendMessage(m.chat, { text: `${legacyCard(`TIC TAC TOE`, `No active game. Start one with \${prefix}ttt`)}` });
         return;
       }
 
@@ -279,7 +289,7 @@ export default {
     } catch (error) {
       console.error(`TicTacToe error: ${error.stack}`);
       games.delete(key);
-      await client.sendMessage(m.chat, { text: `╭─❏ 「 ERROR 」\n│ Something broke the game.\n╰───────────────` }).catch(() => {});
+      await client.sendMessage(m.chat, { text: `${legacyCard(`ERROR`, `Something broke the game.`)}` }).catch(() => {});
     }
   }
 };

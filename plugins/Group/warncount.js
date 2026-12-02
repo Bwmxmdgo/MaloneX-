@@ -2,13 +2,14 @@ import { getWarnCount, getWarnLimit } from '../../database/config.js';
 import middleware from '../../utils/botUtil/middleware.js';
 import { resolveTargetJid } from '../../lib/lidResolver.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await middleware(context, async () => {
         const { client, m, args } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 WARN COUNT」
-│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`WARN COUNT`, `\${msg}`)}`;
 
         const groupMetadata = await client.groupMetadata(m.chat);
         const participants = groupMetadata.participants;
@@ -47,8 +48,10 @@ export default async (context) => {
         const remaining = limit - count;
 
         await client.sendMessage(m.chat, {
-            text: `╭─❏ 「 WARN COUNT」
-│ 📊 @${username}\n│ Warns: *${count}/${limit}*\n│ Remaining: *${remaining}*\n│ ${count === 0 ? 'Clean record. For now. 😏' : remaining <= 1 ? "One more and they're OUT. 💀" : 'Walking on thin ice. ⚠️'}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+            text: `${legacyCard(`WARN COUNT`, `📊 @\${username}
+Warns: *\${count}/\${limit}*
+Remaining: *\${remaining}*
+\${count === 0 ? 'Clean record. For now. 😏' : remaining <= 1 ? "One more and they're OUT. 💀" : 'Walking on thin ice. ⚠️'}`)}`,
             mentions: [target]
         });
     });

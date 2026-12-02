@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export default {
@@ -13,7 +15,7 @@ export default {
 
     if (!text) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('CHECK HOST', 'Give me a host or URL.\n│ Example: .checkhost google.com'));
+      return sendInteractive(client, m, box('CHECK HOST', 'Give me a host or URL.\nExample: .checkhost google.com'));
     }
 
     try {
@@ -52,7 +54,8 @@ export default {
       }
 
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('CHECK HOST', `Host: ${host}\n│ ${lines.join('\n│ ')}`));
+      return sendInteractive(client, m, box('CHECK HOST', `Host: ${host}
+${lines.join('\n│ ')}`));
     } catch (e) {
       console.error('cekhost error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

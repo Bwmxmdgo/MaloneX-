@@ -1,6 +1,8 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, text, participants, pushname } = context;
@@ -8,13 +10,13 @@ export default async (context) => {
 
 if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, `╭─❏ 「 BROADCAST 」
-│ \n│ Provide a broadcast message!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    return sendInteractive(client, m, `${legacyCard(`BROADCAST`, `
+Provide a broadcast message!`)}`);
 }
 if (!m.isGroup) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, `╭─❏ 「 BROADCAST 」
-│ \n│ This command is meant for groups.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    return sendInteractive(client, m, `${legacyCard(`BROADCAST`, `
+This command is meant for groups.`)}`);
 }
 
 let getGroups = await client.groupFetchAllParticipating() 
@@ -23,14 +25,14 @@ let getGroups = await client.groupFetchAllParticipating()
              .map(entry => entry[1]) 
          let res = groups.map(v => v.id) 
 
-await sendInteractive(client, m, `╭─❏ 「 BROADCAST」
-│ Sending broadcast message...\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
+await sendInteractive(client, m, `${legacyCard(`BROADCAST`, `Sending broadcast message...`)}`)
 
 for (let i of res) { 
 
 
-let txt = `╭─❏ 「 BROADCAST」
-│ Message: ${text}\n│ \n│ Written by: ${pushname}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` 
+let txt = `${legacyCard(`BROADCAST`, `Message: \${text}
+
+Written by: \${pushname}`)}` 
 
 await client.sendMessage(i, { 
                  image: { 
@@ -39,8 +41,7 @@ await client.sendMessage(i, {
                  caption: `${txt}` 
              }) 
          } 
-await sendInteractive(client, m, `╭─❏ 「 DONE」
-│ Message sent across all groups.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+await sendInteractive(client, m, `${legacyCard(`DONE`, `Message sent across all groups.`)}`);
 })
 
 }

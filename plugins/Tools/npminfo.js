@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'npminfo',
     aliases: ['npmpackage', 'npmlookup'],
@@ -10,9 +12,8 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         const pkg = (text || '').trim();
         if (!pkg) {
-            return sendInteractive(client, m, `╭─❏ 「 NPM」
-│
-│ Usage: .npm express\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`NPM`, `
+Usage: .npm express`)}`);
         }
         try {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -26,14 +27,17 @@ export default {
             const weekly = d.downloads?.weekly || '?';
             const created = d.time?.created ? new Date(d.time.created).toLocaleDateString() : '?';
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 NPM: ${d.name}」
-│
-│ 📦 Version: ${latest}\n│ 📝 Desc: ${desc}\n│ 👤 Author: ${author}\n│ 📄 License: ${license}\n│ 📅 Created: ${created}\n│ 🔗 ${homepage}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`NPM: \${d.name}`, `
+📦 Version: \${latest}
+📝 Desc: \${desc}
+👤 Author: \${author}
+📄 License: \${license}
+📅 Created: \${created}
+🔗 \${homepage}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 NPM」
-│
-│ Package "${pkg}" not found. Made it up?\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`NPM`, `
+Package "\${pkg}" not found. Made it up?`)}`);
         }
     }
 };

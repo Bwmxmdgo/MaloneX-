@@ -1,12 +1,13 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 let canvacord = null; try { canvacord = (await import("canvacord")).default ?? (await import("canvacord")); } catch {}
 
 export default async (context) => {
         const { client, m, Tag, botname } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-let cap = `╭─❏ 「 SHIT」
-│ Converted By ${botname}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+let cap = `${legacyCard(`SHIT`, `Converted By \${botname}`)}`;
 
 await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
@@ -35,8 +36,8 @@ try {
 } catch (e) {
 
 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Something went wrong.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
+sendInteractive(client, m, `${legacyCard(`ERROR`, `Something went wrong.
+Try again later.`)}`)
 
 }
     }

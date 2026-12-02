@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 
 export default {
   name: 'quillbot',
@@ -12,7 +14,7 @@ export default {
 
     if (!text) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('QUILLBOT', 'Give me text to paraphrase.\n│ Example: .quillbot the quick brown fox jumps over the lazy dog'));
+      return sendInteractive(client, m, box('QUILLBOT', 'Give me text to paraphrase.\nExample: .quillbot the quick brown fox jumps over the lazy dog'));
     }
 
     try {

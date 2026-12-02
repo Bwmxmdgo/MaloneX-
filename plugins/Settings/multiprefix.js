@@ -4,12 +4,14 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 MULTIPREFIX」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`MULTIPREFIX`, `\${msg}`)}`;
 
         try {
             const settings = await getSettings();
@@ -39,7 +41,11 @@ export default async (context) => {
             }
 
                 await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-                await sendInteractive(client, m, `╭─❏ 「 MULTIPREFIX」\n│ Status: ${isEnabled ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}multiprefix on\n│ ${prefix}multiprefix off\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                await sendInteractive(client, m, `${legacyCard(`MULTIPREFIX`, `Status: \${isEnabled ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}multiprefix on
+\${prefix}multiprefix off`)}`);
 
         } catch (err) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

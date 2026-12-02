@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (msg) => `╭─❏ 「 APPROVE 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`APPROVE`, `\${msg}`)}`;
 
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
@@ -69,7 +71,16 @@ export default {
         if (!codes.length) {
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, fmt(
-                `Approve join requests by country code.\n│ \n│ Usage:\n│ *${prefix}approve 254* → Kenya only\n│ *${prefix}approve 234* → Nigeria only\n│ *${prefix}approve 256* → Uganda only\n│ *${prefix}approve 254 255* → multiple codes\n│ \n│ Everyone else stays pending.\n│ Use *${prefix}approve-all* for everybody.`
+                `Approve join requests by country code.
+
+Usage:
+*${prefix}approve 254* → Kenya only
+*${prefix}approve 234* → Nigeria only
+*${prefix}approve 256* → Uganda only
+*${prefix}approve 254 255* → multiple codes
+
+Everyone else stays pending.
+Use *${prefix}approve-all* for everybody.`
             ));
         }
 
@@ -94,7 +105,8 @@ export default {
         if (!matched.length) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, fmt(
-                `No pending requests from ${codes.map(c => '+' + c).join(', ')}.\n│ ${others} from other countries left pending.${unknown ? `\n│ ${unknown} with hidden numbers skipped.` : ''}`
+                `No pending requests from ${codes.map(c => '+' + c).join(', ')}.
+${others} from other countries left pending.${unknown ? `\n│ ${unknown} with hidden numbers skipped.` : ''}`
             ));
         }
 
@@ -117,7 +129,8 @@ export default {
         await client.sendMessage(m.chat, { react: { text: approved ? '✅' : '❌', key: m.reactKey } }).catch(() => {});
 
         const shown = approvedList.slice(0, 15);
-        const extra = approvedList.length > shown.length ? `\n│ …and ${approvedList.length - shown.length} more` : '';
+        const extra = approvedList.length > shown.length ? `
+…and ${approvedList.length - shown.length} more` : '';
         return sendInteractive(client, m, fmt(
             `✅ Approved *${approved}* from ${codes.map(c => '+' + c).join(', ')}${shown.length ? `:\n│ ${shown.join('\n│ ')}${extra}` : ''}${failed ? `\n│ ❌ ${failed} failed to approve` : ''}${others ? `\n│ ⏳ ${others} from other countries still pending` : ''}${unknown ? `\n│ ❓ ${unknown} with hidden numbers skipped` : ''}`
         ));

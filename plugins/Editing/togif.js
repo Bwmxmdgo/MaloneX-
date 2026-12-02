@@ -1,6 +1,8 @@
 import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 function emojiToTwemojiUrl(emoji) {
     const codepoints = [...emoji]
         .map(c => c.codePointAt(0).toString(16).toLowerCase())
@@ -15,15 +17,14 @@ export default async (context) => {
     try {
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 EMOJI ART」
-│ Give me an emoji!\n│ Example: .togif 😂\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`EMOJI ART`, `Give me an emoji!
+Example: .togif 😂`)}`);
         }
 
         const emojiMatch = text.match(/\p{Emoji}/u);
         if (!emojiMatch) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 EMOJI ART」
-│ That's not an emoji. Give me a real one.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`EMOJI ART`, `That's not an emoji. Give me a real one.`)}`);
         }
 
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -39,14 +40,13 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         await client.sendMessage(m.chat, {
             image: buffer,
-            caption: `╭─❏ 「 EMOJI ART」
-│ ${emoji}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+            caption: `${legacyCard(`EMOJI ART`, `\${emoji}`)}`
         });
 
     } catch (error) {
         console.error("togif command error:", error);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-        await sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Failed to fetch emoji art:\n│ ${error.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed to fetch emoji art:
+\${error.message}`)}`);
     }
 };

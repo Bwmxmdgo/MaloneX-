@@ -1,8 +1,10 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const box = (title, body) => {
-    const lines = String(body).split('\n').map(l => l.startsWith('│') ? l : `│ ${l}`).join('\n');
-    return `╭─❏ 「 ${title} 」\n${lines}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const lines = String(body).split('\n').map(l => l.startsWith('') ? l : `${l}`).join('\n');
+    return `${legacyCard(`\${title}`, `\${lines}`)}`;
 };
 
 const unwrapVO = (msg) => {
@@ -50,7 +52,7 @@ export default async (context) => {
         let pickedMedia = null;
 
         if (!mediaMessage) {
-            return await fail('This message does not contain\n│ view-once media.');
+            return await fail('This message does not contain\nview-once media.');
         }
 
         let buffer = null;
@@ -131,7 +133,7 @@ export default async (context) => {
 
         if (!buffer || !buffer.length) {
             if (!hasKeys(mediaMessage)) {
-                return await fail("WhatsApp stripped the media from this view-once, so there's nothing to download. 😤\n│ Turn .antiviewonce on BEFORE someone sends one — then I'll save it the moment it arrives.");
+                return await fail("WhatsApp stripped the media from this view-once, so there's nothing to download. 😤\nTurn .antiviewonce on BEFORE someone sends one — then I'll save it the moment it arrives.");
             }
             return await fail(`Failed to download media.${lastErr ? '\n│ ' + String(lastErr.message || lastErr).slice(0, 80) : ''}`);
         }
@@ -152,6 +154,7 @@ export default async (context) => {
     } catch (error) {
         log('top-level error:', error?.message || error, error?.stack || '');
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        sendInteractive(client, m, box('ERROR', `Failed to retrieve view-once media.\n│ ${String(error?.message || error).slice(0, 80)}`));
+        sendInteractive(client, m, box('ERROR', `Failed to retrieve view-once media.
+${String(error?.message || error).slice(0, 80)}`));
     }
 };

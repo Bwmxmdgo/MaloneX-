@@ -1,5 +1,7 @@
 import { Sticker, StickerTypes } from '../../lib/stickerlite.js';
 import asyncPkg from 'async';
+import { legacyCard } from '../../lib/brand.js';
+
 const { queue } = asyncPkg;
 import { downloadContentFromMessage } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
@@ -70,21 +72,19 @@ export default async (context) => {
 
                 if (!mediaMsg) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                    return sendInteractive(client, m, `╭─❏ 「 STICKER」
-│ Provide an image or\n│ short video.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                    return sendInteractive(client, m, `${legacyCard(`STICKER`, `Provide an image or
+short video.`)}`);
                 }
 
                 if (mediaType === 'video') {
                     const sizeMB = Number(mediaMsg.fileLength || 0) / (1024 * 1024);
                     if (sizeMB > 8) {
                         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                        return sendInteractive(client, m, `╭─❏ 「 STICKER」
-│ Video too large (${sizeMB.toFixed(1)} MB). Max is 8 MB.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                        return sendInteractive(client, m, `${legacyCard(`STICKER`, `Video too large (\${sizeMB.toFixed(1)} MB). Max is 8 MB.`)}`);
                     }
                     if (mediaMsg.seconds > 30) {
                         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                        return sendInteractive(client, m, `╭─❏ 「 STICKER」
-│ Videos must be 30 seconds or shorter.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                        return sendInteractive(client, m, `${legacyCard(`STICKER`, `Videos must be 30 seconds or shorter.`)}`);
                     }
                 }
 
@@ -110,8 +110,8 @@ export default async (context) => {
             } catch (error) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 console.error(`Sticker error: ${error.message}`);
-                await sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Error while creating sticker.\n│ Try again, you failure.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                await sendInteractive(client, m, `${legacyCard(`ERROR`, `Error while creating sticker.
+Try again, you failure.`)}`);
             }
         }
     });

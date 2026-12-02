@@ -2,6 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import { botname } from '../../config/settings.js';
@@ -64,7 +66,11 @@ export default {
       const name = m.pushName || m.name || 'there';
       const tag = stillLid ? null : (String(displayJid).split('@')[0].split(':')[0].replace(/\D/g, '') || null);
       const who = stillLid ? name : ('@' + tag);
-      const caption = `╭─❏ 「 I'ᴍ Aʟɪᴠᴇ」\n│ ${greeting}, ${who}!\n│ I'm up and running.\n│ Been alive for ${uptimeStr}.\n│ Type *${prefix}menu* if you need\n│ help, which you probably do.\n╰───────────────`;
+      const caption = `${legacyCard(`I'M ALIVE`, `\${greeting}, \${who}!
+I'm up and running.
+Been alive for \${uptimeStr}.
+Type *\${prefix}menu* if you need
+help, which you probably do.`)}`;
       const mentionList = stillLid ? [] : [displayJid];
 
       try {
@@ -99,7 +105,9 @@ export default {
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      await sendInteractive(client, m, `╭─❏ 「 Cʀᴀsʜᴇᴅ」\n│ Something broke.\n│ Error: ${error.message}\n│ Try again in a moment.\n╰───────────────`);
+      await sendInteractive(client, m, `${legacyCard(`CRAsHED`, `Something broke.
+Error: \${error.message}
+Try again in a moment.`)}`);
     }
   }
 };

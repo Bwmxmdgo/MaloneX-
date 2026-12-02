@@ -1,6 +1,8 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'clearchat',
     aliases: ['wipe', 'clearview'],
@@ -21,10 +23,12 @@ export default {
                     await client.chatModify({ clear: true, lastMessages }, m.chat);
                 }
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                await sendInteractive(client, m, '╭─❏ 「 CLEARED 」\n│ \n│ Chat cleared from my view.\n│ Gone. All of it. 🧹\n╰───────────────\n> ©𝐌𝐚𝐥𝐨𝐧𝐞𝐗');
+                await sendInteractive(client, m, legacyCard(`CLEARED`, `Chat cleared from my view.
+Gone. All of it. 🧹`));
             } catch (error) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                await sendInteractive(client, m, '╭─❏ 「 ERROR 」\n│ \n│ Couldn\'t clear this chat.\n│ Try again, genius.\n╰───────────────\n> ©𝐌𝐚𝐥𝐨𝐧𝐞𝐗');
+                await sendInteractive(client, m, legacyCard(`ERROR`, `Couldn't clear this chat.
+Try again, genius.`));
             }
         });
     }

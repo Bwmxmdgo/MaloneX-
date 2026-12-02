@@ -1,6 +1,8 @@
 import { getSudoUsers } from '../../database/config.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'checksudo',
     aliases: ['listsudo', 'sudolist', 'sudos', 'listsudos', 'sudousers', 'getsudo'],
@@ -13,7 +15,7 @@ export default {
 
         if (!sudoUsers || sudoUsers.length === 0) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, "╭─❏ 「 SUDO USERS」\n│ No Sudo Users found. You're all alone.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗");
+            return sendInteractive(client, m, legacyCard(`SUDO USERS`, `No Sudo Users found. You're all alone.`));
         }
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });

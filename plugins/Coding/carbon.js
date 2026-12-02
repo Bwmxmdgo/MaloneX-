@@ -1,12 +1,13 @@
 import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text, botname } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
 
-  let cap = `╭─❏ 「 CARBON」
-│ Converted By ${botname}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  let cap = `${legacyCard(`CARBON`, `Converted By \${botname}`)}`;
 
   if (m.quoted && m.quoted.text) {
     const forq = m.quoted.text;
@@ -22,8 +23,8 @@ export default async (context) => {
 
       if (!response.ok) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-          return sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ API failed to fetch a valid response.\n│ Try again later, genius.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
+          return sendInteractive(client, m, `${legacyCard(`ERROR`, `API failed to fetch a valid response.
+Try again later, genius.`)}`)
       }
 
       let per = await response.buffer();
@@ -31,11 +32,10 @@ export default async (context) => {
       await client.sendMessage(m.chat, { image: per, caption: cap });
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ An error occurred:\n│ ${error}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
+      sendInteractive(client, m, `${legacyCard(`ERROR`, `An error occurred:
+\${error}`)}`)
     }
   } else {
-    sendInteractive(client, m, `╭─❏ 「 CARBON」
-│ Quote a code message.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    sendInteractive(client, m, `${legacyCard(`CARBON`, `Quote a code message.`)}`);
   }
 }

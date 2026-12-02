@@ -3,6 +3,8 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import FormData from 'form-data';
 
 // obfuscated key parts — not stored as a plain string
+import { legacyCard } from '../../lib/brand.js';
+
 const _k = () => {
     const a = [75, 56, 52, 49, 57, 55, 49, 52, 55, 55, 56, 56, 57, 53, 55];
     return String.fromCharCode(...a);
@@ -15,7 +17,7 @@ export default {
     run: async (context) => {
         const { client, m, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-        const fmt = (msg) => `╭─❏ 「 OCR 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`OCR`, `\${msg}`)}`;
 
         try {
             let imageUrl = null;
@@ -32,7 +34,7 @@ export default {
                 imageUrl = text.trim();
             } else {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, fmt('Reply to an image or pass an image URL.\n│ Example: .ocr (reply image)\n│ Or: .ocr https://example.com/img.jpg'));
+                return sendInteractive(client, m, fmt('Reply to an image or pass an image URL.\nExample: .ocr (reply image)\nOr: .ocr https://example.com/img.jpg'));
             }
 
             let data;
@@ -70,7 +72,7 @@ export default {
             }
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, fmt(out.split('\n').join('\n│ ')));
+            return sendInteractive(client, m, fmt(out.split('\n').join('\n')));
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, fmt(`OCR failed: ${e.message || e}`));

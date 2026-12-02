@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 
 export default {
   name: 'amfinder',
@@ -12,7 +14,7 @@ export default {
 
     if (!text || !/tiktok\.com/i.test(text)) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('AM FINDER', 'Give me a TikTok video link.\n│ Example: .amfinder https://vt.tiktok.com/ZSpqmFP7H/'));
+      return sendInteractive(client, m, box('AM FINDER', 'Give me a TikTok video link.\nExample: .amfinder https://vt.tiktok.com/ZSpqmFP7H/'));
     }
 
     try {
@@ -24,17 +26,22 @@ export default {
       if (!json?.status || !json?.data) throw new Error(json?.message || 'Failed to process that TikTok');
 
       const { author, avatar, video, presetLinks } = json.data;
-      let caption = `Author: @${author || 'unknown'}\n│ Video: ${video?.url || text.trim()}`;
+      let caption = `Author: @${author || 'unknown'}
+Video: ${video?.url || text.trim()}`;
 
       if (!presetLinks || !presetLinks.length) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, box('AM FINDER', `${caption}\n│ No Alight Motion preset links found in that video.`));
+        return sendInteractive(client, m, box('AM FINDER', `${caption}
+No Alight Motion preset links found in that video.`));
       }
 
-      caption += `\n│ Total Presets: ${presetLinks.length} found\n│ `;
+      caption += `
+Total Presets: ${presetLinks.length} found
+`;
       presetLinks.forEach((p, i) => {
         const link = p.link || p.url || p.preset || '';
-        caption += `\n│ ${i + 1}. ${link}`;
+        caption += `
+${i + 1}. ${link}`;
       });
 
       const banner = presetLinks[0]?.thumb || avatar || video?.cover || null;

@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { groqChat } from '../../lib/groqChat.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'gpt',
     aliases: ['ai', 'chatgpt'],
@@ -10,10 +12,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 GPT」
-│ Example: ${prefix || '.'}gpt hello
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`GPT`, `Example: \${prefix || '.'}gpt hello`)}`);
         }
         try {
             const { reply } = await groqChat({
@@ -25,17 +24,11 @@ export default {
                 max_tokens: 1024
             });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-            await sendInteractive(client, m, `╭─❏ 「 GPT」
-│ ${reply}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`GPT`, `\${reply}`)}`);
         } catch (error) {
             console.error('GPT error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            await sendInteractive(client, m, `╭─❏ 「 GPT」
-│ ${error.message || error}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`GPT`, `\${error.message || error}`)}`);
         }
     }
 };

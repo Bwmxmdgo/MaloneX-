@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 
 export default {
   name: 'tthashtag',
@@ -12,7 +14,7 @@ export default {
 
     if (!text) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('TIKTOK HASHTAGS', 'Give me a keyword or hashtag.\n│ Example: .tthashtag cat'));
+      return sendInteractive(client, m, box('TIKTOK HASHTAGS', 'Give me a keyword or hashtag.\nExample: .tthashtag cat'));
     }
 
     try {
@@ -39,7 +41,8 @@ export default {
       if (!lines.length) lines.push(JSON.stringify(r).slice(0, 500));
 
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('TIKTOK HASHTAGS', `Hashtag: ${hashtag}\n│ ${lines.join('\n│ ')}`));
+      return sendInteractive(client, m, box('TIKTOK HASHTAGS', `Hashtag: ${hashtag}
+${lines.join('\n│ ')}`));
     } catch (e) {
       console.error('tthashtag error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

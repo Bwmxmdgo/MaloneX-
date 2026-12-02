@@ -4,14 +4,15 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   await ownerMiddleware(context, async () => {
     const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const formatStylishReply = (message) => {
-      return `╭─❏ 「 STARTMESSAGE 」\n│ ${message}\n╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+      return `${legacyCard(`STARTMESSAGE`, `\${message}`)}`;
     };
 
     try {
@@ -41,8 +42,11 @@ export default async (context) => {
       }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 STARTMESSAGE」
-│ Status: ${settings.startmessage ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}startmessage on\n│ ${prefix}startmessage off\n╰───────────────`);
+          await sendInteractive(client, m, `${legacyCard(`STARTMESSAGE`, `Status: \${settings.startmessage ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}startmessage on
+\${prefix}startmessage off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

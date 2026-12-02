@@ -4,12 +4,16 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   await ownerMiddleware(context, async () => {
     const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-    const fmtMsg = (msg) => `│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const fmtMsg = (msg) => `${msg}
+━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`;
 
     try {
       const settings = await getSettings();
@@ -39,8 +43,13 @@ export default async (context) => {
       const currentText = currentEmoji === 'random' ? 'Random emojis' : `${currentEmoji} emoji`;
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 REACTION」
-│ Status: ${settings.reaction ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}reaction random\n│ ${prefix}reaction ❤️\n│ ${prefix}reaction 🔥\n│ ${prefix}reaction 😂\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+          await sendInteractive(client, m, `${legacyCard(`REACTION`, `Status: \${settings.reaction ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}reaction random
+\${prefix}reaction ❤️
+\${prefix}reaction 🔥
+\${prefix}reaction 😂`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

@@ -1,4 +1,6 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 const polls = new Map();
 
 export default {
@@ -10,19 +12,17 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         if (!m.isGroup) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return m.reply(`╭─❏ 「 POLL 」
-│ This command only works in groups.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return m.reply(`${legacyCard(`POLL`, `This command only works in groups.`)}`);
         }
 
         const input = (context.text || context.q || '').trim();
-        if (!input.includes('|')) return m.reply(`╭─❏ 「 POLL 」
-│ Format: .poll Question | Option1 | Option2 | ...\n│ Example: .poll Best bot? | MaloneX | Other bots\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        if (!input.includes('|')) return m.reply(`${legacyCard(`POLL`, `Format: .poll Question | Option1 | Option2 | ...
+Example: .poll Best bot? | MaloneX | Other bots`)}`);
 
         const parts = input.split('|').map(s => s.trim()).filter(Boolean);
         if (parts.length < 3) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return m.reply(`╭─❏ 「 POLL 」
-│ Need at least a question + 2 options.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return m.reply(`${legacyCard(`POLL`, `Need at least a question + 2 options.`)}`);
         }
 
         const question = parts[0];
@@ -38,10 +38,9 @@ export default {
             });
         } catch {
             const nums = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟','⓫','⓬'];
-            const optText = options.map((o,i) => `╭─❏ 「 POLL 」
-│ ${nums[i]||'•'} ${o}`).join('\n');
-            await sendInteractive(client, m, `╭─❏ 「 POLL」
-│ ❓ ${question}\n${optText}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            const optText = options.map((o,i) => `${legacyCard(`POLL`, `\${nums[i]||'•'} \${o}`)}`).join('\n');
+            await sendInteractive(client, m, `${legacyCard(`POLL`, `❓ \${question}
+\${optText}`)}`);
         }
     }
 };

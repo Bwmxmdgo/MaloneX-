@@ -1,5 +1,7 @@
 import Obf from 'javascript-obfuscator';
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     const { client, m } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -22,10 +24,8 @@ export default async (context) => {
         });
 
         console.log("Successfully encrypted the code");
-        sendInteractive(client, m, `╭─❏ 「 ENCRYPTED」
-│ ${obfuscationResult.getObfuscatedCode()}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        sendInteractive(client, m, `${legacyCard(`ENCRYPTED`, `\${obfuscationResult.getObfuscatedCode()}`)}`);
     } else {
-        sendInteractive(client, m, `╭─❏ 「 ENCRYPT」
-│ Quote a valid JavaScript code message.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        sendInteractive(client, m, `${legacyCard(`ENCRYPT`, `Quote a valid JavaScript code message.`)}`);
     }
 };

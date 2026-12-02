@@ -1,3 +1,5 @@
+import { legacyCard } from '../lib/brand.js';
+
 const afkMap = new Map();
 
   function getAllMentioned(m) {
@@ -27,7 +29,8 @@ const afkMap = new Map();
           afkMap.delete(senderNum);
           try {
               await client.sendMessage(m.chat, {
-                  text: `╭─❏ 「 BACK ONLINE」\n│ @${senderNum} is back online.\n│ Was AFK for ${mins} min${mins !== 1 ? 's' : ''}.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+                  text: `${legacyCard(`BACK ONLINE`, `@\${senderNum} is back online.
+Was AFK for \${mins} min\${mins !== 1 ? 's' : ''}.`)}`,
                   mentions: [m.sender]
               });
           } catch {}
@@ -47,7 +50,9 @@ const afkMap = new Map();
               alerted.add(num);
               try {
                   await client.sendMessage(m.chat, {
-                      text: `╭─❏ 「 AFK ALERT」\n│ @${num} is currently AFK.\n│ Reason: ${reason || 'not provided'}\n│ Since: ${mins} min${mins !== 1 ? 's' : ''} ago\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+                      text: `${legacyCard(`AFK ALERT`, `@\${num} is currently AFK.
+Reason: \${reason || 'not provided'}
+Since: \${mins} min\${mins !== 1 ? 's' : ''} ago`)}`,
                       mentions: [jid, m.sender]
                   });
               } catch {}

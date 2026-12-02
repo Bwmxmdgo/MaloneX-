@@ -1,6 +1,8 @@
 import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'boobs',
     aliases: ['tits', 'boobies'],
@@ -21,15 +23,14 @@ export default {
 
             await client.sendMessage(m.chat, {
                 image: { url: data.message },
-                caption: `╭─❏ 「 NSFW」
-│ NSFW result.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                caption: `${legacyCard(`NSFW`, `NSFW result.`)}`
             });
 
         } catch (error) {
             console.error('Boobs error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Failed to fetch content.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed to fetch content.
+Try again later.`)}`);
         }
     }
 };

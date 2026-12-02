@@ -3,6 +3,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { resolveSenderJid } from '../../lib/lidResolver.js';
 import { getDevice } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const VALID_VALUES = ['android', 'ios', 'default'];
 
 const DEVICE_LABELS = {
@@ -23,8 +25,7 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
             const fmt = (msg) =>
-                `╭─❏ 「 DEVICE MODE」
-│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+                `${legacyCard(`DEVICE MODE`, `\${msg}`)}`;
 
             const value = (args[0] || '').toLowerCase().trim();
 
@@ -61,7 +62,8 @@ export default {
                         text: fmt(
                             num
                                 ? `@${num}${isLidTag} is using: *${label}*${detected === 'unknown' ? '\n│ Could not be determined from this message.' : ''}`
-                                : `Device: *${label}*\n│ Sender could not be identified.${detected === 'unknown' ? '\n│ Could not be determined from this message.' : ''}`
+                                : `Device: *${label}*
+Sender could not be identified.${detected === 'unknown' ? '\n│ Could not be determined from this message.' : ''}`
                         ),
                         mentions: num && targetJid && !targetJid.endsWith('@lid') ? [targetJid] : []
                     });
@@ -79,7 +81,14 @@ export default {
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                 return await client.sendMessage(m.chat, {
                     text: fmt(
-                        `Current device mode: *${current.toUpperCase()}*\n│ \n│ android / default — Uses select list buttons\n│ ios — Text-only responses (no buttons)\n│ \n│ Usage: *${prefix}device android*\n│         *${prefix}device ios*\n│         *${prefix}device default*`
+                        `Current device mode: *${current.toUpperCase()}*
+
+android / default — Uses select list buttons
+ios — Text-only responses (no buttons)
+
+Usage: *${prefix}device android*
+        *${prefix}device ios*
+        *${prefix}device default*`
                     )
                 });
             }
@@ -87,7 +96,8 @@ export default {
             if (!VALID_VALUES.includes(value)) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
                 return await client.sendMessage(m.chat, {
-                    text: fmt(`Invalid value: *${value}*\n│ Accepted: *android*, *ios*, *default*`)
+                    text: fmt(`Invalid value: *${value}*
+Accepted: *android*, *ios*, *default*`)
                 });
             }
 
@@ -105,7 +115,9 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return await client.sendMessage(m.chat, {
                 text: fmt(
-                    `Device mode set to *${value.toUpperCase()}*\n│ \n│ ${
+                    `Device mode set to *${value.toUpperCase()}*
+
+${
                         value === 'ios'
                             ? 'iOS mode: buttons replaced with text-only responses.'
                             : 'Android mode: select list buttons enabled everywhere.'

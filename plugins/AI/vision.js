@@ -2,6 +2,8 @@ import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     const { client, m, text } = context;
 
@@ -10,8 +12,7 @@ export default async (context) => {
 
         if (!m.quoted) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Quote an image first, genius.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`ERROR`, `Quote an image first, genius.`)}`);
         }
 
         const q = m.quoted || m;
@@ -19,8 +20,7 @@ export default async (context) => {
 
         if (!mime.startsWith('image/')) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ That's not an image, you donkey.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`ERROR`, `That's not an image, you donkey.`)}`);
         }
 
         let _km = {};
@@ -82,14 +82,13 @@ export default async (context) => {
         await client.sendMessage(
             m.chat,
             {
-                text: `╭─❏ 「 Iᴍᴀɢᴇ Aɴᴀʟʏsɪs」
-${result.split('\n').map(l => `│ ${l}`).join('\n')}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` }
+                text: `${legacyCard(`IMAGE ANALYsIs`, `\${result.split('\\n').map(l => \`│ \${l}\`).join('\\n')}`)}` }
         );
 
     } catch (err) {
         console.error('vision error:', err);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-        await sendInteractive(client, m, `╭─❏ 「 Fᴀɪʟᴇᴅ」
-│ Vision analysis failed.\n│ ${err.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`FAILED`, `Vision analysis failed.
+\${err.message}`)}`);
     }
 };

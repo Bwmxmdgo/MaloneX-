@@ -1,10 +1,12 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { nexrayGet } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `╭─❏ 「 ROBLOX PROFILE」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const fmt = (msg) => `${legacyCard(`ROBLOX PROFILE`, `\${msg}`)}`;
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, fmt(`Example: ${prefix}robloxstalk username`));
@@ -18,13 +20,13 @@ export default async (context) => {
     const statusMap = { 0: 'Offline', 1: 'Online', 2: 'In Game', 3: 'In Studio' };
     const lines = [
       `🎮 Name: ${basic.name || '-'}`,
-      `│ Display: ${basic.displayName || '-'}`,
-      `│ User ID: ${basic.id || d.userId || '-'}`,
-      `│ Verified: ${basic.hasVerifiedBadge ? 'Yes' : 'No'}`,
-      `│ Banned: ${basic.isBanned ? 'Yes' : 'No'}`,
-      `│ Created: ${basic.created || '-'}`,
-      `│ Status: ${statusMap[presence.userPresenceType] || 'Offline'}`,
-      `│ Bio: ${(basic.description || '-').slice(0, 200)}`
+      `Display: ${basic.displayName || '-'}`,
+      `User ID: ${basic.id || d.userId || '-'}`,
+      `Verified: ${basic.hasVerifiedBadge ? 'Yes' : 'No'}`,
+      `Banned: ${basic.isBanned ? 'Yes' : 'No'}`,
+      `Created: ${basic.created || '-'}`,
+      `Status: ${statusMap[presence.userPresenceType] || 'Offline'}`,
+      `Bio: ${(basic.description || '-').slice(0, 200)}`
     ].join('\n');
     await sendInteractive(client, m, fmt(lines));
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});

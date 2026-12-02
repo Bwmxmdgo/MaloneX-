@@ -3,6 +3,8 @@ import * as cheerio from 'cheerio';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveMediafire, tryChain } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 async function scrapeMediaFire(url) {
   const res = await axios.get(url, { timeout: 30000 });
   const $ = cheerio.load(res.data);
@@ -16,7 +18,7 @@ async function scrapeMediaFire(url) {
 export default async (context) => {
   const { client, m, text, botname } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `╭─❏ 「 MEDIAFIRE」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const fmt = (msg) => `${legacyCard(`MEDIAFIRE`, `\${msg}`)}`;
 
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -37,11 +39,13 @@ export default async (context) => {
       document: { url: file.link },
       fileName: file.name,
       mimetype: 'application/octet-stream',
-      caption: `╭─❏ 「 MEDIAFIRE DL」\n│ File: ${file.name}${file.size ? `\n│ Size: ${file.size}` : ''}\n│ Downloaded by ${botname || 'MaloneX'}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+      caption: `${legacyCard(`MEDIAFIRE DL`, `File: \${file.name}\${file.size ? \`\\n│ Size: \${file.size}\` : ''}
+Downloaded by \${botname || 'MaloneX'}`)}`
     });
   } catch (error) {
     console.error('mediafire error:', error);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, fmt(`Download failed.\n│ ${error.message || error}`));
+    sendInteractive(client, m, fmt(`Download failed.
+${error.message || error}`));
   }
 };

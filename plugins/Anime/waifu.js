@@ -1,6 +1,8 @@
 import { getAnime } from '../../lib/toxicApi.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'waifu',
     aliases: ['animegirl', 'waifupic'],
@@ -13,13 +15,11 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             await client.sendMessage(m.chat, {
                 image: { url },
-                caption: `╭─❏ 「 Wᴀɪꜰᴜ」
-╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                caption: `${legacyCard(`WAIFU`, ``)}`
             });
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Waifu ran away!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `Waifu ran away!`)}`);
         }
     }
 };

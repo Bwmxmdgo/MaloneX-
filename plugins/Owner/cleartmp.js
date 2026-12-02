@@ -3,6 +3,8 @@ import { join } from 'path';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'cleartmp',
     alias: ['clearcache', 'clrtmp'],
@@ -15,7 +17,7 @@ export default {
             const tmpDirs = ['./tmp', './temp'].filter(d => existsSync(d));
             if (!tmpDirs.length) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 CLEARTMP」\n│ No tmp directories found.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`CLEARTMP`, `No tmp directories found.`)}`);
             }
 
             let deleted = 0;
@@ -31,7 +33,8 @@ export default {
             }
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 TMP CLEANED」\n│ ✅ Deleted: ${deleted} file(s)\n│ ⏩ Skipped: ${skipped} item(s)\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`TMP CLEANED`, `✅ Deleted: \${deleted} file(s)
+⏩ Skipped: \${skipped} item(s)`)}`);
         });
     }
 };

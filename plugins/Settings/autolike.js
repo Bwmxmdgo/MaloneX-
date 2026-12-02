@@ -4,14 +4,15 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   await ownerMiddleware(context, async () => {
     const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const fmtMsg = (msg) =>
-      `╭─❏ 「 AUTOLIKE」
-│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+      `${legacyCard(`AUTOLIKE`, `\${msg}`)}`;
 
     try {
       const settings = await getSettings();
@@ -45,8 +46,11 @@ export default async (context) => {
         : 'OFF';
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 AUTOLIKE」
-│ Status: ${settings.autolike ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}autolike on\n│ ${prefix}autolike off\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+          await sendInteractive(client, m, `${legacyCard(`AUTOLIKE`, `Status: \${settings.autolike ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}autolike on
+\${prefix}autolike off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

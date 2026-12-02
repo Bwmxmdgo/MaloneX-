@@ -1,6 +1,8 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js'; 
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, Owner, participants, botname } = context;
@@ -9,29 +11,32 @@ export default async (context) => {
         if (!botname) {
             console.error(`Botname not set.`);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 LEAVEGC 」
-│ \n│ Missing botname in context.\n│ Contact the developer.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`LEAVEGC`, `
+Missing botname in context.
+Contact the developer.`)}`);
         }
 
         if (!Owner) {
             console.error(`Owner not set.`);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 LEAVEGC 」
-│ \n│ Missing owner in context.\n│ Contact the developer.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`LEAVEGC`, `
+Missing owner in context.
+Contact the developer.`)}`);
         }
 
         if (!m.isGroup) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 LEAVEGC 」
-│ \n│ This command only works\n│ in groups.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`LEAVEGC`, `
+This command only works
+in groups.`)}`);
         }
 
         try {
             const maxMentions = 50;
             const mentions = participants.slice(0, maxMentions).map(a => a.id);
             await client.sendMessage(m.chat, { 
-                text: `╭─❏ 「 LEAVING」
-│ ${botname} is leaving this group.\n│ Goodbye everyone. ${mentions.length < participants.length ? '(Too many members to mention all.)' : ''}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`, 
+                text: `${legacyCard(`LEAVING`, `\${botname} is leaving this group.
+Goodbye everyone. \${mentions.length < participants.length ? '(Too many members to mention all.)' : ''}`)}`, 
                 mentions 
             });
             console.log(`[LEAVE-DEBUG] Leaving group ${m.chat}, mentioned ${mentions.length} participants`);
@@ -39,8 +44,8 @@ export default async (context) => {
         } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             console.error(`[LEAVE-ERROR] Couldn't leave the group: ${error.stack}`);
-            await sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Couldn't leave the group, @${m.sender.split('@')[0].split(':')[0]}.\n│ ${error.message}. Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `Couldn't leave the group, @\${m.sender.split('@')[0].split(':')[0]}.
+\${error.message}. Try again later.`)}`);
         }
     });
 };

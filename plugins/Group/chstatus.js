@@ -1,9 +1,11 @@
 import { downloadContentFromMessage } from '@whiskeysockets/baileys';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const DEFAULT_CHANNEL_JID = process.env.CHANNEL_JID || '120363425667150709@newsletter';
 
-const _fmt = (msg) => `╭─❏ 「 CHANNEL STATUS 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const _fmt = (msg) => `${legacyCard(`CHANNEL STATUS`, `\${msg}`)}`;
 
 async function _downloadMedia(sourceMsg, type) {
   const stream = await downloadContentFromMessage(sourceMsg, type);
@@ -23,7 +25,7 @@ export default {
       try {
         if (typeof client.sendChannelStatus !== 'function') {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-          return client.sendMessage(m.chat, { text: _fmt('Baileys is too old for channel status.\n│ Update Baileys to 1.7.0 or newer, then try again.') });
+          return client.sendMessage(m.chat, { text: _fmt('Baileys is too old for channel status.\nUpdate Baileys to 1.7.0 or newer, then try again.') });
         }
 
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -40,7 +42,7 @@ export default {
         if (firstArg) {
           if (firstArg.includes('whatsapp.com/channel')) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return client.sendMessage(m.chat, { text: _fmt('Channel links are not supported.\n│ Use the channel JID instead, e.g.\n│ ' + prefix + 'chstatus ' + DEFAULT_CHANNEL_JID + ' Hello') });
+            return client.sendMessage(m.chat, { text: _fmt('Channel links are not supported.\nUse the channel JID instead, e.g.\n' + prefix + 'chstatus ' + DEFAULT_CHANNEL_JID + ' Hello') });
           } else if (/^\d+@newsletter$/.test(firstArg)) {
             channelJid = firstArg;
             inlineText = parts.slice(1).join(' ').trim() || null;
@@ -143,21 +145,21 @@ export default {
         if (!content) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
           return client.sendMessage(m.chat, {
-            text: _fmt('Reply to text or media, or add text after the command.\n│ Examples:\n│ ' + prefix + 'chstatus Hello channel!\n│ Reply to text + ' + prefix + 'chstatus\n│ Reply to image + ' + prefix + 'chstatus\n│ Reply to image + ' + prefix + 'chstatus Hi\n│ ' + prefix + 'chstatus ' + DEFAULT_CHANNEL_JID + ' Hello')
+            text: _fmt('Reply to text or media, or add text after the command.\nExamples:\n' + prefix + 'chstatus Hello channel!\nReply to text + ' + prefix + 'chstatus\nReply to image + ' + prefix + 'chstatus\nReply to image + ' + prefix + 'chstatus Hi\n' + prefix + 'chstatus ' + DEFAULT_CHANNEL_JID + ' Hello')
           });
         }
 
         const sent = await client.sendChannelStatus(channelJid, content);
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        return client.sendMessage(m.chat, { text: _fmt('✅ Channel status posted!\n│ Channel: ' + channelJid + '\n│ ID: ' + (sent?.id || 'sent')) });
+        return client.sendMessage(m.chat, { text: _fmt('✅ Channel status posted!\nChannel: ' + channelJid + '\nID: ' + (sent?.id || 'sent')) });
       } catch (error) {
         console.error('ChStatus Error:', error);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         const errStr = String(error?.message || error || '');
         let msg = 'Error: ' + errStr;
         if (errStr.includes('401') || error?.output?.statusCode === 401) {
-          msg += '\n│ The bot is not an admin of that channel.';
+          msg += '\nThe bot is not an admin of that channel.';
         }
         await client.sendMessage(m.chat, { text: _fmt(msg) });
       }

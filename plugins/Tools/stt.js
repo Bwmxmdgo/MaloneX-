@@ -7,6 +7,8 @@ import os from 'os';
 import FormData from 'form-data';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'stt',
     aliases: ['speechtotext', 'voicetotext'],
@@ -20,8 +22,7 @@ export default {
         const _groqKeys = _km.GROQ_API_KEYS?.length ? _km.GROQ_API_KEYS : [_km.GROQ_API_KEY || process.env.GROQ_KEY_1 || process.env.GROQ_API_KEY || ''].filter(Boolean);
         if (!_groqKeys.length) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 STT」
-│ No GROQ key set. Add GROQ_KEY_1 to env vars.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`STT`, `No GROQ key set. Add GROQ_KEY_1 to env vars.`)}`);
         }
         let GROQ_API_KEY = _km.getNextGroqKey?.() || _groqKeys[0];
 
@@ -32,8 +33,9 @@ export default {
 
         if (!audioMsg) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 STT」
-│ Reply to a voice note or audio message,\n│ you muppet. I'm not magic — I can't\n│ transcribe thin air.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`STT`, `Reply to a voice note or audio message,
+you muppet. I'm not magic — I can't
+transcribe thin air.`)}`);
         }
 
         await client.sendMessage(m.chat, { react: { text: '👂', key: m.reactKey } });
@@ -76,19 +78,26 @@ export default {
 
             if (!transcribed) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                return sendInteractive(client, m, `╭─❏ 「 STT」
-│ No speech detected in that audio.\n│ Make sure it contains clear speech.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`STT`, `No speech detected in that audio.
+Make sure it contains clear speech.`)}`);
             }
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 STT」
-│ 👂 *Transcription:*\n│ \n│ ${transcribed}\n│ \n│ _You're welcome. Now learn to type\n│ next time._\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`STT`, `👂 *Transcription:*
+
+\${transcribed}
+
+_You're welcome. Now learn to type
+next time._`)}`);
 
         } catch (error) {
             console.error('STT error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 STT」
-│ Transcription crashed. Whisper took one\n│ listen and gave up — honestly can't\n│ blame it.\n│ \n│ Error: ${error.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`STT`, `Transcription crashed. Whisper took one
+listen and gave up — honestly can't
+blame it.
+
+Error: \${error.message}`)}`);
         } finally {
             fsPromises.unlink(tmpFile).catch(() => {});
         }

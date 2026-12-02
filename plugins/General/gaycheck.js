@@ -1,4 +1,6 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
   name: 'gaycheck',
   aliases: ['gaymeter', 'gcheck', 'howgay'],
@@ -34,24 +36,24 @@ export default {
         console.error(`Invalid target user: ${JSON.stringify(targetUser)}`);
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Tag someone or quote their\n│ message to run the meter!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`ERROR`, `Tag someone or quote their
+message to run the meter!`)}`);
       }
 
       targetNumber = targetUser.split('@')[0];
       if (!targetNumber) {
         console.error(`Failed to extract target number from JID: ${targetUser}`);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Couldn't read that user's ID.\n│ Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`ERROR`, `Couldn't read that user's ID.
+Try again.`)}`);
       }
 
     
       const checkingMsg = await client.sendMessage(
         m.chat,
         {
-          text: `╭─❏ 「 Sᴄᴀɴɴɪɴɢ」
-│ Scanning @${targetNumber}...\n│ Results incoming shortly!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+          text: `${legacyCard(`SCANNING`, `Scanning @\${targetNumber}...
+Results incoming shortly!`)}`,
           mentions: [targetUser] }
       );
 
@@ -251,16 +253,13 @@ export default {
         insult = quips[Math.floor(Math.random() * quips.length)];
       }
 
-      const resultMsg = `╭─❏ 「 GAY METER」
-│ *TARGET:* @${targetNumber}
-│ *GAY PERCENTAGE:* ${percentage}% ${emoji}
-│ 
-│ *VERDICT:* ${roast}${insult}
-│ 
-│ *DISCLAIMER:* Completely accurate
-│ and 100% scientific, of course.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+      const resultMsg = `${legacyCard(`GAY METER`, `*TARGET:* @\${targetNumber}
+*GAY PERCENTAGE:* \${percentage}% \${emoji}
+
+*VERDICT:* \${roast}\${insult}
+
+*DISCLAIMER:* Completely accurate
+and 100% scientific, of course.`)}`;
 
       await client.sendMessage(
         m.chat,
@@ -281,7 +280,8 @@ export default {
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       console.error(`Gaycheck command detonated: ${error.stack}`);
-      await sendInteractive(client, m, `╭─❏ 「 Cʀᴀsʜᴇᴅ」
-│ The meter blew a fuse.\n│ Couldn't check this time —\n│ try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      await sendInteractive(client, m, `${legacyCard(`CRAsHED`, `The meter blew a fuse.
+Couldn't check this time —
+try again later.`)}`);
     }
   } };

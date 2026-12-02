@@ -2,6 +2,8 @@ import axios from 'axios';
 import * as cheerio from 'cheerio';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -10,8 +12,8 @@ export default async (context) => {
 
   if (!raw) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, `╭─❏ 「 WALLPAPER 」
-│ Provide a search query.\n│ Example: .wallpaper anime girl, 5\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    return sendInteractive(client, m, `${legacyCard(`WALLPAPER`, `Provide a search query.
+Example: .wallpaper anime girl, 5`)}`);
   }
 
   let query, count;
@@ -39,21 +41,24 @@ export default async (context) => {
 
     if (results.length === 0) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-      return sendInteractive(client, m, `╭─❏ 「 WALLPAPER 」
-│ No wallpapers found for "${query}".\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      return sendInteractive(client, m, `${legacyCard(`WALLPAPER`, `No wallpapers found for "\${query}".`)}`);
     }
 
     const toSend = results.slice(0, count);
 
     for (let i = 0; i < toSend.length; i++) {
       const wp = toSend[i];
-      const caption = `╭─❏ 「 WALLPAPER ${i + 1}/${toSend.length}」
+      const caption = `${legacyCard(`WALLPAPER \${i + 1}/\${toSend.length}`, ``)}` +
+                      `Title: ${wp.title || 'Untitled'}
 ` +
-                      `│ Title: ${wp.title || 'Untitled'}\n` +
-                      `│ Resolution: ${wp.resolution || 'Unknown'}\n` +
-                      `│ Desc: ${wp.description || 'No description'}\n` +
-                      `│ Link: ${wp.link || 'N/A'}\n` +
-                      `╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+                      `Resolution: ${wp.resolution || 'Unknown'}
+` +
+                      `Desc: ${wp.description || 'No description'}
+` +
+                      `Link: ${wp.link || 'N/A'}
+` +
+                      `━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`;
 
       await client.sendMessage(m.chat, {
         image: { url: wp.image },
@@ -66,8 +71,8 @@ export default async (context) => {
   } catch (err) {
     console.error('Wallpaper error:', err);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-    sendInteractive(client, m, `╭─❏ 「 WALLPAPER ERROR」
-│ Failed to fetch wallpapers. Site's probably dead.\n│ ${err.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    sendInteractive(client, m, `${legacyCard(`WALLPAPER ERROR`, `Failed to fetch wallpapers. Site's probably dead.
+\${err.message}`)}`);
   }
 };
 

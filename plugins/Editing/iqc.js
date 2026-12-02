@@ -3,6 +3,8 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'iqc',
     aliases: ['iphonechat', 'fakechat', 'chatmock'],
@@ -16,8 +18,8 @@ export default {
 
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 IQC」
-│ What am i, a mind reader?\n│ @` + m.sender.split('@')[0] + '! you forgot the text, genius.\n│ Example: ' + prefix + invoked + ' Hello MaloneX\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗', { mentions: [m.sender] });
+            return sendInteractive(client, m, `${legacyCard(`IQC`, `What am i, a mind reader?
+@`)}` + m.sender.split('@')[0] + '! you forgot the text, genius.\nExample: ' + prefix + invoked + ' Hello MaloneX\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*', { mentions: [m.sender] });
         }
 
         try {
@@ -43,8 +45,15 @@ export default {
 
             await client.sendMessage(m.chat, {
                 image: imageResponse.data,
-                caption: `╭─❏ 「 IPHONE CHAT」
-│ There's your fake chat screenshot.\n│ Now you can pretend someone actually\n│ talks to you.\n│ \n│ Text: "${text}"\n│ Time: ${currentTime}\n│ \n│ _Don't use this to catfish people,\n│ you weirdo._\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                caption: `${legacyCard(`IPHONE CHAT`, `There's your fake chat screenshot.
+Now you can pretend someone actually
+talks to you.
+
+Text: "\${text}"
+Time: \${currentTime}
+
+_Don't use this to catfish people,
+you weirdo._`)}`
             });
 
         } catch (error) {
@@ -64,8 +73,8 @@ export default {
                 errorMessage = 'Failed to process. Try again later.';
             }
 
-            await sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ iPhone chat generation failed.\n│ ${errorMessage}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `iPhone chat generation failed.
+\${errorMessage}`)}`);
         }
     }
 };

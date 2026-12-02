@@ -1,7 +1,9 @@
 import middleware from '../../utils/botUtil/middleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (title, msg) => `╭─❏ 「 ${title}」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (title, msg) => `${legacyCard(`\${title}`, `\${msg}`)}`;
 
 const nameHandler = async (context) => {
     await middleware(context, async () => {
@@ -10,7 +12,8 @@ const nameHandler = async (context) => {
         const newName = (text || '').trim();
         if (!newName) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return m.reply(fmt('USAGE', `Provide a new group name.\n│ Usage: ${prefix}setgroupname <name>`));
+            return m.reply(fmt('USAGE', `Provide a new group name.
+Usage: ${prefix}setgroupname <name>`));
         }
         if (newName.length > 100) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -34,7 +37,8 @@ const descHandler = async (context) => {
         const newDesc = (text || '').trim();
         if (!newDesc) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return m.reply(fmt('USAGE', `Provide a new description.\n│ Usage: ${prefix}setgroupdesc <description>`));
+            return m.reply(fmt('USAGE', `Provide a new description.
+Usage: ${prefix}setgroupdesc <description>`));
         }
         try {
             await client.groupUpdateDescription(m.chat, newDesc);

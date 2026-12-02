@@ -2,8 +2,11 @@ import sharp from 'sharp';
 import { setGroupWallpaper } from '../../lib/setGroupWallpaper.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const formatStylishReply = (message) => {
-    return `╭─❏ 「 SETWALLPAPER 」\n│ \n│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    return `${legacyCard(`SETWALLPAPER`, `
+\${message}`)}`;
 };
 
 async function fitWallpaper(buffer) {

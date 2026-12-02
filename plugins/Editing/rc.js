@@ -3,6 +3,8 @@ import { uploadToUrl } from '../../lib/toUrl.js';
     import { getSettings } from '../../database/config.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
   export default {
       name: 'rc',
       aliases: ['airc', 'rcedit'],
@@ -19,13 +21,13 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
           const prompt = (m.text || '').replace(/^\S+\s*/, '').trim();
 
           if (!quoted || !/image/.test(mime)) {
-              return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Reply to an image with a prompt.\n│ Example: ${prefix}rc make it look like night\n╰───────────────\n> ©𝐏𝐨𝐰𝐞᠊ʀᴇᴅ 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+              return sendInteractive(client, m, `${legacyCard(`ERROR`, `Reply to an image with a prompt.
+Example: \${prefix}rc make it look like night`)}`);
           }
 
           if (!prompt) {
-              return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Tell me what to do with the image.\n│ Example: ${prefix}rc make it look like night\n╰───────────────\n> ©𝐏𝐨𝐰𝐞᠊ʀᴇᴅ 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+              return sendInteractive(client, m, `${legacyCard(`ERROR`, `Tell me what to do with the image.
+Example: \${prefix}rc make it look like night`)}`);
           }
 
           await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -38,13 +40,11 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
               await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
               await client.sendMessage(m.chat, {
                   image: { url: resultUrl },
-                  caption: `╭─❏ 「 RC Eᴅɪᴛ」
-│ Prompt: ${prompt}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞᠊ʀᴇᴅ 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                  caption: `${legacyCard(`RC EDIT`, `Prompt: \${prompt}`)}`
               });
           } catch {
               await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-              await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ RC edit failed. Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞᠊ʀᴇᴅ 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+              await sendInteractive(client, m, `${legacyCard(`ERROR`, `RC edit failed. Try again.`)}`);
           }
       }
   };

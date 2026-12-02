@@ -2,6 +2,8 @@ import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import linkMiddleware from '../../utils/botUtil/linkMiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   await linkMiddleware(context, async () => {
     const { client, m } = context;
@@ -12,14 +14,20 @@ export default async (context) => {
       const link = `https://chat.whatsapp.com/${code}`;
 
       const bodyText =
-        `╭─❏ 「 Gʀᴏᴜᴘ Lɪɴᴋ」\n` +
-        `│ \n` +
-        `│ ${link}\n` +
-        `│ \n` +
-        `│ Here's your precious link.\n` +
-        `│ Copy it and stop bugging me.\n` +
-        `╰───────────────\n` +
-        `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        `${legacyCard(`GROUP LINK`, ``)}` +
+        `
+` +
+        `${link}
+` +
+        `
+` +
+        `Here's your precious link.
+` +
+        `Copy it and stop bugging me.
+` +
+        `━━━━━━━━━━━━━━━━━━━━
+` +
+        `> 👑 *MaloneX*`;
 
       let sent = false;
       try {
@@ -54,7 +62,8 @@ export default async (context) => {
       }
     } catch {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-      await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ Couldn't fetch the link.\n│ Either make me admin or quit.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      await sendInteractive(client, m, `${legacyCard(`ERROR`, `Couldn't fetch the link.
+Either make me admin or quit.`)}`);
     }
   });
 };

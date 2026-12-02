@@ -1,6 +1,8 @@
 import middleware from '../../utils/botUtil/middleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'pin',
     aliases: ['pinmsg', 'unpin'],
@@ -12,7 +14,8 @@ export default {
 
             if (!m.quoted) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, '╭─❏ 「 PIN 」\n│ \n│ Quote a message to pin it,\n│ you absolute muppet.\n╰───────────────\n> ©𝐌𝐚𝐥𝐨𝐧𝐞𝐗');
+                return sendInteractive(client, m, legacyCard(`PIN`, `Quote a message to pin it,
+you absolute muppet.`));
             }
 
             const isUnpin = (args[0] || '').toLowerCase() === 'unpin';
@@ -30,17 +33,16 @@ export default {
                 } else {
                     await client.pinMessage(m.chat, messageKey);
                 }
-                await sendInteractive(client, m, `╭─❏ 「 PIN 」
-╭─❏ 「 ${isUnpin ? 'UNPINNED' : 'PINNED'} 」\n│ \n│ Message ${isUnpin ? 'unpinned' : 'pinned'} successfully.\n╰───────────────\n> ©𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                await sendInteractive(client, m, legacyCard(`${isUnpin ? 'UNPINNED' : 'PINNED'}`, `Message ${isUnpin ? 'unpinned' : 'pinned'} successfully.`));
             } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 console.error('[PIN ERROR]', error?.message || error);
                 const msg = error?.message || String(error);
                 const isAuth = msg.includes('forbidden') || msg.includes('not-authorized') || msg.includes('403');
                 if (isAuth) {
-                    await sendInteractive(client, m, '╭─❏ 「 ERROR 」\n│ \n│ Failed to pin. Make sure I\'m admin.\n╰───────────────\n> ©𝐌𝐚𝐥𝐨𝐧𝐞𝐗');
+                    await sendInteractive(client, m, legacyCard(`ERROR`, `Failed to pin. Make sure I'm admin.`));
                 } else {
-                    await sendInteractive(client, m, '╭─❏ 「 ERROR 」\n│ \n│ Pin failed: ' + msg.slice(0, 80) + '\n╰───────────────\n> ©𝐌𝐚𝐥𝐨𝐧𝐞𝐗');
+                    await sendInteractive(client, m, legacyCard(`ERROR`, `Pin failed: `) + msg.slice(0, 80) + '');
                 }
             }
         });

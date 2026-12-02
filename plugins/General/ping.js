@@ -68,8 +68,12 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         } catch (error) {
             await sendInteractive(client, m,
-                `*❌ ${BRAND.upper} · PING*\n` + rule() + '\n' +
-                `*❌ FAILED*\n\n${error.message}\n` + rule() + '\n' + footer(''));
+                `*❌ ${BRAND.upper} · PING*
+` + rule() + '\n' +
+                `*❌ FAILED*
+
+${error.message}
+` + rule() + '\n' + footer(''));
         }
     }
 };

@@ -1,22 +1,27 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, `╭─❏ 「 LOGO GEN」
-│ Enter title, idea, and slogan.\n│ Format: _logogen Title|Idea|Slogan_\n│ \n│ Example: _logogen MaloneTech|AI-Powered\n│ Services|Innovation Meets Simplicity_\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    return sendInteractive(client, m, `${legacyCard(`LOGO GEN`, `Enter title, idea, and slogan.
+Format: _logogen Title|Idea|Slogan_
+
+Example: _logogen MaloneTech|AI-Powered
+Services|Innovation Meets Simplicity_`)}`);
   }
 
   const [title, idea, slogan] = text.split("|");
 
   if (!title || !idea || !slogan) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, `╭─❏ 「 LOGO GEN」
-│ Incorrect format, are you illiterate?\n│ Use: _logogen Title|Idea|Slogan_\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    return sendInteractive(client, m, `${legacyCard(`LOGO GEN`, `Incorrect format, are you illiterate?
+Use: _logogen Title|Idea|Slogan_`)}`);
   }
 
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -38,21 +43,20 @@ export default async (context) => {
 
     if (!data.data.logoList || data.data.logoList.length === 0) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Failed to generate logo.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      return sendInteractive(client, m, `${legacyCard(`FAILED`, `Failed to generate logo.
+Try again later.`)}`);
     }
 
     for (const logo of data.data.logoList) {
       await client.sendMessage(m.chat, {
         image: { url: logo.logo_thumb },
-        caption: `╭─❏ 「 LOGO」
-│ Generated Logo for "${title}"\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+        caption: `${legacyCard(`LOGO`, `Generated Logo for "\${title}"`)}`
       });
     }
   } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     console.error("Logo generation error:", err);
-    await sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ An error occurred while creating\n│ the logo.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    await sendInteractive(client, m, `${legacyCard(`ERROR`, `An error occurred while creating
+the logo.`)}`);
   }
 };

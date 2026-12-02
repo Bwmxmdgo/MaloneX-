@@ -3,12 +3,14 @@ import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 GROUP ADD」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`GROUP ADD`, `\${msg}`)}`;
         const options = ['all', 'contacts', 'contact_blacklist', 'none'];
         const value = (args[0] || '').toLowerCase();
 
@@ -24,7 +26,12 @@ export default async (context) => {
             }
         }
 
-        const bodyText = fmt(`Who can add you to groups?\n\n│ ${prefix}groupadd all\n│ ${prefix}groupadd contacts\n│ ${prefix}groupadd contact_blacklist\n│ ${prefix}groupadd none`);
+        const bodyText = fmt(`Who can add you to groups?
+
+${prefix}groupadd all
+${prefix}groupadd contacts
+${prefix}groupadd contact_blacklist
+${prefix}groupadd none`);
         const _devMode = await getDeviceMode();
         if (_devMode === 'ios') {
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });

@@ -1,6 +1,8 @@
 import middleware from '../../utils/botUtil/middleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   await middleware(context, async () => {
     const { client, m, isBotAdmin, isAdmin } = context;
@@ -8,28 +10,26 @@ export default async (context) => {
 
     if (!m.isGroup) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ This command only works\n│ in groups.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      return sendInteractive(client, m, `${legacyCard(`ERROR`, `This command only works
+in groups.`)}`);
     }
 
     if (!isAdmin) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Admin privileges are required.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      return sendInteractive(client, m, `${legacyCard(`ERROR`, `Admin privileges are required.`)}`);
     }
 
     if (!isBotAdmin) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ I need admin rights first.\n│ Promote me and retry.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      return sendInteractive(client, m, `${legacyCard(`ERROR`, `I need admin rights first.
+Promote me and retry.`)}`);
     }
 
     const responseList = await client.groupRequestParticipantsList(m.chat);
 
     if (responseList.length === 0) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, `╭─❏ 「 NO REQUESTS」
-│ No pending join requests.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      return sendInteractive(client, m, `${legacyCard(`NO REQUESTS`, `No pending join requests.`)}`);
     }
 
     for (const participant of responseList) {
@@ -43,12 +43,12 @@ export default async (context) => {
       } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         console.error('Error rejecting participant:', error);
-        return sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Couldn't reject\n│ @${participant.jid.split('@')[0]}.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`, { mentions: [participant.jid] });
+        return sendInteractive(client, m, `${legacyCard(`ERROR`, `Couldn't reject
+@\${participant.jid.split('@')[0]}.
+Try again later.`)}`, { mentions: [participant.jid] });
       }
     }
 
-    sendInteractive(client, m, `╭─❏ 「 REJECTED」
-│ All pending requests rejected.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    sendInteractive(client, m, `${legacyCard(`REJECTED`, `All pending requests rejected.`)}`);
   });
 };

@@ -4,6 +4,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const MODES = {
     all: ['on', 'all', 'everywhere', 'enable', 'enabled', 'activate', 'activated', 'true', '1', 'yes', 'start'],
     dm: ['dm', 'dms', 'private', 'pm', 'direct'],
@@ -47,7 +49,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
         const fmt = (title, msg) =>
-            `╭─❏ 「 ${title}」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            `${legacyCard(`\${title}`, `\${msg}`)}`;
 
         try {
             const settings = await getSettings();
@@ -57,15 +59,24 @@ export default async (context) => {
             if (mode) {
                 if (currentMode(settings) === mode) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                    return await sendInteractive(client, m, fmt('AUTOREACT', `Autoreact is already ${LABEL[mode]}, genius. \n│ \n│ 📌 Usage: ${prefix}autoreact on | ${prefix}autoreact dm | ${prefix}autoreact gc | ${prefix}autoreact off`));
+                    return await sendInteractive(client, m, fmt('AUTOREACT', `Autoreact is already ${LABEL[mode]}, genius. 
+
+📌 Usage: ${prefix}autoreact on | ${prefix}autoreact dm | ${prefix}autoreact gc | ${prefix}autoreact off`));
                 }
                 await updateSetting('autoreact', mode === 'off' ? false : mode);
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                return await sendInteractive(client, m, fmt('AUTOREACT', `Autoreact ${LABEL[mode]}! ${DESC[mode]}\n│ \n│ 📌 Usage: ${prefix}autoreact on | ${prefix}autoreact dm | ${prefix}autoreact gc | ${prefix}autoreact off`));
+                return await sendInteractive(client, m, fmt('AUTOREACT', `Autoreact ${LABEL[mode]}! ${DESC[mode]}
+
+📌 Usage: ${prefix}autoreact on | ${prefix}autoreact dm | ${prefix}autoreact gc | ${prefix}autoreact off`));
             }
 
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 AUTOREACT」\n│ Status: ${statusLine(currentMode(settings))}\n│ \n│ React everywhere:  ${prefix}autoreact on\n│ React in DMs only:   ${prefix}autoreact dm\n│ React in groups only: ${prefix}autoreact gc\n│ Turn OFF: ${prefix}autoreact off\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`AUTOREACT`, `Status: \${statusLine(currentMode(settings))}
+
+React everywhere:  \${prefix}autoreact on
+React in DMs only:   \${prefix}autoreact dm
+React in groups only: \${prefix}autoreact gc
+Turn OFF: \${prefix}autoreact off`)}`);
 
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

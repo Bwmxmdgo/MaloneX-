@@ -1,10 +1,12 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { nexrayGet } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `╭─❏ 「 TWITTER/X PROFILE」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const fmt = (msg) => `${legacyCard(`TWITTER/X PROFILE`, `\${msg}`)}`;
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, fmt(`Example: ${prefix}twstalk username`));
@@ -16,15 +18,15 @@ export default async (context) => {
     const num = (v) => (v === undefined || v === null ? '-' : Number(v).toLocaleString('en-US'));
     const lines = [
       `👤 Name: ${d.name || '-'}`,
-      `│ @${d.username || username}`,
-      `│ Verified: ${d.verified ? 'Yes' : 'No'}`,
-      `│ Bio: ${(d.description || '-').slice(0, 200)}`,
-      `│ Location: ${d.location || '-'}`,
-      `│ Joined: ${d.created_at || '-'}`,
-      `│ Tweets: ${num(d.stats?.tweets)}`,
-      `│ Following: ${num(d.stats?.following)}`,
-      `│ Followers: ${num(d.stats?.followers)}`,
-      `│ Likes: ${num(d.stats?.likes)}`
+      `@${d.username || username}`,
+      `Verified: ${d.verified ? 'Yes' : 'No'}`,
+      `Bio: ${(d.description || '-').slice(0, 200)}`,
+      `Location: ${d.location || '-'}`,
+      `Joined: ${d.created_at || '-'}`,
+      `Tweets: ${num(d.stats?.tweets)}`,
+      `Following: ${num(d.stats?.following)}`,
+      `Followers: ${num(d.stats?.followers)}`,
+      `Likes: ${num(d.stats?.likes)}`
     ].join('\n');
     const avatar = d.avatar || d.avatarUrl || d.profile_image_url || d.thumbnail;
     if (avatar) {

@@ -3,12 +3,14 @@ import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 LAST SEEN」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`LAST SEEN`, `\${msg}`)}`;
         const options = ['all', 'contacts', 'contact_blacklist', 'none'];
         const value = (args[0] || '').toLowerCase();
 
@@ -24,7 +26,12 @@ export default async (context) => {
             }
         }
 
-        const bodyText = fmt(`Who can see your last seen?\n\n│ ${prefix}lastseen all\n│ ${prefix}lastseen contacts\n│ ${prefix}lastseen contact_blacklist\n│ ${prefix}lastseen none`);
+        const bodyText = fmt(`Who can see your last seen?
+
+${prefix}lastseen all
+${prefix}lastseen contacts
+${prefix}lastseen contact_blacklist
+${prefix}lastseen none`);
         const _devMode = await getDeviceMode();
         if (_devMode === 'ios') {
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });

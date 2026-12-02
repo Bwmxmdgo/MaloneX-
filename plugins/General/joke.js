@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'joke',
     aliases: ['jokes', 'lol', 'funny'],
@@ -15,15 +17,14 @@ export default {
             const delivery = j.delivery || '';
             if (!setup) throw new Error('no joke');
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Jᴏᴋᴇ」
-│
-│ 😐 ${setup}\n│
-│ 😂 ${delivery}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`JOKE`, `
+😐 \${setup}
+
+😂 \${delivery}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 Jᴏᴋᴇ」
-│
-│ Your life is the joke, I'm too tired to think of another one.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`JOKE`, `
+Your life is the joke, I'm too tired to think of another one.`)}`);
         }
     }
 };

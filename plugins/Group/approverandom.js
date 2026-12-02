@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (msg) => `╭─❏ 「 APPROVE 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`APPROVE`, `\${msg}`)}`;
 
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
@@ -78,7 +80,14 @@ export default {
         if (!count || count < 1) {
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, fmt(
-                `Approve a set number of *random* join requests.\n│ \n│ Usage:\n│ *${prefix}approverandom 300* → approves 300 random requests\n│ *${prefix}approverandom 50* → approves 50 random requests\n│ \n│ The rest stay pending.\n│ Use *${prefix}approve <code>* for a country, or *${prefix}approve-all* for everybody.`
+                `Approve a set number of *random* join requests.
+
+Usage:
+*${prefix}approverandom 300* → approves 300 random requests
+*${prefix}approverandom 50* → approves 50 random requests
+
+The rest stay pending.
+Use *${prefix}approve <code>* for a country, or *${prefix}approve-all* for everybody.`
             ));
         }
 
@@ -112,7 +121,8 @@ export default {
 
         const remaining = responseList.length - approved;
         const shown = approvedList.slice(0, 10);
-        const extra = approvedList.length > shown.length ? `\n│ …and ${approvedList.length - shown.length} more` : '';
+        const extra = approvedList.length > shown.length ? `
+…and ${approvedList.length - shown.length} more` : '';
         return sendInteractive(client, m, fmt(
             `✅ Approved *${approved}* random request${approved === 1 ? '' : 's'}${shown.length ? `:\n│ ${shown.join('\n│ ')}${extra}` : ''}${failed ? `\n│ ❌ ${failed} failed to approve` : ''}${remaining > 0 ? `\n│ ⏳ ${remaining} still pending` : ''}`
         ));

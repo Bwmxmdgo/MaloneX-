@@ -1,6 +1,8 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const GROUP_DURATIONS = {
   '60': 60,
   '5m': 300,
@@ -109,7 +111,8 @@ export default {
           await sendInteractive(
             client,
             m,
-            `╭─❏ 「 NEWDISAP」\n│ Group disappearing messages set to *${labelSeconds(expiration)}*.\n│ Allowed: 60s, 5m, 1h, 12h, 24h, 7d, 90d, off\n╰───────────────`
+            `${legacyCard(`NEWDISAP`, `Group disappearing messages set to *\${labelSeconds(expiration)}*.
+Allowed: 60s, 5m, 1h, 12h, 24h, 7d, 90d, off`)}`
           );
           return;
         }
@@ -129,14 +132,16 @@ export default {
         await sendInteractive(
           client,
           m,
-          `╭─❏ 「 NEWDISAP」\n│ Private after-read duration set to *${secs}s*.\n│ Messages auto-clear ${secs}s after being read.\n╰───────────────`
+          `${legacyCard(`NEWDISAP`, `Private after-read duration set to *\${secs}s*.
+Messages auto-clear \${secs}s after being read.`)}`
         );
       } catch (e) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         await sendInteractive(
           client,
           m,
-          `╭─❏ 「 NEWDISAP」\n│ Failed.\n│ ${String(e?.message || e).slice(0, 180)}\n╰───────────────`
+          `${legacyCard(`NEWDISAP`, `Failed.
+\${String(e?.message || e).slice(0, 180)}`)}`
         );
       }
     });

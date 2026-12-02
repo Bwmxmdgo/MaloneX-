@@ -2,14 +2,16 @@ import fetch from 'node-fetch';
 import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 
 export default async (context) => {
   const { client, m, text } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
   if (!text) {
-    return sendInteractive(client, m, box('LYRICS', '│ Tell me a song name!\n│ Example: .lyrics Alone ft ava max'));
+    return sendInteractive(client, m, box('LYRICS', 'Tell me a song name!\nExample: .lyrics Alone ft ava max'));
   }
 
   try {
@@ -41,11 +43,15 @@ export default async (context) => {
 
     if (!cleanLyrics) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('LYRICS', `│ No lyrics found for "${text}".`));
+      return sendInteractive(client, m, box('LYRICS', `No lyrics found for "${text}".`));
     }
 
-    const bodyText = box('LYRICS', `│ ${songTitle} - ${artistName}\n│ \n${cleanLyrics}`);
-    const copyCode = `${songTitle} - ${artistName}\n\n${cleanLyrics}`.slice(0, 4096);
+    const bodyText = box('LYRICS', `${songTitle} - ${artistName}
+
+${cleanLyrics}`);
+    const copyCode = `${songTitle} - ${artistName}
+
+${cleanLyrics}`.slice(0, 4096);
 
     try {
       const msg = generateWAMessageFromContent(
@@ -76,6 +82,6 @@ export default async (context) => {
     }
   } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    await sendInteractive(client, m, box('LYRICS ERROR', `│ Can't get lyrics for "${text}".`));
+    await sendInteractive(client, m, box('LYRICS ERROR', `Can't get lyrics for "${text}".`));
   }
 };

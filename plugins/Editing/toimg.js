@@ -4,6 +4,8 @@ import path from 'path';
 import { tmpdir } from 'os';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'toimg',
     aliases: ['toimage', 'stickertoimg'],
@@ -18,19 +20,20 @@ export default {
             
             if (!m.quoted) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 TO IMAGE」
-│ Are you illiterate? QUOTE A STICKER.\n│ The command is not a suggestion.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`TO IMAGE`, `Are you illiterate? QUOTE A STICKER.
+The command is not a suggestion.`)}`);
             }
             
             const quotedMime = m.quoted.mimetype || '';
-            if (!/webp/.test(quotedMime)) return sendInteractive(client, m, `╭─❏ 「 TO IMAGE」
-│ That is not a sticker. Do you need\n│ glasses? That is clearly not a .webp file.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            if (!/webp/.test(quotedMime)) return sendInteractive(client, m, `${legacyCard(`TO IMAGE`, `That is not a sticker. Do you need
+glasses? That is clearly not a .webp file.`)}`);
             
             mediaPath = await m.quoted.download();
             if (!mediaPath) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Failed to download the sticker.\n│ Your phone is probably as useless\n│ as you are.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`FAILED`, `Failed to download the sticker.
+Your phone is probably as useless
+as you are.`)}`);
             }
             
             const tempFile = path.join(tmpdir(), `sticker_${Date.now()}.webp`);
@@ -51,16 +54,15 @@ export default {
             
             await client.sendMessage(m.chat, { 
                 image: imageBuffer, 
-                caption: `╭─❏ 「 TO IMAGE」
-│ Your sticker is now an image.\n│ A miraculous achievement.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` 
+                caption: `${legacyCard(`TO IMAGE`, `Your sticker is now an image.
+A miraculous achievement.`)}` 
             });
             
             await client.sendMessage(m.chat, { 
                 document: imageBuffer, 
                 mimetype: 'image/png', 
                 fileName: `sticker_${Date.now()}.png`, 
-                caption: `╭─❏ 「 PNG FILE」
-│ PNG version. Slightly less terrible.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` 
+                caption: `${legacyCard(`PNG FILE`, `PNG version. Slightly less terrible.`)}` 
             });
             
             try {
@@ -76,8 +78,8 @@ export default {
             if (err.message.includes('timeout')) userMessage = 'Took too long. Your sticker is probably as bloated as your ego.';
             if (err.message.includes('Network Error')) userMessage = 'Network error. Is your router powered by hopes and dreams?';
             
-            await sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ ${userMessage}\n│ Error: ${err.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${userMessage}
+Error: \${err.message}`)}`);
             
             try {
                 if (mediaPath) fs.unlinkSync(mediaPath);

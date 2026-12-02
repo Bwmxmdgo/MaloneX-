@@ -2,6 +2,8 @@ import { getGroupSettings, getSudoUsers, resetWarn } from '../database/config.js
 import antiforeign from '../features/antiforeign.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
+import { legacyCard } from '../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEVELOPER_NUMBER = OWNER_NUMBERS[0];
 
@@ -118,8 +120,8 @@ const Events = async (client, event, pict) => {
                         if (!devJid || devJid.endsWith('@lid')) continue;
                         await client.groupParticipantsUpdate(event.id, [devJid], "promote");
                         await client.sendMessage(event.id, {
-                            text: `╭─❏ 「 AUTO-PROMOTED」
-│ 👑 The developer has joined.\n│ Auto-promoted to admin.\n╰───────────────\n> ©𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+                            text: `${legacyCard(`AUTO-PROMOTED`, `👑 The developer has joined.
+Auto-promoted to admin.`)}`,
                             mentions: [devJid]
                         });
                     }
@@ -137,16 +139,13 @@ const Events = async (client, event, pict) => {
 
             const customCaption = buildWelcomeCaption(customWelcome, userName, participantJid, metadata.subject, desc);
             const caption = customCaption ||
-`╭─❏ 「 WELCOME」
-│ 😈 *Yo, @${userName}, welcome to the chaos!*
-│ 
-│ 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-│ 🦁 *Group*: ${metadata.subject}
-│ 📜 *Desc*: ${desc}
-│ 
-│ 😼 *Try not to get roasted too hard, newbie!*
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+`${legacyCard(`WELCOME`, `😈 *Yo, @\${userName}, welcome to the chaos!*
+
+🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
+🦁 *Group*: \${metadata.subject}
+📜 *Desc*: \${desc}
+
+😼 *Try not to get roasted too hard, newbie!*`)}`;
 
             let imageSource = null;
             if (welcomeImage) {
@@ -185,15 +184,12 @@ const Events = async (client, event, pict) => {
 
             const customCaption = buildGoodbyeCaption(customGoodbye, userName, participantJid, metadata.subject);
             const caption = customCaption ||
-`╭─❏ 「 GOODBYE」
-│ 😎 *Later, @${userName}! Couldn't handle the heat?*
-│ 
-│ 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-│ 🦁 *Group*: ${metadata.subject}
-│ 
-│ 😜 *Don't cry, we'll survive without ya!*
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+`${legacyCard(`GOODBYE`, `😎 *Later, @\${userName}! Couldn't handle the heat?*
+
+🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
+🦁 *Group*: \${metadata.subject}
+
+😜 *Don't cry, we'll survive without ya!*`)}`;
             try {
                 if (dpUrl) {
                     await client.sendMessage(event.id, { image: { url: dpUrl }, caption, mentions: [participantJid] });
@@ -227,14 +223,11 @@ const Events = async (client, event, pict) => {
                 try { await client.groupParticipantsUpdate(event.id, [nParticipant], "promote"); } catch {}
                 await client.sendMessage(event.id, {
                     text:
-`╭─❏ 「 ANTIDEMOTE」
-│ 🛡️ *@${participantDisplay} cannot be demoted.*
-│ Protected user — re-promoted automatically.
-│ 
-│ 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-│ 🦁 *Group*: ${metadata.subject}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+`${legacyCard(`ANTIDEMOTE`, `🛡️ *@\${participantDisplay} cannot be demoted.*
+Protected user — re-promoted automatically.
+
+🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
+🦁 *Group*: \${metadata.subject}`)}`,
                     mentions: [nParticipant].filter(Boolean)
                 });
                 return;
@@ -246,14 +239,11 @@ const Events = async (client, event, pict) => {
             await client.groupParticipantsUpdate(event.id, [nParticipant], "promote").catch(() => {});
             await client.sendMessage(event.id, {
                 text:
-`╭─❏ 「 ANTIDEMOTE」
-│ 😏 *Nice try, @${authorDisplay}! Demoted for messing with @${participantDisplay}!*
-│ 
-│ 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-│ 🦁 *Group*: ${metadata.subject}
-│ 📜 *Rule*: Antidemote is on. Only the big dogs can demote!
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+`${legacyCard(`ANTIDEMOTE`, `😏 *Nice try, @\${authorDisplay}! Demoted for messing with @\${participantDisplay}!*
+
+🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
+🦁 *Group*: \${metadata.subject}
+📜 *Rule*: Antidemote is on. Only the big dogs can demote!`)}`,
                 mentions: [nAuthor, nParticipant].filter(Boolean)
             });
         } catch (e) {
@@ -278,13 +268,10 @@ const Events = async (client, event, pict) => {
             if (isProtected(participantObj)) {
                 await client.sendMessage(event.id, {
                     text:
-`╭─❏ 「 PROMOTION」
-│ 😎 *Big dog @${participantDisplay} just leveled up!*
-│ 
-│ 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-│ 🦁 *Group*: ${metadata.subject}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+`${legacyCard(`PROMOTION`, `😎 *Big dog @\${participantDisplay} just leveled up!*
+
+🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
+🦁 *Group*: \${metadata.subject}`)}`,
                     mentions: [nParticipant].filter(Boolean)
                 });
                 return;
@@ -295,14 +282,11 @@ const Events = async (client, event, pict) => {
             await client.groupParticipantsUpdate(event.id, toDemote, "demote").catch(() => {});
             await client.sendMessage(event.id, {
                 text:
-`╭─❏ 「 ANTIPROMOTE」
-│ 😆 *Oof, @${authorDisplay}! Demoted for trying to boost @${participantDisplay}!*
-│ 
-│ 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-│ 🦁 *Group*: ${metadata.subject}
-│ 📜 *Rule*: Antipromote is on. Only the elite can promote!
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+`${legacyCard(`ANTIPROMOTE`, `😆 *Oof, @\${authorDisplay}! Demoted for trying to boost @\${participantDisplay}!*
+
+🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
+🦁 *Group*: \${metadata.subject}
+📜 *Rule*: Antipromote is on. Only the elite can promote!`)}`,
                 mentions: [nAuthor, nParticipant].filter(Boolean)
             });
         } catch (e) {

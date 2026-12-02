@@ -3,6 +3,8 @@ import { getSettings, banUser, getBannedUsers, getSudoUsers } from '../../databa
 import { resolveTargetJid, resolveSenderJid, resolveQuotedJid } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, args, store } = context;
@@ -11,8 +13,7 @@ export default async (context) => {
         let settings = await getSettings();
         if (!settings) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `╭─❏ 「 BAN」
-│ Settings not found, you broke something.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `${legacyCard(`BAN`, `Settings not found, you broke something.`)}`);
         }
 
         const sudoUsers = await getSudoUsers();
@@ -30,8 +31,8 @@ export default async (context) => {
         let resolvedJid;
         let targetWasUnresolvedLid = false;
 
-        const unresolvedLidMessage = `╭─❏ 「 BAN」
-│ Couldn't resolve that user's phone number (LID address).\n│ Ask them to send a message first so the bot can map them.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const unresolvedLidMessage = `${legacyCard(`BAN`, `Couldn't resolve that user's phone number (LID address).
+Ask them to send a message first so the bot can map them.`)}`;
 
         if (m.quoted) {
             resolvedJid = await resolveQuotedJid(m.quoted.sender, { chatJid: m.chat, quotedChatJid: m.quoted.chat, quotedId: m.quoted.id, isGroup: !m.isGroup, client, store }).catch(() => null);
@@ -66,8 +67,7 @@ export default async (context) => {
         if (targetWasUnresolvedLid || !numberToBan) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             if (targetWasUnresolvedLid) return await sendInteractive(client, m, unresolvedLidMessage);
-            return await sendInteractive(client, m, `╭─❏ 「 BAN」
-│ Provide a valid number or quote a user.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `${legacyCard(`BAN`, `Provide a valid number or quote a user.`)}`);
         }
 
         if (numberToBan.length > 15) {
@@ -79,27 +79,23 @@ export default async (context) => {
         const _botNum = (context.client?.user?.id || '').split(':')[0].split('@')[0].replace(/\D/g, '');
         if (_devNum.includes(numberToBan) || (_botNum && numberToBan === _botNum)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `╭─❏ 「 BAN」
-│ That command cannot be used on the dev or the bot.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `${legacyCard(`BAN`, `That command cannot be used on the dev or the bot.`)}`);
         }
 
         if (sudoUsers.includes(numberToBan)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `╭─❏ 「 BAN」
-│ Sudo users cannot be banned.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `${legacyCard(`BAN`, `Sudo users cannot be banned.`)}`);
         }
 
         const bannedUsers = await getBannedUsers();
 
         if (bannedUsers.includes(numberToBan)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `╭─❏ 「 BAN」
-│ This user is already banned, genius.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `${legacyCard(`BAN`, `This user is already banned, genius.`)}`);
         }
 
         await banUser(numberToBan);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        await sendInteractive(client, m, `╭─❏ 「 BAN」
-│ ${numberToBan} has been banned.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`BAN`, `\${numberToBan} has been banned.`)}`);
     });
 };

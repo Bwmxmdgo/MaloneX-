@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0 — V2 response engine & interactive menu overhaul
+
+- **One response engine for the whole bot** — every legacy `╭─❏` box panel, `╰───` separator wall, fancy-font footer (`©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`) and pipe-prefixed list has been replaced with the centralized MaloneX card language: `ICON MALONEX · MODULE` headings, heavy rules, `Label: value` rows, blockquoted hints and `👑 MaloneX · tagline · time` footers. 934 box panels across 373 files migrated via a structure-aware codemod (`legacyCard` shim in `lib/brand.js`), plus hand-migration for exotic cases. Zero legacy glyphs remain project-wide; all 392 plugins still import cleanly.
+- **`.ping` matches the official reference exactly** — heavy-rule panel with real measured latency (message round-trip), uptime, memory, Node version, bot version, platform and connection status; footer `👑 MaloneX · Fast. Stable. Reliable.`
+- **`.menu3` numbered-reply bug fixed (root causes)** —
+  1. replies arriving in the raw `@lid` jid space were compared against smsg-normalized chat jids → silent drop (the reported bug);
+  2. only `messages[0]` of each upsert batch was examined;
+  3. duplicate upserts could double-fire;
+  4. errors were swallowed silently.
+  Fix: new hardened session engine `lib/menuSession.js` — LID↔PN + digit-core matching resolved at message time, full-batch scanning, id-based dedupe, per chat+user sessions (group isolation), graceful invalid-number hints, `0` = back, 10-minute expiry with sweep, text fallback when image sends fail, no silent error swallowing.
+- **All interactive features audited** — `.menu` interactive category picker now runs on the same engine (button selections), quick replies, lists and button callbacks route through the dispatcher's `interactiveResponseMessage` extraction unchanged; no duplicate listeners introduced (sessions are per chat+user and expire).
+- **Tables** — new `monoTable()` helper renders genuinely tabular data in WhatsApp monospace so columns align on every device.
+- Version bumped to 2.0.0.
+
 ## 1.3.0 — MaloneX identity redesign & update-system overhaul
 
 - **MaloneX design system** — new centralized formatter `lib/brand.js`: panel titles (`ICON MALONEX · MODULE`), short rules, bold-label rows, blockquoted hints, `👑 MaloneX · tagline · time` footers, ✅/❌ status indicators and branded error/success cards. Every redesigned response now speaks one visual language (see the official mockup) — no more `╭─❏` box walls or fancy-font command dumps.

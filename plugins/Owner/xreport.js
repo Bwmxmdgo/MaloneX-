@@ -1,6 +1,8 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 function cleanPhone(input) {
     if (!input) return '';
     let s = String(input).trim();
@@ -32,12 +34,9 @@ export default {
             if (!number || number.length < 7 || number.length > 15) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m,
-`╭─❏ 「 XREPORT 」
-│ Provide a valid WhatsApp number.
-│ Example: *.xrp 254735342800*
-│ Also works with quote / @mention.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+`${legacyCard(`XREPORT`, `Provide a valid WhatsApp number.
+Example: *.xrp 254735342800*
+Also works with quote / @mention.`)}`
                 );
             }
 
@@ -46,12 +45,9 @@ export default {
             if (typeof bot.reportTarget !== 'function' && typeof bot.reportInteropSpam !== 'function') {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m,
-`╭─❏ 「 XREPORT 」
-│ Reporting is not available
-│ on this Baileys build.
-│ Update Baileys then try again.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+`${legacyCard(`XREPORT`, `Reporting is not available
+on this Baileys build.
+Update Baileys then try again.`)}`
                 );
             }
 
@@ -65,21 +61,15 @@ export default {
                 }
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m,
-`╭─❏ 「 XREPORT 」
-│ Number *${number}* was reported for spam!!
-│ JID: ${targetJid}
-│ Status: success ✅${reportId ? `\n│ Report ID: ${reportId}` : ''}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+`${legacyCard(`XREPORT`, `Number *\${number}* was reported for spam!!
+JID: \${targetJid}
+Status: success ✅\${reportId ? \`\\n│ Report ID: \${reportId}\` : ''}`)}`
                 );
             } catch (error) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m,
-`╭─❏ 「 XREPORT 」
-│ Failed to report *${number}*
-│ Error: ${error?.message || error}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+`${legacyCard(`XREPORT`, `Failed to report *\${number}*
+Error: \${error?.message || error}`)}`
                 );
             }
         });

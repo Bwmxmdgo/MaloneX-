@@ -1,5 +1,7 @@
 import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, prefix, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -19,23 +21,31 @@ export default async (context) => {
 
   if (text) {
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-    return client.sendMessage(m.chat, { text: `╭─❏ 「 Eʀʀᴏʀ」
-│ Extra input detected, @${m.sender.split('@')[0].split(':')[0]}.\n│ Usage: ${prefix}credits\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` }, { mentions: [m.sender] });
+    return client.sendMessage(m.chat, { text: `${legacyCard(`ERROR`, `Extra input detected, @\${m.sender.split('@')[0].split(':')[0]}.
+Usage: \${prefix}credits`)}` }, { mentions: [m.sender] });
   }
 
   try {
-    const replyText = `╭─❏ 「 Cʀᴇᴅɪᴛs」
-│ *𝐌𝐚𝐥𝐨𝐧𝐞𝐗* — owned & operated by\n│ Brian Malone.\n│ \n│ Built on the Toxic-MD codebase by\n│ xhclintohn, on top of the Baileys\n│ library and the Hisoka-Morou base.\n│ Full credit to the original authors.\n│ \n│ Repo: github.com/brianmalone63/MaloneX-\n│ Pairing: https://brian.pairsite.space/\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const replyText = `${legacyCard(`CREDITs`, `*𝐌𝐚𝐥𝐨𝐧𝐞𝐗* — owned & operated by
+Brian Malone.
+
+Built on the Toxic-MD codebase by
+xhclintohn, on top of the Baileys
+library and the Hisoka-Morou base.
+Full credit to the original authors.
+
+Repo: github.com/brianmalone63/MaloneX-
+Pairing: https://brian.pairsite.space/`)}`;
 
     await client.sendMessage(m.chat, {
       text: replyText,
-      footer: `©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+      footer: `👑 *MaloneX*`,
       viewOnce: true
     });
   } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     console.error('Error in credits command:', error);
-    await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Couldn't load credits.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    await sendInteractive(client, m, `${legacyCard(`ERROR`, `Couldn't load credits.
+Try again later.`)}`);
   }
 };

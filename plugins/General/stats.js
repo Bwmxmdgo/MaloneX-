@@ -4,6 +4,8 @@ import { botname } from '../../config/settings.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { detectHostingPlatform } from '../../lib/hostPlatform.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 function detectPlatform() {
     if (process.env.DYNO)                                              return 'Heroku';
     if (process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID) return 'Railway';
@@ -56,44 +58,53 @@ export default {
 
             const text =
                 `` +
-                `╭─❏ 「 BOT STATS」
+                `${legacyCard(`BOT STATS`, ``)}` +
+                `
 ` +
-                `│
+                `🤖 *Bot Name:* ${bName}
 ` +
-                `│ 🤖 *Bot Name:* ${bName}\n` +
-                `│ 📱 *Bot Number:* +${botNum}\n` +
-                `│ ⏱ *Uptime:* ${uptime}\n` +
-                `│
+                `📱 *Bot Number:* +${botNum}
 ` +
-                `╭─❏ 「 System」
+                `⏱ *Uptime:* ${uptime}
 ` +
-                `│
+                `
 ` +
-                `│ 🧠 *RAM:* ${usedMB} MB used\n` +
-                `│ 💾 *Heap:* ${heapMB}/${totalHeapMB} MB\n` +
-                `│ 🖥️ *Platform:* ${platform}\n` +
-                `│ 🟢 *Node.js:* ${process.version}\n` +
-                `│
+                `${legacyCard(`System`, ``)}` +
+                `
 ` +
-                `╭─❏ 「 Bot Data」
+                `🧠 *RAM:* ${usedMB} MB used
 ` +
-                `│
+                `💾 *Heap:* ${heapMB}/${totalHeapMB} MB
 ` +
-                `│ 📋 *Commands:* ${cmdCount}\n` +
-                `│ 👥 *Groups:* ${groupCount}\n` +
-                `│ 🛡️ *Sudo Users:* ${sudoUsers.length}\n` +
-                `│ 🚫 *Banned Users:* ${bannedUsers.length}\n` +
-                `│
+                `🖥️ *Platform:* ${platform}
 ` +
-                `╰───────────────\n` +
-                `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+                `🟢 *Node.js:* ${process.version}
+` +
+                `
+` +
+                `${legacyCard(`Bot Data`, ``)}` +
+                `
+` +
+                `📋 *Commands:* ${cmdCount}
+` +
+                `👥 *Groups:* ${groupCount}
+` +
+                `🛡️ *Sudo Users:* ${sudoUsers.length}
+` +
+                `🚫 *Banned Users:* ${bannedUsers.length}
+` +
+                `
+` +
+                `━━━━━━━━━━━━━━━━━━━━
+` +
+                `> 👑 *MaloneX*`;
 
             await client.sendMessage(m.chat, { react: { text: '📊', key: m.reactKey } });
             await client.sendMessage(m.chat, { text });
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            await sendInteractive(client, m, `╭─❏ 「 STATS ERROR」
-│ Something broke fetching stats.\n│ Error: ${e.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`STATS ERROR`, `Something broke fetching stats.
+Error: \${e.message}`)}`);
         }
     }
 };

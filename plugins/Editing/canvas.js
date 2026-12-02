@@ -3,6 +3,8 @@ import { uploadToUrl } from '../../lib/toUrl.js';
     import { getSettings } from '../../database/config.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
   const CANVAS_TYPES = [
       'spotify', 'youtube', 'google', 'tiktok', 'duckduckgo', 'brave', 'applemusic',
       'soundcloud', 'pinterest', 'playstore', 'happymod', 'apkpure', 'unsplash',
@@ -24,9 +26,18 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
           const mime = quoted?.mimetype || '';
           const args = (m.text || '').replace(/^S+s*/, '').trim();
 
-          const typesList = CANVAS_TYPES.map(t => `│ • ${t}`).join('\n');
-          const usageMsg = `╭─❏ 「 Cᴀɴᴠᴀs Cᴀʀᴅ」
-│ Reply to an image to use this.\n│ \n│ *Usage:*\n│ ${prefix}canvas Title | type | text | watermark\n│ \n│ *Example:*\n│ ${prefix}canvas Blinding Lights | spotify | The Weeknd | MALONEX\n│ ${prefix}canvas My Video | youtube | Subscribe Now | BOT\n│ \n│ *Available Types (${CANVAS_TYPES.length}):*\n${typesList}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞᠊ʀᴇᴅ 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+          const typesList = CANVAS_TYPES.map(t => `• ${t}`).join('\n');
+          const usageMsg = `${legacyCard(`CANVAs CARD`, `Reply to an image to use this.
+
+*Usage:*
+\${prefix}canvas Title | type | text | watermark
+
+*Example:*
+\${prefix}canvas Blinding Lights | spotify | The Weeknd | MALONEX
+\${prefix}canvas My Video | youtube | Subscribe Now | BOT
+
+*Available Types (\${CANVAS_TYPES.length}):*
+\${typesList}`)}`;
 
           if (!quoted || !/image/.test(mime)) {
               await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -41,8 +52,10 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
           const watermark = parts[3] || 'MALONEX';
 
           if (parts[1] && !CANVAS_TYPES.includes(rawType)) {
-              return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Invalid type: *${parts[1]}*\n│ \n│ Valid types:\n${typesList}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞᠊ʀᴇᴅ 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+              return sendInteractive(client, m, `${legacyCard(`ERROR`, `Invalid type: *\${parts[1]}*
+
+Valid types:
+\${typesList}`)}`);
           }
 
           await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -55,13 +68,12 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
               await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
               await client.sendMessage(m.chat, {
                   image: cardBuf,
-                  caption: `╭─❏ 「 Cᴀɴᴠᴀs Cᴀʀᴅ」
-│ *Type:* ${type}\n│ *Title:* ${title}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞᠊ʀᴇᴅ 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                  caption: `${legacyCard(`CANVAs CARD`, `*Type:* \${type}
+*Title:* \${title}`)}`
               });
           } catch {
               await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-              await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Canvas generation failed. Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞᠊ʀᴇᴅ 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+              await sendInteractive(client, m, `${legacyCard(`ERROR`, `Canvas generation failed. Try again later.`)}`);
           }
       }
   };

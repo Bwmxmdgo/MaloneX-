@@ -2,6 +2,8 @@ import axios from 'axios';
 
     import FormData from 'form-data';
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 async function uploadToCatbox(buffer) {
     const form = new FormData();
     form.append('reqtype', 'fileupload');
@@ -28,16 +30,15 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
         if (!m.quoted) {
-            return sendInteractive(client, m, `╭─❏ 「 TOBUGIL」
-│ Quote an image.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`TOBUGIL`, `Quote an image.`)}`);
         }
 
         const q = m.quoted || m;
         const mime = (q.msg || q).mimetype || "";
 
         if (!mime.startsWith("image/")) {
-            return sendInteractive(client, m, `╭─❏ 「 TOBUGIL」
-│ That's not an image.\n│ Quote a valid image.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`TOBUGIL`, `That's not an image.
+Quote a valid image.`)}`);
         }
 
         try {
@@ -69,8 +70,7 @@ export default {
                 m.chat,
                 {
                     image: { url: resultUrl },
-                    caption: `╭─❏ 「 TOBUGIL」
-│ Wkwk.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    caption: `${legacyCard(`TOBUGIL`, `Wkwk.`)}`
                 }
             );
 
@@ -92,7 +92,6 @@ export default {
                 errorMessage += "Try again later.";
             }
 
-            await sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ ${errorMessage}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${errorMessage}`)}`);
         }
     } };

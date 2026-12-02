@@ -1,9 +1,11 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const box = (title, body) => {
-    const lines = String(body).split('\n').map(l => l.startsWith('│') ? l : `│ ${l}`).join('\n');
-    return `╭─❏ 「 ${title} 」\n${lines}\n╰───────────────\n> ©𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const lines = String(body).split('\n').map(l => l.startsWith('') ? l : `${l}`).join('\n');
+    return `${legacyCard(`\${title}`, `\${lines}`)}`;
 };
 
 export default async (context) => {
@@ -18,7 +20,7 @@ export default async (context) => {
 
         if (!target) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, box('CLEAR', 'Which chat should I clear?\n│ .clear <number> — clear a DM\n│ .clear <group JID> — clear a group\n│ .clear here — clear this chat'));
+            return sendInteractive(client, m, box('CLEAR', 'Which chat should I clear?\n.clear <number> — clear a DM\n.clear <group JID> — clear a group\n.clear here — clear this chat'));
         }
 
         let targetJid = null;
@@ -46,7 +48,7 @@ export default async (context) => {
 
         if (!targetJid) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, box('CLEAR', 'Give me a number or a group JID.\n│ Example: .clear 254712345678\n│ Example: .clear 120363@g.us'));
+            return sendInteractive(client, m, box('CLEAR', 'Give me a number or a group JID.\nExample: .clear 254712345678\nExample: .clear 120363@g.us'));
         }
 
         if (targetJid.endsWith('@broadcast') || targetJid.endsWith('@newsletter')) {
@@ -73,7 +75,7 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             const msg = String(err?.message || err || '');
             if (msg.includes('myAppStateKey') || msg.includes('App state not ready') || msg.includes('app-state') || err?.output?.statusCode === 404) {
-                return sendInteractive(client, m, box('NOT READY', 'App state still syncing after connect.\n│ Wait a few seconds then try again.'));
+                return sendInteractive(client, m, box('NOT READY', 'App state still syncing after connect.\nWait a few seconds then try again.'));
             }
             await sendInteractive(client, m, box('ERROR', 'Failed to clear chat.'));
         }

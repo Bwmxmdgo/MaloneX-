@@ -1,13 +1,16 @@
 import { pickActionableJid, primeGroupUsernames } from '../../lib/usernameResolver.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 const BATCH_SIZE = 30;
 const BATCH_DELAY = 600;
 
 const BOX = (title, lines) => {
-    const body = (Array.isArray(lines) ? lines : [lines]).map(l => `│ ${l}`).join('\n');
-    return `╭─❏ 「 ${title} 」\n│\n${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
+    return `${legacyCard(`\${title}`, `
+\${body}`)}`;
 };
 
 const digits = (value) => String(value || '').split('@')[0].split(':')[0].replace(/\D/g, '');

@@ -1,6 +1,8 @@
 import sharp from 'sharp';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 async function blackFilter(buffer) {
     const image = sharp(buffer);
     const meta = await image.metadata();
@@ -33,17 +35,16 @@ export default async (context) => {
 
             await client.sendMessage(m.chat, {
                 image: resultBuffer,
-                caption: `╭─❏ 「 NEGRO FILTER」
-│ Done! Your image now has the\n│ *black* filter applied.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                caption: `${legacyCard(`NEGRO FILTER`, `Done! Your image now has the
+*black* filter applied.`)}`
             });
         } catch (error) {
             console.error('Error while processing image:', error.message);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            await sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Image processing failed. Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `Image processing failed. Try again.`)}`);
         }
     } else {
-        await sendInteractive(client, m, `╭─❏ 「 NEGRO」
-│ Quote an image and type *negro*\n│ to apply the black filter, genius.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`NEGRO`, `Quote an image and type *negro*
+to apply the black filter, genius.`)}`);
     }
 };

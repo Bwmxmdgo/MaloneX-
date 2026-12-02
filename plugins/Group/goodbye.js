@@ -3,6 +3,8 @@ import middleware from '../../utils/botUtil/middleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await middleware(context, async () => {
         const { client, m, args, prefix } = context;
@@ -10,7 +12,7 @@ export default async (context) => {
         const jid = m.chat;
 
         const fmt = (msg) =>
-            `╭─❏ 「 Gᴏᴏᴅʙʏᴇ」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            `${legacyCard(`GOODBYE`, `\${msg}`)}`;
 
         try {
             if (!jid.endsWith('@g.us')) {
@@ -35,10 +37,11 @@ export default async (context) => {
                 });
             }
 
-            const bodyText = fmt(`Goodbye messages are currently *${isEnabled ? 'ON' : 'OFF'}*\nUse: *${prefix}goodbye on/off* to toggle.
-│ 
-│ Customise message: *${prefix}setgoodbye <message>*
-│ Reset: *${prefix}setgoodbye reset*`);
+            const bodyText = fmt(`Goodbye messages are currently *${isEnabled ? 'ON' : 'OFF'}*
+Use: *${prefix}goodbye on/off* to toggle.
+
+Customise message: *${prefix}setgoodbye <message>*
+Reset: *${prefix}setgoodbye reset*`);
             const device = await getDeviceMode();
 
             if (device === 'ios') {

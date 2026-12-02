@@ -1,3 +1,5 @@
+import { legacyCard } from '../../lib/brand.js';
+
 const HTML_APP = `<html><head><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;background:transparent;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow:hidden}
 body{padding:14px}
@@ -65,7 +67,7 @@ export default {
       await sendHtmlView(sock, m.chat, HTML_APP, { quoted: m });
     } catch (error) {
       console.error(`Runner mini-app failed: ${error.message}`);
-      await client.sendMessage(m.chat, { text: `╭─❏ 「 RUNNER 」\n│ Mini-app couldn't render on this client.\n╰───────────────` }).catch(() => {});
+      await client.sendMessage(m.chat, { text: `${legacyCard(`RUNNER`, `Mini-app couldn't render on this client.`)}` }).catch(() => {});
     }
   }
 };

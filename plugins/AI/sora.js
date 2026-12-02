@@ -1,6 +1,8 @@
 import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'sora',
     aliases: ['soraai', 'genvideo', 'aifilm'],
@@ -12,8 +14,8 @@ export default {
         const prompt = m.body.replace(new RegExp(`^${prefix}(sora|soraai|genvideo|aifilm)\\s*`, 'i'), '').trim();
 
         if (!prompt) {
-            return sendInteractive(client, m, `╭─❏ 「 Sᴏʀᴀ AI」
-│ Describe a scene to generate.\n│ Example: ${prefix}sora a dragon flying over Tokyo\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`SORA AI`, `Describe a scene to generate.
+Example: \${prefix}sora a dragon flying over Tokyo`)}`);
         }
 
         try {
@@ -30,14 +32,14 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             await client.sendMessage(m.chat, {
                 image: buffer,
-                caption: `╭─❏ 「 Sᴏʀᴀ AI Sᴄᴇɴᴇ」
-│ Prompt: ${prompt}\n│ Resolution: 1280×720\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                caption: `${legacyCard(`SORA AI SCENE`, `Prompt: \${prompt}
+Resolution: 1280×720`)}`
             });
 
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 Fᴀɪʟᴇᴅ」
-│ Could not generate scene.\n│ Try a different prompt.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `Could not generate scene.
+Try a different prompt.`)}`);
         }
     }
 };

@@ -1,10 +1,12 @@
 import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const REPO_URL = 'https://github.com/brianmalone63/MaloneX-';
 const PAIRING_URL = 'https://brian.pairsite.space/';
 const API_URL = 'https://api.github.com/repos/brianmalone63/MaloneX-';
 const CACHE_TTL = 10 * 60 * 1000;
-const FOOTER = '©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗';
+const FOOTER = '👑 *MaloneX*';
 
 let repoCache = null; // { at: number, data: { stars, forks, createdAt, updatedAt, owner, htmlUrl } }
 
@@ -32,24 +34,24 @@ async function fetchRepoData() {
 
 function buildCard(repoInfo) {
   const lines = [
-    '╭─❏ 「 Repository」',
-    '│ 🔗 GitHub:',
-    `│ ${REPO_URL}`,
-    '│ ',
-    '│ 🌐 Official Pairing Site:',
-    `│ ${PAIRING_URL}`
+    legacyCard(`Repository`, ``),
+    '🔗 GitHub:',
+    `${REPO_URL}`,
+    '',
+    '🌐 Official Pairing Site:',
+    `${PAIRING_URL}`
   ];
   if (repoInfo) {
     lines.push(
-      '│ ',
-      `│ ⭐ Stars : ${repoInfo.stars}`,
-      `│ 🍴 Forks : ${repoInfo.forks}`,
-      `│ 📅 Created : ${new Date(repoInfo.createdAt).toLocaleDateString('en-GB')}`,
-      `│ 🔄 Last Update : ${new Date(repoInfo.updatedAt).toLocaleDateString('en-GB')}`,
-      `│ 👤 Owner : ${repoInfo.owner}`
+      '',
+      `⭐ Stars : ${repoInfo.stars}`,
+      `🍴 Forks : ${repoInfo.forks}`,
+      `📅 Created : ${new Date(repoInfo.createdAt).toLocaleDateString('en-GB')}`,
+      `🔄 Last Update : ${new Date(repoInfo.updatedAt).toLocaleDateString('en-GB')}`,
+      `👤 Owner : ${repoInfo.owner}`
     );
   }
-  lines.push('╰───────────────', `> ${FOOTER}`);
+  lines.push('', `> ${FOOTER}`);
   return lines.join('\n');
 }
 

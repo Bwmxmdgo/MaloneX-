@@ -3,7 +3,9 @@ import { seedBannedGroups } from '../../lib/settingsCache.js';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (title, msg) => `╭─❏ 「 ${title}」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (title, msg) => `${legacyCard(`\${title}`, `\${msg}`)}`;
 
 const normalizeJid = (jid) => {
     if (!jid) return '';
@@ -49,7 +51,8 @@ export default [
                 await addBannedGroup(targetJid);
                 seedBannedGroups([...banned, targetJid]);
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                return sendInteractive(client, m, fmt("BLOCKGC", `Group blocked: \`${targetJid}\`\n│ Bot will ignore all messages from that group.`));
+                return sendInteractive(client, m, fmt("BLOCKGC", `Group blocked: \`${targetJid}\`
+Bot will ignore all messages from that group.`));
             });
         }
     },
@@ -92,7 +95,8 @@ export default [
                 await removeBannedGroup(raw[idx]);
                 seedBannedGroups(normalized.filter(j => j !== targetJid));
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                return sendInteractive(client, m, fmt("UNBLOCKGC", `Group unblocked: \`${targetJid}\`\n│ Bot will resume responding in that group.`));
+                return sendInteractive(client, m, fmt("UNBLOCKGC", `Group unblocked: \`${targetJid}\`
+Bot will resume responding in that group.`));
             });
         }
     },
@@ -109,9 +113,10 @@ export default [
                     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                     return sendInteractive(client, m, fmt("BLOCKED GCS", "No groups are currently blocked."));
                 }
-                const list = banned.map((jid, i) => `${i + 1}. \`${jid}\``).join('\n│ ');
+                const list = banned.map((jid, i) => `${i + 1}. \`${jid}\``).join('\n');
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                return sendInteractive(client, m, fmt("BLOCKED GCS", `${banned.length} blocked group(s):\n│ ${list}`));
+                return sendInteractive(client, m, fmt("BLOCKED GCS", `${banned.length} blocked group(s):
+${list}`));
             });
         }
     }

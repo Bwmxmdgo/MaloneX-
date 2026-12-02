@@ -2,6 +2,8 @@ import { getGroupSettings } from '../../database/config.js';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m } = context;
@@ -11,8 +13,7 @@ export default async (context) => {
         if (!jid.endsWith('@g.us')) {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `╭─❏ 「 GCSETTINGS 」
-│ This command is for groups only.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `${legacyCard(`GCSETTINGS`, `This command is for groups only.`)}`);
         }
 
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
@@ -20,27 +21,38 @@ export default async (context) => {
 
         if (!groupSettings) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `╭─❏ 「 GCSETTINGS 」
-│ No group settings found. Configure something first!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `${legacyCard(`GCSETTINGS`, `No group settings found. Configure something first!`)}`);
         }
 
         const on = (v) => (v ? '✅ ON' : '❌ OFF');
         const mode = (v) => (!v || v === 'off' ? '❌ OFF' : `✅ ${String(v).toUpperCase()}`);
-        let response = `╭─❏ 「 GROUP SETTINGS」
+        let response = `${legacyCard(`GROUP SETTINGS`, ``)}`;
+        response += `Antilink: ${mode(groupSettings.antilink)}
 `;
-        response += `│ Antilink: ${mode(groupSettings.antilink)}\n`;
-        response += `│ Antidelete: ${on(groupSettings.antidelete)}\n`;
-        response += `│ Events: ${on(groupSettings.events)}\n`;
-        response += `│ Antitag: ${on(groupSettings.antitag)}\n`;
-        response += `│ GCPresence: ${on(groupSettings.gcpresence)}\n`;
-        response += `│ Antiforeign: ${on(groupSettings.antiforeign)}\n`;
-        response += `│ Antidemote: ${on(groupSettings.antidemote)}\n`;
-        response += `│ Antipromote: ${on(groupSettings.antipromote)}\n`;
-        response += `│ Welcome: ${on(groupSettings.welcome)}\n`;
-        response += `│ Goodbye: ${on(groupSettings.goodbye)}\n`;
-        response += `│ Antibadword: ${mode(groupSettings.antibadword)}\n`;
-        response += `│ Antigroupstatus: ${mode(groupSettings.antigroupstatus)}\n`;
-        response += `╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        response += `Antidelete: ${on(groupSettings.antidelete)}
+`;
+        response += `Events: ${on(groupSettings.events)}
+`;
+        response += `Antitag: ${on(groupSettings.antitag)}
+`;
+        response += `GCPresence: ${on(groupSettings.gcpresence)}
+`;
+        response += `Antiforeign: ${on(groupSettings.antiforeign)}
+`;
+        response += `Antidemote: ${on(groupSettings.antidemote)}
+`;
+        response += `Antipromote: ${on(groupSettings.antipromote)}
+`;
+        response += `Welcome: ${on(groupSettings.welcome)}
+`;
+        response += `Goodbye: ${on(groupSettings.goodbye)}
+`;
+        response += `Antibadword: ${mode(groupSettings.antibadword)}
+`;
+        response += `Antigroupstatus: ${mode(groupSettings.antigroupstatus)}
+`;
+        response += `━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`;
 
         await sendInteractive(client, m, response);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });

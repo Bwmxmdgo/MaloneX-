@@ -2,6 +2,8 @@ import { setMention, removeMention } from '../../lib/mentionStore.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const STRUCT_KEYS = ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension', 'documentWithCaptionMessage', 'editedMessage', 'deviceSentMessage', 'futureProofMessage', 'commentMessage', 'botInvokeMessage', 'botForwardedMessage', 'associatedChildMessage'];
 
 const unwrap = (msg) => {
@@ -35,7 +37,7 @@ export default async (context) => {
         const { client, m, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 SETMENTION」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`SETMENTION`, `\${msg}`)}`;
 
         const botNum = (client.user?.id || '').split('@')[0].split(':')[0];
         if (!botNum) {
@@ -71,7 +73,7 @@ export default async (context) => {
 
         if (!entry) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, fmt('Reply to a message, sticker or image with .setmention, or type .setmention <text>.\n│ This sets the bot\'s auto-reply when mentioned.\n│ Use .setmention off to clear it.'));
+            return sendInteractive(client, m, fmt('Reply to a message, sticker or image with .setmention, or type .setmention <text>.\nThis sets the bot\'s auto-reply when mentioned.\nUse .setmention off to clear it.'));
         }
 
         setMention(botNum, entry);

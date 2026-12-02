@@ -1,6 +1,8 @@
 import { getGroupSettings, addWarn, resetWarn, getWarnLimit } from '../database/config.js';
 import { resolveTargetJid, resolveSenderJid } from '../lib/lidResolver.js';
 
+import { legacyCard } from '../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 
@@ -17,7 +19,7 @@ const _idsOf = (p) => {
 
 const isDevJid = (jid) => OWNER_NUMBERS.includes(_num(jid));
 
-const fmt = (msg) => `╭─❏ 「 ANTIGROUPSTATUS 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const fmt = (msg) => `${legacyCard(`ANTIGROUPSTATUS`, `\${msg}`)}`;
 
 const WRAPPERS = ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension', 'deviceSentMessage', 'documentWithCaptionMessage'];
 const CONTENT_KEYS = ['extendedTextMessage', 'imageMessage', 'videoMessage', 'documentMessage', 'audioMessage', 'stickerMessage'];
@@ -89,7 +91,8 @@ export default async (client, m, Owner = false) => {
 
         if (!isBotAdmin) {
             await client.sendMessage(m.chat, {
-                text: fmt(`@${username} posted a group status.\nMake me admin to enable enforcement.`),
+                text: fmt(`@${username} posted a group status.
+Make me admin to enable enforcement.`),
                 mentions: [sender] });
             return;
         }
@@ -115,7 +118,8 @@ export default async (client, m, Owner = false) => {
 
         if (mode === 'delete' || mode === 'on') {
             await client.sendMessage(m.chat, {
-                text: fmt(`🚫 @${username}, group status posts are not allowed here.\n│ Message deleted.`),
+                text: fmt(`🚫 @${username}, group status posts are not allowed here.
+Message deleted.`),
                 mentions: [sender]
             });
             return;
@@ -125,7 +129,9 @@ export default async (client, m, Owner = false) => {
             try {
                 await client.groupParticipantsUpdate(m.chat, [sender], 'remove');
                 await client.sendMessage(m.chat, {
-                    text: fmt(`🚨 @${username} KICKED!\n│ Reason: group status posts are not allowed here\n│ Kick mode enabled.`),
+                    text: fmt(`🚨 @${username} KICKED!
+Reason: group status posts are not allowed here
+Kick mode enabled.`),
                     mentions: [sender]
                 });
             } catch {}
@@ -140,14 +146,22 @@ export default async (client, m, Owner = false) => {
             await resetWarn(m.chat, username);
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
             await client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${username} KICKED!\n│ Reason: group status posts are not allowed here\n│ Warns: ${newCount}/${MAX_WARNS}\n│ Warn limit reached.\n│ Warn count wiped clean.`),
+                text: fmt(`🚨 @${username} KICKED!
+Reason: group status posts are not allowed here
+Warns: ${newCount}/${MAX_WARNS}
+Warn limit reached.
+Warn count wiped clean.`),
                 mentions: [sender]
             });
             return;
         }
 
         await client.sendMessage(m.chat, {
-            text: fmt(`⚠️ @${username}, warned!\n│ Reason: group status posts are not allowed here\n│ Message deleted.\n│ Warns: ${newCount}/${MAX_WARNS}\n│ ${remaining} warnings remaining.`),
+            text: fmt(`⚠️ @${username}, warned!
+Reason: group status posts are not allowed here
+Message deleted.
+Warns: ${newCount}/${MAX_WARNS}
+${remaining} warnings remaining.`),
             mentions: [sender]
         });
     } catch (err) {

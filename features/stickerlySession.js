@@ -204,7 +204,10 @@ export default async (client, m) => {
         if (!pick) return;
 
         await client.sendMessage(m.chat, {
-            text: `❀ Sending *${pick.name}*\n❀ Total stickers: ${pick.files.length}\n❀ Sending: ${Math.min(pick.files.length, 30)}\n❀ ${pick.url}`
+            text: `❀ Sending *${pick.name}*
+❀ Total stickers: ${pick.files.length}
+❀ Sending: ${Math.min(pick.files.length, 30)}
+❀ ${pick.url}`
         }, { quoted: m });
 
         const urls = pick.files.slice(0, 30).map(file => ({ image: pick.prefix + file }));

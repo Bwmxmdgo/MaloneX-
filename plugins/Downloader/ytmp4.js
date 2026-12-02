@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveYoutubeVideo, mediaBuffer, extractYtId } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
   name: 'ytmp4',
   aliases: ['ytv', 'ytvideo'],
@@ -8,7 +10,7 @@ export default {
   run: async (context) => {
     const { client, m, text, prefix } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-    const fmt = (msg) => `╭─❏ 「 YTMP4」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const fmt = (msg) => `${legacyCard(`YTMP4`, `\${msg}`)}`;
 
     try {
       const parts = String(text || '').trim().split(/\s+/).filter(Boolean);
@@ -31,14 +33,17 @@ export default {
         video: buf,
         mimetype: 'video/mp4',
         fileName: `${title}.mp4`,
-        caption: `╭─❏ 「 YouTube MP4」\n│ 🎬 ${title}\n│ ⏱ ${media.duration || '-'}\n│ 📺 ${quality}p\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+        caption: `${legacyCard(`YouTube MP4`, `🎬 \${title}
+⏱ \${media.duration || '-'}
+📺 \${quality}p`)}`
       }, { quoted: m });
 
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
     } catch (e) {
       console.error('ytmp4 error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      await sendInteractive(client, m, fmt(`YouTube MP4 download failed.\n│ ${e.message || e}`));
+      await sendInteractive(client, m, fmt(`YouTube MP4 download failed.
+${e.message || e}`));
     }
   }
 };

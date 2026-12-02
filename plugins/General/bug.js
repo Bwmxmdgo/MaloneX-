@@ -1,3 +1,5 @@
+import { legacyCard } from '../../lib/brand.js';
+
 const DEV_JID = '254794730077@s.whatsapp.net';
 
 export default {
@@ -9,10 +11,9 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
         const box = (lines) => {
-            const body = (Array.isArray(lines) ? lines : [lines]).map(l => `│ ${l}`).join('\n');
-            return `╭─❏ 「 Bᴜɢ」
-│
-${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
+            return `${legacyCard(`BUG`, `
+\${body}`)}`;
         };
 
         const reportText = text || (m.quoted ? (m.quoted.text || m.quoted.body || '') : '');
@@ -32,10 +33,14 @@ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞�
         const chatType = m.isGroup ? `Group: ${m.chat}` : 'DM';
         const now = new Date().toLocaleString('en-US', { timeZone: 'Africa/Nairobi' });
 
-        const devMsg = `╭─❏ 「 🐛 Bᴜɢ Rᴇᴘᴏʀᴛ」
-│
-│ From: @${senderNum}\n│ Name: ${m.pushName || 'Unknown'}\n│ Chat: ${chatType}\n│ Time: ${now}\n│
-│ Report:\n│ ${reportText.split('\n').join('\n│ ')}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const devMsg = `${legacyCard(`🐛 BUG REPORT`, `
+From: @\${senderNum}
+Name: \${m.pushName || 'Unknown'}
+Chat: \${chatType}
+Time: \${now}
+
+Report:
+\${reportText.split('\\n').join('\\n│ ')}`)}`;
 
         try {
             await client.sendMessage(DEV_JID, {

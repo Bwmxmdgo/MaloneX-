@@ -2,6 +2,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getBannedUsers } from '../../database/config.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { m } = context;
@@ -13,24 +15,28 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return await sendInteractive(client, m, 
                 `` +
-                `╭─❏ 「 BAN LIST」
+                `${legacyCard(`BAN LIST`, ``)}` +
+                `
 ` +
-                `│ \n` +
-                `│ There are no banned users at the moment.\n` +
-                `╰───────────────\n` +
-                `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                `There are no banned users at the moment.
+` +
+                `━━━━━━━━━━━━━━━━━━━━
+` +
+                `> 👑 *MaloneX*`
             );
         }
 
-        const list = bannedUsers.map((num, index) => `│ ${index + 1}. ${num}`).join('\n');
+        const list = bannedUsers.map((num, index) => `${index + 1}. ${num}`).join('\n');
         await sendInteractive(client, m, 
             `` +
-            `╭─❏ 「 BAN LIST」
+            `${legacyCard(`BAN LIST`, ``)}` +
+            `
 ` +
-            `│ \n` +
-            `${list}\n` +
-            `╰───────────────\n` +
-            `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+            `${list}
+` +
+            `━━━━━━━━━━━━━━━━━━━━
+` +
+            `> 👑 *MaloneX*`
         );
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
     });

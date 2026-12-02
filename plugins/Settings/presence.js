@@ -2,7 +2,9 @@ import { getSettings, updateSetting } from '../../database/config.js';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (msg) => `╭─❏ 「 PRESENCE」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`PRESENCE`, `\${msg}`)}`;
 
 const ALIAS_MAP = {
     'autorecording': 'recording', 'setrecording': 'recording', 'recording': 'recording',
@@ -70,7 +72,18 @@ export default {
 
                 await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
                 return sendInteractive(client, m, fmt(
-                    `Current: *${(settings.presence || 'NOT SET').toUpperCase()}*\n│ \n│ Usage:\n│ ${prefix}presence online\n│ ${prefix}presence offline\n│ ${prefix}presence recording\n│ ${prefix}presence typing\n│ \n│ Shortcuts:\n│ ${prefix}autorecording on/off\n│ ${prefix}autotyping on/off\n│ ${prefix}autoonline on/off`
+                    `Current: *${(settings.presence || 'NOT SET').toUpperCase()}*
+
+Usage:
+${prefix}presence online
+${prefix}presence offline
+${prefix}presence recording
+${prefix}presence typing
+
+Shortcuts:
+${prefix}autorecording on/off
+${prefix}autotyping on/off
+${prefix}autoonline on/off`
                 ));
             } catch {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

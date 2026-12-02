@@ -4,14 +4,15 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   await ownerMiddleware(context, async () => {
     const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const formatStylishReply = (title, message) => {
-      return `╭─❏ 「 ${title}」
-│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+      return `${legacyCard(`\${title}`, `\${message}`)}`;
     };
 
     try {
@@ -26,7 +27,9 @@ export default async (context) => {
 
           return await client.sendMessage(
             m.chat,
-            { text: formatStylishReply("ANTIEDIT", `Antiedit is already ${value.toUpperCase()}.\n│ \n│ 📌 Usage: ${prefix}antiedit on | ${prefix}antiedit off`) },
+            { text: formatStylishReply("ANTIEDIT", `Antiedit is already ${value.toUpperCase()}.
+
+📌 Usage: ${prefix}antiedit on | ${prefix}antiedit off`) },
             { ad: true }
           );
         }
@@ -35,14 +38,19 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         return await client.sendMessage(
           m.chat,
-          { text: formatStylishReply("ANTIEDIT", `Antiedit ${value.toUpperCase()} activated! ${action ? 'Every sneaky edit gets caught now. No hiding.' : 'Edits fly under the radar. Your loss.'}\n│ \n│ 📌 Usage: ${prefix}antiedit on | ${prefix}antiedit off`) },
+          { text: formatStylishReply("ANTIEDIT", `Antiedit ${value.toUpperCase()} activated! ${action ? 'Every sneaky edit gets caught now. No hiding.' : 'Edits fly under the radar. Your loss.'}
+
+📌 Usage: ${prefix}antiedit on | ${prefix}antiedit off`) },
           { ad: true }
         );
       }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 ANTIEDIT」
-│ Status: ${settings.antiedit ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}antiedit on\n│ ${prefix}antiedit off\n╰───────────────`);
+          await sendInteractive(client, m, `${legacyCard(`ANTIEDIT`, `Status: \${settings.antiedit ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}antiedit on
+\${prefix}antiedit off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

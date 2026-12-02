@@ -1,5 +1,7 @@
 import axios from 'axios';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'tinyurl',
     aliases: ['shortlink', 'short'],
@@ -9,7 +11,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
         const formatStylishReply = (message) => {
-            return `╭─❏ 「 TINYURL 」\n│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            return `${legacyCard(`TINYURL`, `\${message}`)}`;
         };
 
         if (!text) {
@@ -56,7 +58,13 @@ export default {
             await client.sendMessage(m.chat, {
                 interactiveMessage: {
                     header: `✅ URL SHORTENED SUCCESSFULLY`,
-                    title: `Original URL:\n${url}\n\nShortened URL:\n${shortUrl}\n\nResponse Time: ${responseTime}`,
+                    title: `Original URL:
+${url}
+
+Shortened URL:
+${shortUrl}
+
+Response Time: ${responseTime}`,
                     buttons: [
                         {
                             name: "cta_copy",

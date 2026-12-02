@@ -2,6 +2,8 @@ import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { uploadToUrl } from '../../lib/toUrl.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'upload',
     aliases: ['upl', 'url', 'tourl', 'fileupload'],
@@ -15,14 +17,14 @@ export default {
 
             if (!mime) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ Quote or send a media file to upload.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`ERROR`, `Quote or send a media file to upload.`)}`);
             }
 
             const mediaBuffer = await q.download();
 
             if (mediaBuffer.length > 256 * 1024 * 1024) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ File too large! Max 256MB.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`ERROR`, `File too large! Max 256MB.`)}`);
             }
 
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -33,7 +35,9 @@ export default {
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
-            const resultText = `╭─❏ 「 Uᴘʟᴏᴀᴅ Dᴏɴᴇ」\n│ \n│ 🔗 *Link:* ${link}\n│ 📁 *Size:* ${fileSizeMB} MB\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            const resultText = `${legacyCard(`UPLOAD DONE`, `
+🔗 *Link:* \${link}
+📁 *Size:* \${fileSizeMB} MB`)}`;
 
             try {
                 const msg = await generateWAMessageFromContent(m.chat, proto.Message.fromObject({
@@ -57,7 +61,7 @@ export default {
 
         } catch (err) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            sendInteractive(client, m, `╭─❏ 「 Uᴘʟᴏᴀᴅ Eʀʀᴏʀ」\n│ Upload failed, try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            sendInteractive(client, m, `${legacyCard(`UPLOAD ERROR`, `Upload failed, try again.`)}`);
         }
     }
 };

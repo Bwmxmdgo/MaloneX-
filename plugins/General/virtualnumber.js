@@ -3,15 +3,23 @@ import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const THUMB = 'https://img2.pixhost.to/images/9055/745533062_rafaofficial.jpg';
 const API_BASE = 'https://api.synoxcloud.xyz';
-const fmt = (msg) => `╭─❏ 「 VIRTUAL NUMBER 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const fmt = (msg) => `${legacyCard(`VIRTUAL NUMBER`, `\${msg}`)}`;
 
 const sendGachaResult = async (client, m, nomor, negara, bendera, prefix) => {
     const title =
-        `*GACHA VIRTUAL NUMBER* \n\n` +
-        `◦ Number :\n${nomor}\n\n` +
-        `◦ Country :\n${negara} ${bendera}`;
+        `*GACHA VIRTUAL NUMBER* 
+
+` +
+        `◦ Number :
+${nomor}
+
+` +
+        `◦ Country :
+${negara} ${bendera}`;
 
     try {
         const msg = generateWAMessageFromContent(
@@ -19,7 +27,7 @@ const sendGachaResult = async (client, m, nomor, negara, bendera, prefix) => {
             {
                 interactiveMessage: {
                     body: { text: title },
-                    footer: { text: '> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗' },
+                    footer: { text: '> 👑 *MaloneX*' },
                     nativeFlowMessage: {
                         messageVersion: 1,
                         buttons: [
@@ -56,7 +64,7 @@ const sendGachaResult = async (client, m, nomor, negara, bendera, prefix) => {
 
     const btnV2 = new ButtonV2(client);
     btnV2.setBody(title)
-        .setFooter('> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗')
+        .setFooter('> 👑 *MaloneX*')
         .setThumbnail(THUMB)
         .addButton('🔄 Generate New', `${prefix}virtualnumber`)
         .addButton('💬 Check OTP', `${prefix}virtualnumber otp ${nomor}`);
@@ -66,23 +74,38 @@ const sendGachaResult = async (client, m, nomor, negara, bendera, prefix) => {
 
 const sendOtpResult = async (client, m, nomor, resData, prefix) => {
     let title =
-        `*OTP CHECKER RESULT* 📥\n\n` +
-        `◦ Number :\n${nomor}\n\n` +
-        `◦ Status :\n${resData.message}\n\n` +
-        `◦ Total OTP :\n${resData.result?.total ?? 0}`;
+        `*OTP CHECKER RESULT* 📥
+
+` +
+        `◦ Number :
+${nomor}
+
+` +
+        `◦ Status :
+${resData.message}
+
+` +
+        `◦ Total OTP :
+${resData.result?.total ?? 0}`;
 
     if (resData.result?.otps?.length > 0) {
-        title += `\n\n*OTP List:*\n`;
+        title += `
+
+*OTP List:*
+`;
         resData.result.otps.forEach((otp, i) => {
-            title += `${i + 1}. ${otp}\n`;
+            title += `${i + 1}. ${otp}
+`;
         });
     } else {
-        title += `\n\n_No new OTPs received yet._`;
+        title += `
+
+_No new OTPs received yet._`;
     }
 
     const btnV2 = new ButtonV2(client);
     btnV2.setBody(title)
-        .setFooter('> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗')
+        .setFooter('> 👑 *MaloneX*')
         .setThumbnail(THUMB)
         .addButton('🔄 Re-check OTP', `${prefix}virtualnumber otp ${nomor}`)
         .addButton('🆕 New Number', `${prefix}virtualnumber`);
@@ -105,7 +128,8 @@ export default {
                 const nomor = args.slice(1).join(' ').trim();
                 if (!nomor) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                    return sendInteractive(client, m, fmt(`Please provide a number.\nExample: .virtualnumber otp +6281234567890`));
+                    return sendInteractive(client, m, fmt(`Please provide a number.
+Example: .virtualnumber otp +6281234567890`));
                 }
 
                 const res = await axios.get(`${API_BASE}/tools/otp-checker?number=${encodeURIComponent(nomor)}`);

@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 
 export default {
   name: 'blackbox',
@@ -12,7 +14,7 @@ export default {
 
     if (!text) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('BLACKBOX AI', 'Ask me anything or give me a coding task.\n│ Example: .blackbox write a javascript function to sum an array'));
+      return sendInteractive(client, m, box('BLACKBOX AI', 'Ask me anything or give me a coding task.\nExample: .blackbox write a javascript function to sum an array'));
     }
 
     try {

@@ -1,6 +1,8 @@
 import { randomUUID } from 'crypto';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'tesq',
     alias: ['fakeai', 'metaai'],
@@ -12,7 +14,10 @@ export default {
         const { client, m, text, sendJson } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         const msgText = text || 'HACKED BY MALONEX 💀';
-        const intro = `*MALONEX AI*\nHere's what I found:\n\n`;
+        const intro = `*MALONEX AI*
+Here's what I found:
+
+`;
         const unifiedData = Buffer.from(JSON.stringify({
             response_id: randomUUID(),
             sections: [
@@ -98,8 +103,7 @@ export default {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             console.error('tesq error:', err?.message);
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 MALONE AI」
-│ ${msgText}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`MALONE AI`, `\${msgText}`)}`);
         }
     }
 };

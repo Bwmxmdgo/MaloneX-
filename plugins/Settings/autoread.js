@@ -4,14 +4,15 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   await ownerMiddleware(context, async () => {
     const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const formatStylishReply = (title, message) => {
-      return `╭─❏ 「 ${title}」
-│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+      return `${legacyCard(`\${title}`, `\${message}`)}`;
     };
 
     try {
@@ -28,7 +29,9 @@ export default async (context) => {
 
           return await client.sendMessage(
             m.chat,
-            { text: formatStylishReply("AUTOREAD", `Autoread is already ${value.toUpperCase()}.\n│ \n│ 📌 Usage: ${prefix}autoread on | ${prefix}autoread off`) },
+            { text: formatStylishReply("AUTOREAD", `Autoread is already ${value.toUpperCase()}.
+
+📌 Usage: ${prefix}autoread on | ${prefix}autoread off`) },
             { ad: true }
           );
         }
@@ -37,14 +40,19 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         return await client.sendMessage(
           m.chat,
-          { text: formatStylishReply("AUTOREAD", `Autoread ${value.toUpperCase()} activated! ${action ? 'Incoming messages will be marked as read.' : 'Read receipts are disabled.'}\n│ \n│ 📌 Usage: ${prefix}autoread on | ${prefix}autoread off`) },
+          { text: formatStylishReply("AUTOREAD", `Autoread ${value.toUpperCase()} activated! ${action ? 'Incoming messages will be marked as read.' : 'Read receipts are disabled.'}
+
+📌 Usage: ${prefix}autoread on | ${prefix}autoread off`) },
           { ad: true }
         );
       }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 AUTOREAD」
-│ Status: ${settings.autoread ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}autoread on\n│ ${prefix}autoread off\n╰───────────────`);
+          await sendInteractive(client, m, `${legacyCard(`AUTOREAD`, `Status: \${settings.autoread ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}autoread on
+\${prefix}autoread off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

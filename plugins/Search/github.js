@@ -1,12 +1,18 @@
 import fetch from 'node-fetch';
   import { sendInteractive } from '../../lib/sendInteractive.js';
+  import { legacyCard } from '../../lib/brand.js';
 
   const HEADERS = {
       'User-Agent': 'MaloneX-Bot/2.0',
       'Accept': 'application/vnd.github.v3+json',
   };
 
-  const fmt = (lines) => lines.join('\n') + '\n> ©𝒏𝒐𝒘𝒆𝒓𝒆𝒅 𝒁𝒚 𝒙𝒉_𝒄𝒍𝒎𝒗𝒘𝒐𝒗';
+  // MaloneX response engine: array lines render as one branded card.
+  const fmt = (lines) => {
+      const arr = (Array.isArray(lines) ? lines : [lines])
+          .filter(l => !/^╭?─*[❗❏]? ?「/.test(l));
+      return legacyCard('GITHUB', arr.join('\n').replace(/\n{3,}/g, '\n\n'));
+  };
 
   export default async (context) => {
       const { client, m, text, prefix } = context;
@@ -14,10 +20,9 @@ import fetch from 'node-fetch';
       if (!text?.trim()) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
           return sendInteractive(client, m, fmt([
-              '╭─❗ 「 GitHub Stalker 」',
-              '│ Usage: ' + prefix + 'github <username>',
-              '│ Example: ' + prefix + 'github brianmalone63',
-              '╰───────────────',
+              'Usage: ' + prefix + 'github <username>',
+              'Example: ' + prefix + 'github brianmalone63',
+              '',
           ]));
       }
 
@@ -32,8 +37,8 @@ import fetch from 'node-fetch';
 
           if (!userRes.ok) {
               await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-              if (userRes.status === 404) return sendInteractive(client, m, fmt(['╭─❗ 「 GitHub 」', '│ User not found: ' + username, '╰───────────────']));
-              if (userRes.status === 403) return sendInteractive(client, m, fmt(['╭─❗ 「 GitHub 」', '│ Rate limit hit. Try again in a minute.', '╰───────────────']));
+              if (userRes.status === 404) return sendInteractive(client, m, fmt(['User not found: ' + username, '']));
+              if (userRes.status === 403) return sendInteractive(client, m, fmt(['Rate limit hit. Try again in a minute.', '']));
               throw new Error('GitHub API: ' + userRes.status);
           }
 
@@ -44,38 +49,38 @@ import fetch from 'node-fetch';
           const updated = new Date(u.updated_at || u.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
 
           const lines = [
-              '╭─❗ 「 👤 GitHub Profile 」',
-              '│',
-              '│ 👤 Name:       ' + (u.name || u.login),
-              '│ 🔗 Username:  @' + u.login,
-              '│ 📄 Bio:        ' + (u.bio || 'No bio set'),
-              '│ 📍 Location:  ' + (u.location || 'Unknown'),
-              '│ 🌎 Blog:       ' + (u.blog || 'None'),
-              '│ 👀 Company:   ' + (u.company || 'None'),
-              '│',
-              '│ 📊 Stats',
-              '│   • Repos:     ' + u.public_repos,
-              '│   • Gists:     ' + u.public_gists,
-              '│   • Followers: ' + u.followers,
-              '│   • Following: ' + u.following,
-              '│',
-              '│ 📅 Joined:    ' + joined,
-              '│ 🔄 Updated:   ' + updated,
+              ,
+              '',
+              '👤 Name:       ' + (u.name || u.login),
+              '🔗 Username:  @' + u.login,
+              '📄 Bio:        ' + (u.bio || 'No bio set'),
+              '📍 Location:  ' + (u.location || 'Unknown'),
+              '🌎 Blog:       ' + (u.blog || 'None'),
+              '👀 Company:   ' + (u.company || 'None'),
+              '',
+              '📊 Stats',
+              '  • Repos:     ' + u.public_repos,
+              '  • Gists:     ' + u.public_gists,
+              '  • Followers: ' + u.followers,
+              '  • Following: ' + u.following,
+              '',
+              '📅 Joined:    ' + joined,
+              '🔄 Updated:   ' + updated,
           ];
 
           if (repos.length > 0) {
-              lines.push('│');
-              lines.push('│ 🗂️ Recent Repos');
+              lines.push('');
+              lines.push('🗂️ Recent Repos');
               repos.slice(0, 5).forEach((repo, i) => {
                   const stars = repo.stargazers_count > 0 ? ' ⭐' + repo.stargazers_count : '';
                   const lang = repo.language ? ' [' + repo.language + ']' : '';
-                  lines.push(`│   ${i + 1}. ${repo.name}${lang}${stars}`);
+                  lines.push(`  ${i + 1}. ${repo.name}${lang}${stars}`);
               });
           }
 
-          lines.push('│');
-          lines.push('│ 🔗 ' + u.html_url);
-          lines.push('╰───────────────');
+          lines.push('');
+          lines.push('🔗 ' + u.html_url);
+          lines.push('');
 
           await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
 
@@ -97,9 +102,8 @@ import fetch from 'node-fetch';
       } catch (err) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
           return sendInteractive(client, m, fmt([
-              '╭─❗ 「 GitHub 」',
-              '│ Error: ' + (err.message || 'Unknown error'),
-              '╰───────────────',
+              'Error: ' + (err.message || 'Unknown error'),
+              '',
           ]));
       }
   };

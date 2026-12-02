@@ -3,6 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -20,19 +22,19 @@ export default async (context) => {
 
     if (!DEVELOPER.includes(normalizeNumber(m.sender))) {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-        return await sendInteractive(client, m, `╭─❏ 「 ACCESS DENIED」
-        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-│ This command is restricted to the bot owner.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return await sendInteractive(client, m, `${legacyCard(`ACCESS DENIED`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+This command is restricted to the bot owner.`)}`);
     }
 
     if (!text) {
         let files = [];
         try { const entries = await fs.readdir(FEATURES_DIR); files = entries.filter(f => f.endsWith('.js')); } catch {}
-        const fileList = files.map(f => `╭─❏ 「 GETFUNC 」
-│ • ${f.replace('.js', '')}`).join('\n');
-        return await sendInteractive(client, m, `╭─❏ 「 GETFUNC」
-        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-│ Usage: ${prefix}getfunc <name>\n│ \n│ Available features:\n${fileList || '│ (none found)'}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        const fileList = files.map(f => `${legacyCard(`GETFUNC`, `• \${f.replace('.js', '')}`)}`).join('\n');
+        return await sendInteractive(client, m, `${legacyCard(`GETFUNC`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+Usage: \${prefix}getfunc <name>
+
+Available features:
+\${fileList || '│ (none found)'}`)}`);
     }
 
     const funcName = text.trim().endsWith('.js') ? text.trim().slice(0, -3) : text.trim();
@@ -42,29 +44,34 @@ export default async (context) => {
         const data = await fs.readFile(filePath, 'utf8');
         const fileBuffer = Buffer.from(data, 'utf8');
 
-        await sendInteractive(client, m, `╭─❏ 「 FEATURE FILE」
-│ File: ${funcName}.js\n│ Size: ${data.length} chars\n│ \n\`\`\`javascript\n${data}\n\`\`\`\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`FEATURE FILE`, `File: \${funcName}.js
+Size: \${data.length} chars
+
+\\\`\\\`\\\`javascript
+\${data}
+\\\`\\\`\\\``)}`);
 
         await client.sendMessage(m.chat, {
             document: fileBuffer,
             fileName: `${funcName}.js`,
             mimetype: 'application/javascript',
-            caption: `╭─❏ 「 GETFUNC 」
-│ 📄 ${funcName}.js\n│ Folder: features/\n│ Size: ${data.length} chars\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+            caption: `${legacyCard(`GETFUNC`, `📄 \${funcName}.js
+Folder: features/
+Size: \${data.length} chars`)}`
         });
 
     } catch (err) {
         if (err.code === 'ENOENT') {
             let files = [];
             try { const entries = await fs.readdir(FEATURES_DIR); files = entries.filter(f => f.endsWith('.js')); } catch {}
-            const fileList = files.map(f => `╭─❏ 「 GETFUNC 」
-│ • ${f.replace('.js', '')}`).join('\n');
-            return await sendInteractive(client, m, `╭─❏ 「 NOT FOUND」
-            await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-│ "${funcName}" not found in features/.\n│ \n│ Available:\n${fileList || '│ (none found)'}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            const fileList = files.map(f => `${legacyCard(`GETFUNC`, `• \${f.replace('.js', '')}`)}`).join('\n');
+            return await sendInteractive(client, m, `${legacyCard(`NOT FOUND`, `            await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+"\${funcName}" not found in features/.
+
+Available:
+\${fileList || '│ (none found)'}`)}`);
         }
-        return await sendInteractive(client, m, `╭─❏ 「 ERROR」
-        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-│ Error reading file: ${err.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return await sendInteractive(client, m, `${legacyCard(`ERROR`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+Error reading file: \${err.message}`)}`);
     }
 };

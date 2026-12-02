@@ -2,6 +2,8 @@ import middleware from '../../utils/botUtil/middleware.js';
 import { parseDelay, scheduleAction, cancelScheduled } from '../../lib/groupTimers.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await middleware(context, async () => {
         const { client, m, args } = context;
@@ -14,24 +16,25 @@ export default async (context) => {
             scheduleAction(m.chat, 'close', delayMs, async () => {
                 try {
                     await client.groupSettingUpdate(m.chat, 'announcement');
-                    await sendInteractive(client, m, `╭─❏ 「 CLOSED」
-│ ⏰ Scheduled close executed!\n│ Group is now closed.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                    await sendInteractive(client, m, `${legacyCard(`CLOSED`, `⏰ Scheduled close executed!
+Group is now closed.`)}`);
                 } catch {}
             });
             await client.sendMessage(m.chat, { react: { text: '⏰', key: m.reactKey } });
-            return m.reply(`╭─❏ 「 TIMER SET」
-│ ⏰ Group will close in *${label}*.\n│ Use .close to cancel & close now.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return m.reply(`${legacyCard(`TIMER SET`, `⏰ Group will close in *\${label}*.
+Use .close to cancel & close now.`)}`);
         }
 
         try {
             cancelScheduled(m.chat, 'close');
             await client.groupSettingUpdate(m.chat, 'announcement');
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            m.reply(`╭─❏ 「 CLOSED」
-│ Group closed. Only admins can send messages.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            m.reply(`${legacyCard(`CLOSED`, `Group closed. Only admins can send messages.`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            m.reply(`│ Failed to close group: ${e.message?.slice(0, 60)}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            m.reply(`Failed to close group: ${e.message?.slice(0, 60)}
+━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`);
         }
     });
 };

@@ -9,7 +9,11 @@ import { BRAND, rule, footer, note } from '../../lib/brand.js';
 const execAsync = promisify(exec);
 const BAILEYS_SPEC = '@whiskeysockets/baileys@github:xhclintohn/Baileys#test';
 
-const card = (body) => `*🚀 ${BRAND.upper} · BAILEYS UPDATE*\n${rule()}\n${body}\n${rule()}\n${footer(BRAND.taglines.update)}`;
+const card = (body) => `*🚀 ${BRAND.upper} · BAILEYS UPDATE*
+${rule()}
+${body}
+${rule()}
+${footer(BRAND.taglines.update)}`;
 
 function readBaileysVersion(root) {
     try {
@@ -34,7 +38,10 @@ export default {
 
             try {
                 await sendInteractive(client, m, card(
-                    `Updating Baileys only…\nInstalled now: ${before}\n\n` +
+                    `Updating Baileys only…
+Installed now: ${before}
+
+` +
                     note('node_modules is left in place — nothing is wiped. Much lighter than a full reinstall.')
                 ));
 
@@ -50,9 +57,15 @@ export default {
                 const errTail = String(stderr || '').trim().split('\n').slice(-4).join('\n');
 
                 await sendInteractive(client, m, card(
-                    `*✅ Baileys updated*\n${before} → ${after}\n\n` +
+                    `*✅ Baileys updated*
+${before} → ${after}
+
+` +
                     out +
-                    (errTail ? `\n\n*Notes:*\n${errTail}` : '') + '\n\n' +
+                    (errTail ? `
+
+*Notes:*
+${errTail}` : '') + '\n\n' +
                     note('Restart the bot from the panel so the new Baileys loads. The version number may stay the same if the test branch did not bump it — the install still pulls the latest test code.')
                 ));
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
@@ -61,7 +74,11 @@ export default {
                 const short = String(msg).trim().split('\n').slice(-12).join('\n');
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 await sendInteractive(client, m, card(
-                    `*❌ Update failed*\n\n${short}\n\n` +
+                    `*❌ Update failed*
+
+${short}
+
+` +
                     note(`Nothing was deleted — the bot is still running on Baileys ${before}. Safe to try again, or restart from the panel instead.`)
                 ));
             }

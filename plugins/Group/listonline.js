@@ -1,5 +1,7 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'listonline',
     aliases: ['onlinelist', 'whosonline', 'onlinerusers', 'usersonline'],
@@ -9,7 +11,8 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         const _isGroup = isGroup || m.isGroup || m.chat?.endsWith('@g.us');
         if (!_isGroup) {
-            return sendInteractive(client, m, `╭─❏ 「 Oɴʟɪɴᴇ Lɪsᴛ」\n│\n│ This only works in groups, genius.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`ONLINE LIsT`, `
+This only works in groups, genius.`)}`);
         }
         try {
             const meta = await client.groupMetadata(m.chat);
@@ -82,15 +85,17 @@ export default {
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             const body = onlineList.length > 0
-                ? onlineList.map((j, i) => `│ [${i + 1}] @${j.split('@')[0]}`).join('\n')
-                : '│ Nobody seems online right now.\n│ WhatsApp only reports presence for subscribed contacts.';
+                ? onlineList.map((j, i) => `[${i + 1}] @${j.split('@')[0]}`).join('\n')
+                : 'Nobody seems online right now.\nWhatsApp only reports presence for subscribed contacts.';
             return client.sendMessage(m.chat, {
-                text: `╭─❏ 「 Oɴʟɪɴᴇ Mᴇᴍʙᴇʀs」\n│\n${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+                text: `${legacyCard(`ONLINE MEMBERs`, `
+\${body}`)}`,
                 mentions: onlineList
             });
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Oɴʟɪɴᴇ Lɪsᴛ」\n│\n│ Couldn't fetch online members.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`ONLINE LIsT`, `
+Couldn't fetch online members.`)}`);
         }
     }
 };

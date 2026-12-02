@@ -1,6 +1,8 @@
 import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'imagine',
     aliases: ['aiimage', 'dream', 'generate'],
@@ -13,8 +15,8 @@ export default {
 
         if (!prompt) {
             return client.sendMessage(m.chat, {
-                text: `╭─❏ 「 Eʀʀᴏʀ」
-│ Forgot the prompt? Typical.\n│ Example: ${prefix}imagine a cat playing football\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+                text: `${legacyCard(`ERROR`, `Forgot the prompt? Typical.
+Example: \${prefix}imagine a cat playing football`)}`,
                 mentions: [m.sender]
             });
         }
@@ -35,16 +37,16 @@ export default {
                 m.chat,
                 {
                     image: buffer,
-                    caption: `╭─❏ 「 Aɪ Iᴍᴀɢᴇ」
-│ Prompt: ${prompt}\n│ Powered by ${botname}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    caption: `${legacyCard(`AI IMAGE`, `Prompt: \${prompt}
+Powered by \${botname}`)}`
                 }
             );
 
         } catch (error) {
             console.error('Imagine command error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 Fᴀɪʟᴇᴅ」
-│ Image generation failed.\n│ ${error.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `Image generation failed.
+\${error.message}`)}`);
         }
     }
 };

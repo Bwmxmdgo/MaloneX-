@@ -1,11 +1,13 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
   import { youtubeSearch } from '../../lib/downloaderChain.js';
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
   const formatStylishReply = (message) => {
-    return `╭─❏ 「 SONG 」\n│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    return `${legacyCard(`SONG`, `\${message}`)}`;
   };
 
   if (!text) {
@@ -33,16 +35,24 @@ export default async (context) => {
   const thumbnail = song.thumbnail || "";
   const videoUrl = song.url;
 
-  const response = `╭─❏ 「 SONG 」\n` +
-                  `│ *${title}* found for @${m.sender.split('@')[0].split(':')[0]}! 🎶\n` +
-                  `│🎤 *Artist*: ${artist}\n` +
-                  `│👀 *Views*: ${views}\n` +
-                  `│⏱ *Duration*: ${duration}\n` +
-                  `│📅 *Uploaded*: ${uploaded}\n` +
-                  (thumbnail ? `│🖼 *Thumbnail*: ${thumbnail}\n` : '') +
-                  `│🔗 *Video*: ${videoUrl}\n` +
-                  `╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗\n` +
+  const response = `${legacyCard(`SONG`, ``)}` +
+                  `*${title}* found for @${m.sender.split('@')[0].split(':')[0]}! 🎶
+` +
+                  `🎤 *Artist*: ${artist}
+` +
+                  `👀 *Views*: ${views}
+` +
+                  `⏱ *Duration*: ${duration}
+` +
+                  `📅 *Uploaded*: ${uploaded}
+` +
+                  (thumbnail ? `🖼 *Thumbnail*: ${thumbnail}
+` : '') +
+                  `🔗 *Video*: ${videoUrl}
+` +
+                  `━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*
+` +
                   `Powered by MaloneX`;
 
   await sendInteractive(client, m, formatStylishReply(response));

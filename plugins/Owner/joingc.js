@@ -1,6 +1,8 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, text, args, Owner, botname } = context;
@@ -10,8 +12,9 @@ export default async (context) => {
             console.error(`Join-Error: botname missing in context.`);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, 
-                `╭─❏ 「 JOINGC 」
-│ \n│ Missing botname in context.\n│ Contact the developer.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                `${legacyCard(`JOINGC`, `
+Missing botname in context.
+Contact the developer.`)}`
             );
         }
 
@@ -19,8 +22,9 @@ export default async (context) => {
             console.error(`Join-Error: Owner missing in context.`);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, 
-                `╭─❏ 「 JOINGC 」
-│ \n│ Missing owner in context.\n│ Contact the developer.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                `${legacyCard(`JOINGC`, `
+Missing owner in context.
+Contact the developer.`)}`
             );
         }
 
@@ -30,8 +34,9 @@ export default async (context) => {
         if (!raw) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, 
-                `╭─❏ 「 USAGE」
-│ Provide a real group invite link\n│ or reply to one.\n│ Example: *${args && args[0] ? args[0] : '.join https://chat.whatsapp.com/abcdef..'}*\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                `${legacyCard(`USAGE`, `Provide a real group invite link
+or reply to one.
+Example: *\${args && args[0] ? args[0] : '.join https://chat.whatsapp.com/abcdef..'}*`)}`
             );
         }
 
@@ -49,8 +54,9 @@ export default async (context) => {
         if (!inviteCode) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, 
-                `╭─❏ 「 JOINGC 」
-│ \n│ That ain't a valid link or invite\n│ code. Don't waste my time.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                `${legacyCard(`JOINGC`, `
+That ain't a valid link or invite
+code. Don't waste my time.`)}`
             );
         }
 
@@ -63,8 +69,9 @@ export default async (context) => {
             await client.groupAcceptInvite(inviteCode);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return sendInteractive(client, m, 
-                `╭─❏ 「 JOINED」
-│ Joined: *${subject}*\n│ Don't spam, or I'll ghost you.\n│ — ${botname}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                `${legacyCard(`JOINED`, `Joined: *\${subject}*
+Don't spam, or I'll ghost you.
+— \${botname}`)}`
             );
         } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -81,51 +88,57 @@ export default async (context) => {
             if (status === 400 || status === 404) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, 
-                    `╭─❏ 「 JOINGC 」
-│ \n│ Group does not exist or the link\n│ is invalid. Check the link and try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    `${legacyCard(`JOINGC`, `
+Group does not exist or the link
+is invalid. Check the link and try again.`)}`
                 );
             }
             if (status === 401) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, 
-                    `╭─❏ 「 JOINGC 」
-│ \n│ I was previously removed from that\n│ group. I can't rejoin using this link.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    `${legacyCard(`JOINGC`, `
+I was previously removed from that
+group. I can't rejoin using this link.`)}`
                 );
             }
             if (status === 409) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, 
-                    `╭─❏ 「 JOINGC 」
-│ \n│ I'm already in that group, genius.\n│ You trying to confuse me?\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    `${legacyCard(`JOINGC`, `
+I'm already in that group, genius.
+You trying to confuse me?`)}`
                 );
             }
             if (status === 410) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, 
-                    `╭─❏ 「 JOINGC 」
-│ \n│ That invite link was reset. Get a\n│ fresh one and try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    `${legacyCard(`JOINGC`, `
+That invite link was reset. Get a
+fresh one and try again.`)}`
                 );
             }
             if (status === 403) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, 
-                    `╭─❏ 「 JOINGC 」
-│ \n│ I don't have permission to join\n│ that group. Maybe it's private.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    `${legacyCard(`JOINGC`, `
+I don't have permission to join
+that group. Maybe it's private.`)}`
                 );
             }
             if (status === 500) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, 
-                    `╭─❏ 「 JOINGC 」
-│ \n│ That group is full or server error.\n│ Try later or check the link.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    `${legacyCard(`JOINGC`, `
+That group is full or server error.
+Try later or check the link.`)}`
                 );
             }
 
             const shortMsg = (error && (error.message || (typeof error === 'string' ? error : 'Unknown error'))) || 'Unknown error';
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, 
-                `╭─❏ 「 FAILED」
-│ Failed to join: ${shortMsg}\n│ Check the link or try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                `${legacyCard(`FAILED`, `Failed to join: \${shortMsg}
+Check the link or try again.`)}`
             );
         }
     });

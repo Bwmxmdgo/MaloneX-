@@ -3,6 +3,8 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { sendJson } from '../../lib/botFunctions.js';
 import { runEval, buildScope } from '../../lib/evalRunner.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const STRUCT_KEYS = ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension', 'documentWithCaptionMessage', 'editedMessage', 'deviceSentMessage', 'futureProofMessage', 'commentMessage', 'botInvokeMessage', 'botForwardedMessage', 'associatedChildMessage'];
 
 const unwrap = (msg) => {
@@ -23,7 +25,7 @@ export default async (context) => {
         const sock = client, conn = client, bot = client, xh = client, clint = client, wa = client;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 RUN」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`RUN`, `\${msg}`)}`;
 
         if (!m.quoted) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

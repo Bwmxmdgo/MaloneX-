@@ -1,6 +1,8 @@
 import { handleViewOnce } from '@whiskeysockets/baileys';
 import { getCachedSettings } from '../lib/settingsCache.js';
 
+import { legacyCard } from '../lib/brand.js';
+
 const registered = new WeakSet();
 
 function isEnabled(val) {
@@ -35,7 +37,11 @@ export default async (client, m) => {
                     const ts = new Date().toLocaleString('en-KE', { timeZone: 'Africa/Nairobi' });
                     const extra = (result.caption || '').trim();
                     const mentions = result.sender ? [result.sender] : [];
-                    const caption = `╭─❏ 「 VIEW ONCE RETRIEVED」\n│ Sender: @${senderNum}\n│ Chat: ${chatType}\n│ Time: ${ts}\n${extra ? '│ Caption: ' + extra + '\n' : ''}│ \n│ Retrieved automatically.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+                    const caption = `${legacyCard(`VIEW ONCE RETRIEVED`, `Sender: @\${senderNum}
+Chat: \${chatType}
+Time: \${ts}
+\${extra ? '│ Caption: ' + extra + '\\n' : ''}│ 
+Retrieved automatically.`)}`;
 
                     if (result.type === 'image') {
                         await client.sendMessage(botJid, { image: result.buffer, caption, mentions });

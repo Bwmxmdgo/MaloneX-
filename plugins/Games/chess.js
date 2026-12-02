@@ -292,7 +292,9 @@ export default {
       const { sendHtmlView } = await import('../../lib/WABuilder.js');
       await sendHtmlView(sock, m.chat, HTML_APP, { quoted: m });
     } catch (error) {
-      await client.sendMessage(m.chat, { text: `\u256d\u2500\u274f \u300c CHESS \u300d\n\u2502 Mini-app couldn't render on this client.\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500` }).catch(() => {});
+      await client.sendMessage(m.chat, { text: `\u256d\u2500\u274f \u300c CHESS \u300d
+\u2502 Mini-app couldn't render on this client.
+\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500` }).catch(() => {});
     }
   }
 };

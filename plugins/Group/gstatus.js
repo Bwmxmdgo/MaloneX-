@@ -1,6 +1,8 @@
 import { downloadContentFromMessage } from '@whiskeysockets/baileys';
 
-const _fmt = (msg) => `╭─❏ 「 GROUP STATUS 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const _fmt = (msg) => `${legacyCard(`GROUP STATUS`, `\${msg}`)}`;
 
 function _cleanCaption(cap, bodyStr) {
   const c = (cap || '').trim();
@@ -88,7 +90,7 @@ export default {
 
       if (typeof client.sendGroupStatus !== 'function') {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-        return client.sendMessage(m.chat, { text: _fmt('Baileys is too old for group status.\n│ Update Baileys to 1.8.0 or newer, then try again.') });
+        return client.sendMessage(m.chat, { text: _fmt('Baileys is too old for group status.\nUpdate Baileys to 1.8.0 or newer, then try again.') });
       }
 
       const bodyStr = (m.body || '').trim();
@@ -165,7 +167,7 @@ export default {
         if (!sourceMsg && !inlineText) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
           return client.sendMessage(m.chat, {
-            text: _fmt('Reply to media or provide text.\n│ Example:\n│ ' + prefix + 'gstatus all Hello groups!\n│ Reply to image + ' + prefix + 'gstatus all Caption')
+            text: _fmt('Reply to media or provide text.\nExample:\n' + prefix + 'gstatus all Hello groups!\nReply to image + ' + prefix + 'gstatus all Caption')
           });
         }
 
@@ -202,12 +204,15 @@ export default {
         }
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        let report = `╭─❏ 「 GSTATUS REPORT 」\n│\n│ ✅ Success: ${results.success.length}/${groupJids.length}\n│ ❌ Failed: ${results.failed.length}/${groupJids.length}`;
+        let report = `${legacyCard(`GSTATUS REPORT`, `
+✅ Success: \${results.success.length}/\${groupJids.length}
+❌ Failed: \${results.failed.length}/\${groupJids.length}`)}`;
         if (results.failed.length) {
-          report += '\n│\n│ 📋 Failed:';
-          for (const f of results.failed) report += `\n│  • ${f.name}: ${f.error}`;
+          report += '\n\n📋 Failed:';
+          for (const f of results.failed) report += `
+ • ${f.name}: ${f.error}`;
         }
-        report += '\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗';
+        report += '';
         return client.sendMessage(m.chat, { text: report });
       }
 
@@ -222,7 +227,12 @@ export default {
         if (!afterCmd) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
           return client.sendMessage(m.chat, {
-            text: `╭─❏ 「 GROUP STATUS 」\n│ Reply to media and provide a group link or JID.\n│ Example:\n│ ${prefix}gstatus https://chat.whatsapp.com/xxxxx\n│ ${prefix}gstatus 120363@g.us\n│ ${prefix}gstatus 3 120363@g.us <text/link> — post 3 times\n│ ${prefix}gstatus all Caption — send to ALL groups\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+            text: `${legacyCard(`GROUP STATUS`, `Reply to media and provide a group link or JID.
+Example:
+\${prefix}gstatus https://chat.whatsapp.com/xxxxx
+\${prefix}gstatus 120363@g.us
+\${prefix}gstatus 3 120363@g.us <text/link> — post 3 times
+\${prefix}gstatus all Caption — send to ALL groups`)}`
           });
         }
         const p = parts;
@@ -245,13 +255,13 @@ export default {
             if (!targetGroupJid) throw new Error('no id');
           } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return client.sendMessage(m.chat, { text: `╭─❏ 「 GROUP STATUS 」\n│ Invalid or expired group link.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` });
+            return client.sendMessage(m.chat, { text: `${legacyCard(`GROUP STATUS`, `Invalid or expired group link.`)}` });
           }
         } else if (input.includes('@g.us')) {
           targetGroupJid = input.trim();
         } else {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-          return client.sendMessage(m.chat, { text: `╭─❏ 「 GROUP STATUS 」\n│ Invalid group link or JID.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` });
+          return client.sendMessage(m.chat, { text: `${legacyCard(`GROUP STATUS`, `Invalid group link or JID.`)}` });
         }
         inlineText = rest || null;
       }

@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 
 export default {
   name: 'ttimg',
@@ -12,7 +14,7 @@ export default {
 
     if (!text || !/tiktok\.com/i.test(text)) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('TIKTOK IMAGES', 'Give me a TikTok photo/slideshow link.\n│ Example: .ttimg https://vt.tiktok.com/xxxx/'));
+      return sendInteractive(client, m, box('TIKTOK IMAGES', 'Give me a TikTok photo/slideshow link.\nExample: .ttimg https://vt.tiktok.com/xxxx/'));
     }
 
     try {
@@ -33,7 +35,8 @@ export default {
       for (let i = 0; i < images.length; i++) {
         await client.sendMessage(m.chat, {
           image: { url: images[i] },
-          caption: i === 0 ? box('TIKTOK IMAGES', `Total photos: ${images.length}\n│ Author: @${data.data.author?.unique_id || 'unknown'}`) : undefined
+          caption: i === 0 ? box('TIKTOK IMAGES', `Total photos: ${images.length}
+Author: @${data.data.author?.unique_id || 'unknown'}`) : undefined
         });
         if (i < images.length - 1) await new Promise(r => setTimeout(r, 1000));
       }

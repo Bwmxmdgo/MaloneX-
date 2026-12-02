@@ -1,6 +1,8 @@
 import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'checkid',
     aliases: ['cekid', 'getid', 'id', 'idch', 'getjid', 'jid', 'groupjid', 'gcid', 'gjid'],
@@ -18,7 +20,7 @@ export default {
                     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
                     const groupId = m.chat;
                     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                    const bodyText = `╭─❏ 「 GROUP JID」\n│ *Group ID:* \`${groupId}\`\n╰───────────────`;
+                    const bodyText = `${legacyCard(`GROUP JID`, `*Group ID:* \\\`\${groupId}\\\``)}`;
                     try {
                         const msg = generateWAMessageFromContent(
                             m.chat,
@@ -44,12 +46,15 @@ export default {
                         );
                         await client.relayMessage(m.chat, msg.message, { messageId: msg.key.id });
                     } catch {
-                        await sendInteractive(client, m, bodyText + `\n\nCopy this ID: \`${groupId}\``);
+                        await sendInteractive(client, m, bodyText + `
+
+Copy this ID: \`${groupId}\``);
                     }
                     return;
                 }
                 await client.sendMessage(m.chat, { react: { text: '', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ Where\`s the link?\n│ Example: ` + prefix + "checkid https://chat.whatsapp.com/xxxxx\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗");
+                return sendInteractive(client, m, `${legacyCard(`ERROR`, `Where\\\`s the link?
+Example: `)}` + prefix + "checkid https://chat.whatsapp.com/xxxxx\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*");
             }
 
             await client.sendMessage(m.chat, { react: { text: `⌛`, key: m.reactKey } });
@@ -59,7 +64,7 @@ export default {
                 url = new URL(link);
             } catch {
                 await client.sendMessage(m.chat, { react: { text: ``, key: m.reactKey } });
-                return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ That\`s not a valid URL.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`ERROR`, `That\\\`s not a valid URL.`)}`);
             }
 
             let id = '';
@@ -77,12 +82,12 @@ export default {
                 type = 'Channel';
             } else {
                 await client.sendMessage(m.chat, { react: { text: '', key: m.reactKey } });
-                return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」\n│ That\`s not a WhatsApp group or channel link.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`ERROR`, `That\\\`s not a WhatsApp group or channel link.`)}`);
             }
 
             await client.sendMessage(m.chat, { react: { text: ``, key: m.reactKey } });
 
-            const bodyText = "╭─❏ 「 " + type + ` JID」\n│ *Link:* ` + link + "\n│ *" + type + " ID:* \`" + id + "\`\n╰───────────────";
+            const bodyText = legacyCard(String(type).toUpperCase() + ' JID', `*Link:* ${link}\n*${type} ID:* \`${id}\``);
             try {
                 const msg = generateWAMessageFromContent(
                     m.chat,
@@ -115,7 +120,7 @@ export default {
         } catch (error) {
             console.error(`CheckID error:`, error);
             await client.sendMessage(m.chat, { react: { text: ``, key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 Cʀᴀsʜᴇᴅ」\n│ Error: ` + error.message + "\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗");
+            await sendInteractive(client, m, `${legacyCard(`CRAsHED`, `Error: `)}` + error.message + '');
         }
     }
 };

@@ -1,6 +1,8 @@
 import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'npmdl',
     aliases: ['npmdownload', 'npminstall'],
@@ -13,8 +15,7 @@ export default {
             let query = (text || '').trim();
             if (!query) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Provide a package name.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`ERROR`, `Provide a package name.`)}`);
             }
 
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -26,8 +27,7 @@ export default {
                 const list = searchData?.objects || [];
                 if (!Array.isArray(list) || list.length === 0) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                    return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ No packages found in scope *${query}*\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                    return sendInteractive(client, m, `${legacyCard(`ERROR`, `No packages found in scope *\${query}*`)}`);
                 }
                 
                 query = list[0]?.name || list[0]?.package?.name || query;
@@ -53,15 +53,14 @@ export default {
                 document: Buffer.from(fileBuffer),
                 fileName: fileName,
                 mimetype: 'application/gzip',
-                caption: `╭─❏ 「 NPM」
-│ ${query} v${latest}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                caption: `${legacyCard(`NPM`, `\${query} v\${latest}`)}`
             });
 
         } catch (error) {
             console.error('NPM download error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Download failed.\n│ Error: ${error.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `Download failed.
+Error: \${error.message}`)}`);
         }
     }
 };

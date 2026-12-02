@@ -1,6 +1,8 @@
 import { getGroupSettings, addWarn, resetWarn, getWarnLimit, banUser } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
+import { legacyCard } from '../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
@@ -12,7 +14,7 @@ const _pNum = (p) => {
     return _num(p.lid || base);
 };
 
-const fmt = (msg) => `╭─❏ 「 ANTISPAM 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const fmt = (msg) => `${legacyCard(`ANTISPAM`, `\${msg}`)}`;
 
 // Flood: too many messages in a short window (not aggressive)
 const FLOOD_THRESHOLD = 8;
@@ -144,7 +146,9 @@ export default async (client, m) => {
         if (kickMode && isBotAdmin) {
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
             return client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${sNum} removed & banned!\n│ Reason: ${reason}\n│ Bot access revoked.`),
+                text: fmt(`🚨 @${sNum} removed & banned!
+Reason: ${reason}
+Bot access revoked.`),
                 mentions: [sender]
             });
         }
@@ -161,13 +165,20 @@ export default async (client, m) => {
             try { await resetWarn(m.chat, sNum); } catch {}
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
             return client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${sNum} KICKED!\n│ Reason: ${reason}\n│ Warns: ${warnCount}/${MAX_WARNS}\n│ Banned from bot.`),
+                text: fmt(`🚨 @${sNum} KICKED!
+Reason: ${reason}
+Warns: ${warnCount}/${MAX_WARNS}
+Banned from bot.`),
                 mentions: [sender]
             });
         }
 
         return client.sendMessage(m.chat, {
-            text: fmt(`⚠️ @${sNum}, stop spamming!\n│ Reason: ${reason}\n│ Warns: ${warnCount}/${MAX_WARNS}\n│ Banned from using the bot.\n│ Further violations will result in removal.`),
+            text: fmt(`⚠️ @${sNum}, stop spamming!
+Reason: ${reason}
+Warns: ${warnCount}/${MAX_WARNS}
+Banned from using the bot.
+Further violations will result in removal.`),
             mentions: [sender]
         });
     } catch (e) {

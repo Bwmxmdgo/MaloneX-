@@ -349,7 +349,14 @@ import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
           const totalMsg = gcUsers.reduce((s, u) => s + u.count, 0);
           const activeUsers = gcUsers.length;
 
-          const caption = `*[ 📊 MALONEX DAILY REPORT ]*\n\nGroup: ${groupName}\nMembers: ${members}\nTotal Messages: ${totalMsg.toLocaleString('en-US')}\nActive Users: ${activeUsers}\n\nPowered by MaloneX Auto Report`;
+          const caption = `*[ 📊 MALONEX DAILY REPORT ]*
+
+Group: ${groupName}
+Members: ${members}
+Total Messages: ${totalMsg.toLocaleString('en-US')}
+Active Users: ${activeUsers}
+
+Powered by MaloneX Auto Report`;
 
           let topYappers;
           let activityData;

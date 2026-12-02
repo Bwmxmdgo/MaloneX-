@@ -1,6 +1,8 @@
 import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const MIME_MAP = {
     'audio/mpeg': { type: 'audio', ext: 'mp3', mimetype: 'audio/mpeg' },
     'audio/mp4': { type: 'audio', ext: 'm4a', mimetype: 'audio/mp4' },
@@ -97,7 +99,9 @@ export default {
 
         if (!raw) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 FETCH」\n│ You forgot the URL, genius.\n│ Usage: ${prefix}fetch https://example.com\n│ Or reply to a message containing a URL.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`FETCH`, `You forgot the URL, genius.
+Usage: \${prefix}fetch https://example.com
+Or reply to a message containing a URL.`)}`);
         }
 
         const urlMatch = raw.match(/https?:\/\/[^\s]+/i) || raw.match(/[^\s]+\.[a-z]{2,}/i);
@@ -165,13 +169,16 @@ export default {
                     video: buffer,
                     mimetype: mimeInfo.mimetype,
                     fileName,
-                    caption: `╭─❏ 「 FETCH RESULT」\n│ URL: ${targetUrl}\n│ Size: ${(buffer.length / 1024 / 1024).toFixed(2)} MB\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+Size: \${(buffer.length / 1024 / 1024).toFixed(2)} MB`)}`
                 });
 
             } else if (mimeInfo?.type === 'image') {
                 await client.sendMessage(m.chat, {
                     image: buffer,
-                    caption: `╭─❏ 「 FETCH RESULT」\n│ URL: ${targetUrl}\n│ Type: ${contentType.split(';')[0]}\n│ Size: ${(buffer.length / 1024).toFixed(2)} KB\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+Type: \${contentType.split(';')[0]}
+Size: \${(buffer.length / 1024).toFixed(2)} KB`)}`
                 });
 
             } else if (mimeInfo?.type === 'document') {
@@ -179,7 +186,9 @@ export default {
                     document: buffer,
                     mimetype: mimeInfo.mimetype,
                     fileName,
-                    caption: `╭─❏ 「 FETCH RESULT」\n│ URL: ${targetUrl}\n│ Type: ${contentType.split(';')[0]}\n│ Size: ${(buffer.length / 1024).toFixed(2)} KB\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+Type: \${contentType.split(';')[0]}
+Size: \${(buffer.length / 1024).toFixed(2)} KB`)}`
                 });
 
             } else if (mimeInfo?.type === 'json') {
@@ -190,10 +199,14 @@ export default {
                         document: Buffer.from(pretty),
                         mimetype: 'application/json',
                         fileName: `fetch_${Date.now()}.json`,
-                        caption: `╭─❏ 「 FETCH RESULT」\n│ URL: ${targetUrl}\n│ Type: JSON (too large for text)\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                        caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+Type: JSON (too large for text)`)}`
                     });
                 } else {
-                    await sendInteractive(client, m, `╭─❏ 「 FETCH RESULT」\n│ URL: ${targetUrl}\n│ Type: JSON\n│ \n${pretty}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                    await sendInteractive(client, m, `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+Type: JSON
+
+\${pretty}`)}`);
                 }
 
             } else if (mimeInfo?.type === 'html') {
@@ -201,7 +214,11 @@ export default {
                 const titleMatch = html.match(/<title[^>]*>(.*?)<\/title>/i);
                 const title = titleMatch ? titleMatch[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim() : 'No title';
                 const plain = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 300);
-                await sendInteractive(client, m, `╭─❏ 「 FETCH RESULT」\n│ URL: ${targetUrl}\n│ Status: ${response.status}\n│ Type: HTML\n│ Title: ${title}\n│ Preview: ${plain}...\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                await sendInteractive(client, m, `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+Status: \${response.status}
+Type: HTML
+Title: \${title}
+Preview: \${plain}...`)}`);
 
             } else if (mimeInfo?.type === 'text') {
                 const text = buffer.toString();
@@ -210,10 +227,14 @@ export default {
                         document: Buffer.from(text),
                         mimetype: 'text/plain',
                         fileName: `fetch_${Date.now()}.txt`,
-                        caption: `╭─❏ 「 FETCH RESULT」\n│ URL: ${targetUrl}\n│ Type: Plain text (too large, sent as file)\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                        caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+Type: Plain text (too large, sent as file)`)}`
                     });
                 } else {
-                    await sendInteractive(client, m, `╭─❏ 「 FETCH RESULT」\n│ URL: ${targetUrl}\n│ Type: Plain Text\n│ \n${text}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                    await sendInteractive(client, m, `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+Type: Plain Text
+
+\${text}`)}`);
                 }
 
             } else {
@@ -222,7 +243,9 @@ export default {
                     document: buffer,
                     mimetype: contentType.split(';')[0].trim() || 'application/octet-stream',
                     fileName: `fetch_${Date.now()}.${ext}`,
-                    caption: `╭─❏ 「 FETCH RESULT」\n│ URL: ${targetUrl}\n│ Type: ${contentType.split(';')[0]}\n│ Size: ${(buffer.length / 1024).toFixed(2)} KB\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+Type: \${contentType.split(';')[0]}
+Size: \${(buffer.length / 1024).toFixed(2)} KB`)}`
                 });
             }
 
@@ -235,7 +258,7 @@ export default {
             if (error.name === 'FetchError' && error.type === 'request-timeout') errorMessage = 'Request timed out after 30 seconds.';
             else if (error.code === 'ENOTFOUND') errorMessage = 'Could not resolve the URL. That domain doesn\'t exist.';
             else if (error.code === 'ECONNREFUSED') errorMessage = 'Connection refused. Server is probably dead.';
-            await sendInteractive(client, m, `╭─❏ 「 FETCH FAILED」\n│ ${errorMessage}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`FETCH FAILED`, `\${errorMessage}`)}`);
         }
     }
 };

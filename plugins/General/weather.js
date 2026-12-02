@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'weather',
     aliases: ['wthr', 'forecast', 'temp'],
@@ -10,9 +12,9 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         const city = (text || '').trim();
         if (!city) {
-            return sendInteractive(client, m, `╭─❏ 「 Wᴇᴀᴛʜᴇʀ」
-│
-│ Give me a city name, genius.\n│ Usage: .weather Nairobi\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`WEATHER`, `
+Give me a city name, genius.
+Usage: .weather Nairobi`)}`);
         }
         try {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -29,14 +31,17 @@ export default {
             const wind = w.windspeedKmph || '?';
             const visibility = w.visibility || '?';
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Wᴇᴀᴛʜᴇʀ」
-│
-│ 📍 ${areaName}, ${country}\n│ ☁️ ${desc}\n│ 🌡️ Temp: ${tempC}°C (Feels ${feelsC}°C)\n│ 💧 Humidity: ${humidity}%\n│ 💨 Wind: ${wind} km/h\n│ 👁️ Visibility: ${visibility} km\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`WEATHER`, `
+📍 \${areaName}, \${country}
+☁️ \${desc}
+🌡️ Temp: \${tempC}°C (Feels \${feelsC}°C)
+💧 Humidity: \${humidity}%
+💨 Wind: \${wind} km/h
+👁️ Visibility: \${visibility} km`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Wᴇᴀᴛʜᴇʀ」
-│
-│ Weather API is throwing a tantrum. Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`WEATHER`, `
+Weather API is throwing a tantrum. Try again.`)}`);
         }
     }
 };

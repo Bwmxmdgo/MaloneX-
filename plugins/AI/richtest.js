@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const IMG = 'https://upload.lntrl.dev/f/beypeyg.jpg';
 
 const buildSteps = () => [
@@ -180,11 +182,8 @@ export default {
         } catch (e) {
             console.log('[RICHTEST] rich response failed:', e?.message || e);
             await sendInteractive(client, m,
-                `╭─❏ 「 RICHTEST 」
-│ The rich response could not be sent on this WhatsApp version.
-│ Try again after updating WhatsApp.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                `${legacyCard(`RICHTEST`, `The rich response could not be sent on this WhatsApp version.
+Try again after updating WhatsApp.`)}`
             ).catch(() => {});
         }
     }

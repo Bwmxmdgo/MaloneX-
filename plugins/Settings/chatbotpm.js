@@ -4,6 +4,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
   name: 'chatbotpm',
   aliases: ['chatbot', 'autoreply'],
@@ -14,10 +16,9 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
       const fmt = (title, lines) => {
-        const body = (Array.isArray(lines) ? lines : [lines]).map(l => `│ ${l}`).join('\n');
-        return `╭─❏ 「 ${title}」
-│
-${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
+        return `${legacyCard(`\${title}`, `
+\${body}`)}`;
       };
 
       try {
@@ -42,8 +43,11 @@ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞�
         const isOn = settings.autoai === true || settings.autoai === 'true';
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 CHATBOTPM」
-│ Status: ${settings.chatbotpm ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}chatbotpm on\n│ ${prefix}chatbotpm off\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+          await sendInteractive(client, m, `${legacyCard(`CHATBOTPM`, `Status: \${settings.chatbotpm ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}chatbotpm on
+\${prefix}chatbotpm off`)}`);
 
       } catch {
         client.sendMessage(m.chat, { text: fmt('AUTO AI', 'something broke. try again.') });

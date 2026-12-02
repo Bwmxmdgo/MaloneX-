@@ -1,7 +1,9 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveYoutubeVideo, resolveYoutubeAudio, extractYtId, dlFetchJson, pickDownload, mediaBuffer, verifyLink } from '../../lib/downloaderChain.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function faaAio(url) {
@@ -31,7 +33,7 @@ export default {
 
     if (!text || !/^https?:\/\//i.test(text.trim())) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('ALL IN ONE', 'Give me any media link (TikTok, IG, FB, X, YouTube...).\n│ Example: .aio https://vt.tiktok.com/xxxx/'));
+      return sendInteractive(client, m, box('ALL IN ONE', 'Give me any media link (TikTok, IG, FB, X, YouTube...).\nExample: .aio https://vt.tiktok.com/xxxx/'));
     }
 
     try {

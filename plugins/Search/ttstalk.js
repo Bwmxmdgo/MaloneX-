@@ -1,10 +1,12 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { nexrayGet } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `╭─❏ 「 TIKTOK PROFILE」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const fmt = (msg) => `${legacyCard(`TIKTOK PROFILE`, `\${msg}`)}`;
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, fmt(`Example: ${prefix}ttstalk username`));
@@ -15,15 +17,15 @@ export default async (context) => {
     if (!d) throw new Error('profile not found');
     const lines = [
       `👤 Name: ${d.name || d.title || '-'}`,
-      `│ @${d.username || username}`,
-      `│ Bio: ${(d.bio || d.description || '-').slice(0, 200)}`,
-      `│ Verified: ${d.verified ? 'Yes' : 'No'}`,
-      `│ Followers: ${d.stats?.followers ?? '-'}`,
-      `│ Following: ${d.stats?.following ?? '-'}`,
-      `│ Likes: ${d.stats?.likes ?? '-'}`,
-      `│ Videos: ${d.stats?.videos ?? '-'}`,
-      `│ Region: ${d.region || '-'}`,
-      `│ Link: ${d.link || `https://www.tiktok.com/@${username}`}`
+      `@${d.username || username}`,
+      `Bio: ${(d.bio || d.description || '-').slice(0, 200)}`,
+      `Verified: ${d.verified ? 'Yes' : 'No'}`,
+      `Followers: ${d.stats?.followers ?? '-'}`,
+      `Following: ${d.stats?.following ?? '-'}`,
+      `Likes: ${d.stats?.likes ?? '-'}`,
+      `Videos: ${d.stats?.videos ?? '-'}`,
+      `Region: ${d.region || '-'}`,
+      `Link: ${d.link || `https://www.tiktok.com/@${username}`}`
     ].join('\n');
     const avatar = d.avatar || d.avatarUrl || d.thumbnail;
     if (avatar) {

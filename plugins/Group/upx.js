@@ -1,15 +1,16 @@
 import https from 'https';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const GH_OWNER = process.env.GITHUB_OWNER || 'brianmalone63';
 const GH_REPO  = 'MaloneX-';
 const GH_BRANCH = 'main';
 const GH_ASSET_DIR = 'assets/reactions';
 
 const BOX = (title, lines) => {
-    const body = (Array.isArray(lines) ? lines : [lines]).map(l => `│ ${l}`).join('\n');
-    return `╭─❏ 「 ${title}」
-│
-${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
+    return `${legacyCard(`\${title}`, `
+\${body}`)}`;
 };
 
 async function ghApiPut(token, path, body) {

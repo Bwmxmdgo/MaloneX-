@@ -3,6 +3,8 @@ import { getBannedUsers, unbanUser } from '../../database/config.js';
 import { resolvePhoneNumber } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, args, participants } = context;
@@ -20,19 +22,23 @@ export default async (context) => {
 
         if (!numberToUnban) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `│ Provide a valid number or quote a user, genius.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `Provide a valid number or quote a user, genius.
+━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`);
         }
 
         const bannedUsers = await getBannedUsers();
 
         if (!bannedUsers.includes(numberToUnban)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `│ This user wasn't even banned. What are you doing?\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `This user wasn't even banned. What are you doing?
+━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`);
         }
 
         await unbanUser(numberToUnban);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        await sendInteractive(client, m, `╭─❏ 「 UNBAN」
-│ ${numberToUnban} has been unbanned.\n│ They better not mess up again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`UNBAN`, `\${numberToUnban} has been unbanned.
+They better not mess up again.`)}`);
     });
 };

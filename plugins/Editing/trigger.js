@@ -1,12 +1,13 @@
 import { Sticker, createSticker, StickerTypes } from 'wa-sticker-formatter';let canvacord = null; try { canvacord = (await import("canvacord")).default ?? (await import("canvacord")); } catch {}
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
         const { client, m, Tag, botname } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-let cap = `╭─❏ 「 TRIGGER」
-│ Converted By ${botname}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+let cap = `${legacyCard(`TRIGGER`, `Converted By \${botname}`)}`;
 
 try {
 
@@ -43,8 +44,8 @@ try {
 } catch (e) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
 
-sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Something went wrong.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`)
+sendInteractive(client, m, `${legacyCard(`ERROR`, `Something went wrong.
+Try again later.`)}`)
 
 }
     }

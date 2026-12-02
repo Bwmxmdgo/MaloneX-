@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { searchImages } from '../../lib/googleImages.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'image',
     aliases: ['img', 'pic', 'searchimage'],
@@ -12,7 +14,8 @@ export default {
         const query = m.body.replace(new RegExp(`^${prefix}(image|img|pic|searchimage)\\s*`, 'i'), '').trim();
         if (!query) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 IMAGE 」\n│ Give me something to search!\n│ Example: ${prefix}img cats\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`IMAGE`, `Give me something to search!
+Example: \${prefix}img cats`)}`);
         }
 
         try {
@@ -25,7 +28,7 @@ export default {
                 try {
                     await client.sendMessage(m.chat, {
                         image: { url: item.image },
-                        caption: `╭─❏ 「 IMAGE ${i + 1}/${items.length}」\n│ ${(item.title || query).slice(0, 80)}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                        caption: `${legacyCard(`IMAGE \${i + 1}/\${items.length}`, `\${(item.title || query).slice(0, 80)}`)}`
                     });
                     if (i < items.length - 1) await new Promise(r => setTimeout(r, 1200));
                 } catch (imgErr) {
@@ -35,7 +38,7 @@ export default {
         } catch (error) {
             console.error('Image search error:', error.message);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 IMAGE 」\n│ Image search failed. Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`IMAGE`, `Image search failed. Try again later.`)}`);
         }
     }
 };

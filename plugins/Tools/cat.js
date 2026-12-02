@@ -1,5 +1,7 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
   const TEXT_EXT = new Set([
       'js','ts','mjs','cjs','jsx','tsx','py','rb','php','java','c','cpp','cs','go','rs','swift',
       'kt','kts','sh','bash','zsh','fish','ps1','bat','cmd','lua','r','scala','pl','pm','hs',
@@ -27,7 +29,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
       return false;
   }
 
-  const fmtErr = (msg) => `╭─❏ 「 CAT」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const fmtErr = (msg) => `${legacyCard(`CAT`, `\${msg}`)}`;
 
   export default {
       name: 'cat',
@@ -82,9 +84,12 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
           const text = buf.toString('utf8');
           const MAX  = 3800;
-          const out  = text.length > MAX ? text.slice(0, MAX) + `\n\n... [${text.length - MAX} more chars truncated]` : text;
+          const out  = text.length > MAX ? text.slice(0, MAX) + `
+
+... [${text.length - MAX} more chars truncated]` : text;
           const ext  = fileName.split('.').pop()?.toLowerCase() || 'txt';
-          const hdr  = `📄 *${fileName || 'file'} (${(buf.length / 1024).toFixed(1)} KB)*\n`;
+          const hdr  = `📄 *${fileName || 'file'} (${(buf.length / 1024).toFixed(1)} KB)*
+`;
 
           client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
           await client.sendMessage(m.chat, { text: hdr + '```' + ext + '\n' + out + '\n```' });

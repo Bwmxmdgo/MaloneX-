@@ -1,7 +1,9 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { dlDownload } from '../../lib/downloaderChain.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 
 export default {
   name: 'videy',
@@ -15,7 +17,7 @@ export default {
     const id = idMatch ? idMatch[1] : (/^[A-Za-z0-9]{5,}$/.test(String(text || '').trim()) ? text.trim() : null);
     if (!id) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('VIDEY', 'Give me a Videy link.\n│ Example: .videy https://videy.co/v?id=4F2uO7k21'));
+      return sendInteractive(client, m, box('VIDEY', 'Give me a Videy link.\nExample: .videy https://videy.co/v?id=4F2uO7k21'));
     }
 
     try {

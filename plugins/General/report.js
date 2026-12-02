@@ -2,6 +2,8 @@ import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 function cleanPhone(input) {
     if (!input) return '';
     let s = String(input).trim();
@@ -12,10 +14,9 @@ function cleanPhone(input) {
 }
 
 const box = (lines) => {
-    const body = (Array.isArray(lines) ? lines : [lines]).map(l => `│ ${l}`).join('\n');
-    return `╭─❏ 「 Rᴇᴘᴏʀᴛ」
-│
-${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
+    return `${legacyCard(`REPORT`, `
+\${body}`)}`;
 };
 
 async function sendResult(client, m, lines, reportId) {

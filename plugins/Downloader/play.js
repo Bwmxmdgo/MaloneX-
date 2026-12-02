@@ -2,6 +2,8 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveYoutubeAudio, mediaBuffer } from '../../lib/downloaderChain.js';
 import { sendAudioSafe } from '../../lib/sendAudioSafe.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
   name: 'play',
   aliases: ['ply', 'playy', 'pl'],
@@ -9,20 +11,20 @@ export default {
   run: async (context) => {
     const { client, m, text } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-    const fmt = (msg) => `╭─❏ 「 PLAY」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const fmt = (msg) => `${legacyCard(`PLAY`, `\${msg}`)}`;
 
     try {
       const query = (text || '').trim();
       if (!query) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, fmt('Give a song name OR a YouTube link.\n│ Example: .play harlem shake\n│ Example: .play https://youtu.be/xxxx'));
+        return sendInteractive(client, m, fmt('Give a song name OR a YouTube link.\nExample: .play harlem shake\nExample: .play https://youtu.be/xxxx'));
       }
 
       const media = await resolveYoutubeAudio(query);
       const buf = await mediaBuffer(media);
       const title = (media.title || query || 'audio').slice(0, 80);
       const meta = [media.channel, media.duration].filter(Boolean).join(' · ');
-      const caption = `╭─❏ 「 PLAY」\n│ 🎵 ${title}${meta ? `\n│ ${meta}` : ''}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+      const caption = `${legacyCard(`PLAY`, `🎵 \${title}\${meta ? \`\\n│ \${meta}\` : ''}`)}`;
 
       await sendAudioSafe(client, m.chat, buf, {
         title,

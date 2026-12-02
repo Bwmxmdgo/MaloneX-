@@ -1,7 +1,9 @@
 import googleTTS from 'google-tts-api';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (msg) => `╭─❏ 「 TTS」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`TTS`, `\${msg}`)}`;
 
 const LANG_MAP = {
     en: 'en', english: 'en',
@@ -32,7 +34,9 @@ export default {
 
         if (!rawText) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, fmt(`No text provided!\nUsage: *${prefix}tts <text>*\nWith language: *${prefix}tts lang:sw Habari*`));
+            return sendInteractive(client, m, fmt(`No text provided!
+Usage: *${prefix}tts <text>*
+With language: *${prefix}tts lang:sw Habari*`));
         }
 
         let lang = 'en';

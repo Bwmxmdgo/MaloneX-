@@ -1,5 +1,7 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const ALLOWED = /^[0-9+\-*/.()%^ ]+$/;
 
 export default {
@@ -11,26 +13,23 @@ export default {
         const expr = (text || '').trim();
         if (!expr) {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Cᴀʟᴄᴜʟᴀᴛᴏʀ」
-│
-│ Give me an expression. Usage: .calc 2+2\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`CALCULATOR`, `
+Give me an expression. Usage: .calc 2+2`)}`);
         }
         if (!ALLOWED.test(expr)) {
-            return sendInteractive(client, m, `╭─❏ 「 Cᴀʟᴄᴜʟᴀᴛᴏʀ」
-│
-│ Only numbers and operators please. No tricks.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`CALCULATOR`, `
+Only numbers and operators please. No tricks.`)}`);
         }
         try {
             const result = Function('"use strict"; return (' + expr + ')')();
             if (result === undefined || result === null || !isFinite(result)) throw new Error('invalid result');
-            return sendInteractive(client, m, `╭─❏ 「 Cᴀʟᴄᴜʟᴀᴛᴏʀ」
-│
-│ 🔢 ${expr}\n│ = ${result}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`CALCULATOR`, `
+🔢 \${expr}
+= \${result}`)}`);
         } catch (e) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 Cᴀʟᴄᴜʟᴀᴛᴏʀ」
-│
-│ That expression is broken. Fix your math.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`CALCULATOR`, `
+That expression is broken. Fix your math.`)}`);
         }
     }
 };

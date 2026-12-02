@@ -1,6 +1,8 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const toBlockJid = (jid) => {
     if (!jid) return null;
     const user = jid.split('@')[0].split(':')[0].replace(/\D/g, '');
@@ -29,8 +31,8 @@ export default async (context) => {
 
         if (!m.quoted && (!m.mentionedJid || m.mentionedJid.length === 0) && !text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 UNBLOCK 」
-│ \n│ Tag or reply to a user to unblock.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`UNBLOCK`, `
+Tag or reply to a user to unblock.`)}`);
         }
 
         const rawJid = m.mentionedJid?.[0] || m.quoted?.sender || text;
@@ -39,8 +41,8 @@ export default async (context) => {
 
         if (!users) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 UNBLOCK 」
-│ \n│ Couldn't resolve that user's JID. 😤\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`UNBLOCK`, `
+Couldn't resolve that user's JID. 😤`)}`);
         }
 
         const parts = users.split('@')[0];
@@ -48,12 +50,12 @@ export default async (context) => {
         try {
             await client.updateBlockStatus(users, 'unblock');
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 UNBLOCKED」
-│ ${parts} is unblocked. Don't make\n│ me regret this.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`UNBLOCKED`, `\${parts} is unblocked. Don't make
+me regret this.`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            await sendInteractive(client, m, `╭─❏ 「 UNBLOCK 」
-│ \n│ Failed to unblock ${parts}. 😒\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`UNBLOCK`, `
+Failed to unblock \${parts}. 😒`)}`);
         }
     });
 };

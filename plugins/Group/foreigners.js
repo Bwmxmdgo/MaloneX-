@@ -2,6 +2,8 @@ import middleware from '../../utils/botUtil/middleware.js';
 import { resolveTargetJid } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await middleware(context, async () => {
         const { client, m, args, participants, mycode } = context;
@@ -24,26 +26,24 @@ export default async (context) => {
         if (!args || !args[0]) {
             if (foreignList.length === 0) {
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                return sendInteractive(client, m, `╭─❏ 「 FOREIGNERS」\n│ No foreigners detected. Group is clean, for now.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`FOREIGNERS`, `No foreigners detected. Group is clean, for now.`)}`);
             }
-            let txt = `╭─❏ 「 FOREIGNERS」
-│ Country code not matching: ${mycode}\n│ Found ${foreignList.length} unwanted guests:\n│ \n`;
-            for (const jid of foreignList) txt += `╭─❏ 「 FOREIGNERS 」
-│ @${jid.split('@')[0]}\n`;
-            txt += `╭─❏ 「 FOREIGNERS 」
-│ \n│ Send .foreigners -x to yeet them all\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            let txt = `${legacyCard(`FOREIGNERS`, `Country code not matching: \${mycode}
+Found \${foreignList.length} unwanted guests:
+`)}`;
+            for (const jid of foreignList) txt += `${legacyCard(`FOREIGNERS`, `@\${jid.split('@')[0]}`)}`;
+            txt += `${legacyCard(`FOREIGNERS`, `
+Send .foreigners -x to yeet them all`)}`;
             await client.sendMessage(m.chat, { text: txt, mentions: foreignList }, { quoted: m });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         } else if (args[0] === '-x') {
             await client.sendMessage(m.chat, {
-                text: `╭─❏ 「 PURGE MODE」
-│ Removing ${foreignList.length} members.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                text: `${legacyCard(`PURGE MODE`, `Removing \${foreignList.length} members.`)}`
             }, { quoted: m });
             setTimeout(async () => {
                 await client.groupParticipantsUpdate(m.chat, foreignList, 'remove');
                 setTimeout(() => {
-                    sendInteractive(client, m, `╭─❏ 「 FOREIGNERS 」
-│ All foreigners removed. Group cleansed.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                    sendInteractive(client, m, `${legacyCard(`FOREIGNERS`, `All foreigners removed. Group cleansed.`)}`);
                 }, 1000);
             }, 1000);
         }

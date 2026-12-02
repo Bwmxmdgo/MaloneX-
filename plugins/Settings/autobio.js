@@ -4,14 +4,15 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   await ownerMiddleware(context, async () => {
     const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const formatStylishReply = (title, message) => {
-      return `╭─❏ 「 ${title}」
-│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+      return `${legacyCard(`\${title}`, `\${message}`)}`;
     };
 
     try {
@@ -28,7 +29,9 @@ export default async (context) => {
 
           return await client.sendMessage(
             m.chat,
-            { text: formatStylishReply("AUTOBIO", `Autobio is already ${value.toUpperCase()}.\n│ \n│ 📌 Usage: ${prefix}autobio on | ${prefix}autobio off`) },
+            { text: formatStylishReply("AUTOBIO", `Autobio is already ${value.toUpperCase()}.
+
+📌 Usage: ${prefix}autobio on | ${prefix}autobio off`) },
             { ad: true }
           );
         }
@@ -37,14 +40,19 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         return await client.sendMessage(
           m.chat,
-          { text: formatStylishReply("AUTOBIO", `Autobio ${value.toUpperCase()} activated! ${action ? 'Profile status updates every 10 seconds.' : 'Status updates disabled.'}\n│ \n│ 📌 Usage: ${prefix}autobio on | ${prefix}autobio off`) },
+          { text: formatStylishReply("AUTOBIO", `Autobio ${value.toUpperCase()} activated! ${action ? 'Profile status updates every 10 seconds.' : 'Status updates disabled.'}
+
+📌 Usage: ${prefix}autobio on | ${prefix}autobio off`) },
           { ad: true }
         );
       }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 AUTOBIO」
-│ Status: ${settings.autobio ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}autobio on\n│ ${prefix}autobio off\n╰───────────────`);
+          await sendInteractive(client, m, `${legacyCard(`AUTOBIO`, `Status: \${settings.autobio ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}autobio on
+\${prefix}autobio off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

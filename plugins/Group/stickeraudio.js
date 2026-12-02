@@ -7,9 +7,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const box = (title, body) => {
-    const lines = String(body).split('\n').map(l => l.startsWith('│') ? l : `│ ${l}`).join('\n');
-    return `╭─❏ 「 ${title} 」\n${lines}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const lines = String(body).split('\n').map(l => l.startsWith('') ? l : `${l}`).join('\n');
+    return `${legacyCard(`\${title}`, `\${lines}`)}`;
 };
 
 const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';
@@ -140,7 +142,7 @@ export default {
 
         try {
             if (typeof client.waUploadToServer !== 'function' || typeof client.relayMessage !== 'function') {
-                return await fail('Audio stickers need a newer Baileys build.\n│ Update the bot and try again.');
+                return await fail('Audio stickers need a newer Baileys build.\nUpdate the bot and try again.');
             }
 
             const quotedCtx = context.quoted || m.quoted || null;
@@ -210,12 +212,12 @@ export default {
             const videoContent = videoMsg;
             if (!audioContent && !videoContent) {
                 log('no media found. mtype=', m.mtype, 'own keys=', own ? Object.keys(own).join(',') : 'none', 'quoted mtype=', quotedCtx?.mtype || 'none');
-                return await fail('Reply to an audio or video message first,\n│ or send one with .stickeraudio\n│ as the caption.');
+                return await fail('Reply to an audio or video message first,\nor send one with .stickeraudio\nas the caption.');
             }
 
             const rawAudio = await downloadBuffer(audioContent || videoContent, audioContent ? audioDlType : videoDlType, audioContent ? audioFallback : videoFallback).catch(() => null);
             if (!rawAudio || !rawAudio.length) {
-                return await fail("I couldn't download that audio.\n│ Try again or send it as a file.");
+                return await fail("I couldn't download that audio.\nTry again or send it as a file.");
             }
             const audioInput = Buffer.from(rawAudio);
             const opus = audioInput.subarray(0, 4).toString('ascii') === 'OggS'
@@ -242,7 +244,7 @@ export default {
                     imageInput = await readFile(fallbackPath);
                 } catch (e) {
                     log('fallback sticker image missing:', e?.message || e);
-                    return await fail('No sticker image found.\n│ Send an image with the command,\n│ or reply to one, and try again.');
+                    return await fail('No sticker image found.\nSend an image with the command,\nor reply to one, and try again.');
                 }
             }
 
@@ -365,10 +367,13 @@ export default {
             }
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return sendInteractive(client, m, box('STICKER AUDIO', `Audio sticker sent 🎵\n│ Sticker: ${webp.width}x${webp.height} webp\n│ Audio: ${(opus.buf.length / 1024).toFixed(1)} KB opus`));
+            return sendInteractive(client, m, box('STICKER AUDIO', `Audio sticker sent 🎵
+Sticker: ${webp.width}x${webp.height} webp
+Audio: ${(opus.buf.length / 1024).toFixed(1)} KB opus`));
         } catch (error) {
             log('failed:', error?.message || error);
-            return await fail(`Couldn't make the audio sticker.\n│ ${String(error?.message || error).slice(0, 80)}`);
+            return await fail(`Couldn't make the audio sticker.
+${String(error?.message || error).slice(0, 80)}`);
         }
     }
 };

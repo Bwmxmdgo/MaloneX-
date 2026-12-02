@@ -1,5 +1,7 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'dice',
     aliases: ['roll', 'rolldice', 'd6'],
@@ -12,9 +14,10 @@ export default {
         const total = rolls.reduce((a, b) => a + b, 0);
         const diceDisplay = rolls.map(r => ['⚀','⚁','⚂','⚃','⚄','⚅'][r-1]).join(' ');
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-        return sendInteractive(client, m, `╭─❏ 「 Dɪᴄᴇ Rᴏʟʟ」
-        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-│
-│ 🎲 ${diceDisplay}\n│ 🔢 Rolls: [${rolls.join(', ')}]\n│ ➕ Total: ${total}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`DICE ROLL`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+
+🎲 \${diceDisplay}
+🔢 Rolls: [\${rolls.join(', ')}]
+➕ Total: \${total}`)}`);
     }
 };

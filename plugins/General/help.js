@@ -2,6 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -16,8 +18,7 @@ export default {
         const effectivePrefix = prefix || '.';
 
         const fmt = (title, body) =>
-            `╭─❏ 「 ${title}」
-${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            `${legacyCard(`\${title}`, `\${body}`)}`;
 
         if (!args || args.length === 0) {
             const pluginsDir = path.join(__dirname, '..');
@@ -31,9 +32,12 @@ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞�
             }
             allCommands.sort();
 
-            const body = allCommands.map(cmd => `│ *${effectivePrefix}${cmd}*`).join('\n');
+            const body = allCommands.map(cmd => `*${effectivePrefix}${cmd}*`).join('\n');
             await client.sendMessage(m.chat, {
-                text: fmt('ALL COMMANDS', `│ Total: ${allCommands.length} commands\n│ Use *${effectivePrefix}help <command>* for full usage + description\n│ \n${body}`)
+                text: fmt('ALL COMMANDS', `Total: ${allCommands.length} commands
+Use *${effectivePrefix}help <command>* for full usage + description
+
+${body}`)
             });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
             return;
@@ -334,7 +338,10 @@ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞�
 
         if (helpData[cmdName]) {
             const info = helpData[cmdName];
-            const body = `│ 📌 *Command:* ${cmdName}\n│ 📖 *Usage:* ${info.usage}\n│ ℹ️ *Description:*\n│ ${info.desc}`;
+            const body = `📌 *Command:* ${cmdName}
+📖 *Usage:* ${info.usage}
+ℹ️ *Description:*
+${info.desc}`;
             await client.sendMessage(m.chat, { text: fmt(`HELP: ${cmdName.toUpperCase()}`, body) });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
             return;
@@ -347,7 +354,10 @@ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞�
             const files = fs.readdirSync(path.join(pluginsDir, cat)).filter(f => f.endsWith('.js'));
             if (files.includes(cmdName + '.js')) {
                 found = true;
-                const body = `│ 📌 *Command:* ${cmdName}\n│ 📁 *Category:* ${cat}\n│ 📖 *Usage:* ${effectivePrefix}${cmdName}\n│ ℹ️ No detailed help available for this command yet.`;
+                const body = `📌 *Command:* ${cmdName}
+📁 *Category:* ${cat}
+📖 *Usage:* ${effectivePrefix}${cmdName}
+ℹ️ No detailed help available for this command yet.`;
                 await client.sendMessage(m.chat, { text: fmt(`HELP: ${cmdName.toUpperCase()}`, body) });
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
                 return;
@@ -356,7 +366,8 @@ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞�
 
         if (!found) {
             await client.sendMessage(m.chat, {
-                text: fmt('HELP', `│ ❌ Command "*${cmdName}*" not found.\n│ Use *${effectivePrefix}help* to list all commands.`)
+                text: fmt('HELP', `❌ Command "*${cmdName}*" not found.
+Use *${effectivePrefix}help* to list all commands.`)
             });
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return;

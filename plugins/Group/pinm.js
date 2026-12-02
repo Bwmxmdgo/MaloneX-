@@ -2,6 +2,8 @@ import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 if (!global._toxicPinPending) global._toxicPinPending = new Map();
 
 const parseDuration = (input) => {
@@ -24,11 +26,13 @@ const durationLabel = (secs) => {
     return `${secs}s`;
 };
 
-const fmt = (msg) => `╭─❏ 「 PIN MESSAGE」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const fmt = (msg) => `${legacyCard(`PIN MESSAGE`, `\${msg}`)}`;
 
 async function sendPinButtons(client, m, prefix) {
     const p = prefix || '.';
-    const bodyText = fmt(`How long should it stay pinned?\n\n│ Use: ${p}pinm 24h / ${p}pinm 7d / ${p}pinm 30d`);
+    const bodyText = fmt(`How long should it stay pinned?
+
+Use: ${p}pinm 24h / ${p}pinm 7d / ${p}pinm 30d`);
     const _dev = await getDeviceMode();
     if (_dev === 'ios') {
         return sendInteractive(client, m, bodyText);
@@ -100,7 +104,8 @@ export default {
             await client.sendMessage(m.chat, { pin: messageKey, type: 1, time: pinTime });
             global._toxicPinPending.delete(m.chat);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            await sendInteractive(client, m, fmt(`📌 Message pinned!\nDuration: ${durationLabel(pinTime)}`));
+            await sendInteractive(client, m, fmt(`📌 Message pinned!
+Duration: ${durationLabel(pinTime)}`));
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, fmt(`❌ Failed to pin: ${error.message}`));

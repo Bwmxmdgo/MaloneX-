@@ -2,6 +2,8 @@ import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { createTempMail, checkTempInbox, formatInboxText, registerSessionCode, resolveSessionCode } from '../../lib/tempMail.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const handledTaps = new Set();
 let tapListenerRegistered = false;
 
@@ -45,10 +47,7 @@ const registerTapListener = (client) => {
                     const chat = msg.key.remoteJid;
                     const sessionId = resolveSessionCode(match[1]);
                     if (!sessionId) {
-                        await client.sendMessage(chat, { text: `╭─❏ 「 Eʀʀᴏʀ」
-│ That mail session expired. Create a new one with tempmail.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` });
+                        await client.sendMessage(chat, { text: `${legacyCard(`ERROR`, `That mail session expired. Create a new one with tempmail.`)}` });
                         continue;
                     }
                     try {
@@ -58,10 +57,7 @@ const registerTapListener = (client) => {
                         const errorMessage = error.message.includes('Invalid session')
                             ? 'That session ID is invalid. Create a new email with tempmail first.'
                             : 'Failed to check inbox. The email provider is not responding, try again in a bit.';
-                        await client.sendMessage(chat, { text: `╭─❏ 「 Eʀʀᴏʀ」
-│ ${errorMessage}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` });
+                        await client.sendMessage(chat, { text: `${legacyCard(`ERROR`, `\${errorMessage}`)}` });
                     }
                 } catch {}
             }
@@ -85,14 +81,12 @@ export default {
 
             await client.sendMessage(m.chat, { react: { text: '', key: m.reactKey } });
 
-            const bodyText = `╭─❏ 「 Tᴇᴍᴘ Mᴀɪʟ」
-│ TEMPORARY EMAIL CREATED!
-│ 
-│ YOUR EMAIL:
-│ ${email}
-│ 
-│ Tap Check Inbox below to view your mails
-╰───────────────`;
+            const bodyText = `${legacyCard(`TEMP MAIL`, `TEMPORARY EMAIL CREATED!
+
+YOUR EMAIL:
+\${email}
+
+Tap Check Inbox below to view your mails`)}`;
 
             try {
                 const msg = generateWAMessageFromContent(
@@ -100,7 +94,7 @@ export default {
                     {
                         interactiveMessage: {
                             body: { text: bodyText },
-                            footer: { text: '> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗' },
+                            footer: { text: '> 👑 *MaloneX*' },
                             header: { title: 'Temp Mail', subtitle: '', hasMediaAttachment: false },
                             nativeFlowMessage: {
                                 messageParamsJson: '{}',
@@ -128,28 +122,22 @@ export default {
                 );
                 await client.relayMessage(m.chat, msg.message, { messageId: msg.key.id });
             } catch {
-                await sendInteractive(client, m, `╭─❏ 「 Tᴇᴍᴘ Mᴀɪʟ」
-│ TEMPORARY EMAIL CREATED!
-│ 
-│ YOUR EMAIL:
-│ ${email}
-│ 
-│ SESSION ID:
-│ ${sessionId}
-│ 
-│ HOW TO CHECK INBOX:
-│ ${prefix}tempinbox ${sessionId}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                await sendInteractive(client, m, `${legacyCard(`TEMP MAIL`, `TEMPORARY EMAIL CREATED!
+
+YOUR EMAIL:
+\${email}
+
+SESSION ID:
+\${sessionId}
+
+HOW TO CHECK INBOX:
+\${prefix}tempinbox \${sessionId}`)}`);
             }
 
         } catch (error) {
             console.error('TempMail error:', error.message);
             await client.sendMessage(m.chat, { react: { text: '', key: m.reactKey } });
 
-            await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Failed to create temporary email. All email providers are down right now, try again in a bit.
-╰───────────────
-> ©𝐏𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed to create temporary email. All email providers are down right now, try again in a bit.`)}`);
         }
     } };

@@ -3,6 +3,8 @@ import { resolveTargetJid } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveTarget as resolveUserTarget, pickActionableJid, primeGroupUsernames } from '../../lib/usernameResolver.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'resetwarn',
     alias: ['delwarn', 'clearwarn'],
@@ -13,13 +15,11 @@ export default {
 
         if (!m.isGroup) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 RESETWARN 」
-│ Group only.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`RESETWARN`, `Group only.`)}`);
         }
         if (!isAdmin) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 RESETWARN 」
-│ Admin only.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`RESETWARN`, `Admin only.`)}`);
         }
 
         const groupMeta = await client.groupMetadata(m.chat);
@@ -30,16 +30,14 @@ export default {
         let rawJid = picked?.jid || m.quoted?.sender || m.mentionedJid?.[0];
         if (!rawJid) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 RESETWARN 」
-│ Reply or mention the user.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`RESETWARN`, `Reply or mention the user.`)}`);
         }
 
         const participants = groupParticipants;
         const target = picked?.jid || resolveTargetJid(rawJid, participants) || pickActionableJid(rawJid, participants);
         if (!target) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 RESETWARN 」
-│ Couldn't find that person in this group.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`RESETWARN`, `Couldn't find that person in this group.`)}`);
         }
 
         const userNum = target.split('@')[0].split(':')[0];
@@ -47,8 +45,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
         return client.sendMessage(m.chat, {
-            text: `╭─❏ 「 RESETWARN 」
-│ Warns cleared for @${userNum} 🧹\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+            text: `${legacyCard(`RESETWARN`, `Warns cleared for @\${userNum} 🧹`)}`,
             mentions: [target]
         });
     }

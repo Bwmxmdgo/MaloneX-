@@ -2,6 +2,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import os from 'os';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'devpanel',
     aliases: ['devinfo', 'sysinfo', 'ownerpanel', 'botstats-dev'],
@@ -24,24 +26,21 @@ export default {
                 const role = itsMe ? 'BOT' : (isDev ? 'DEV' : (isSudo ? 'SUDO' : (Owner ? 'OWNER' : 'USER')));
 
                 const body =
-`╭─❏ 「 DEVPANEL 」
-│ Role: *${role}*
-│ Bot: ${botNumber || client.user?.id || 'n/a'}
-│ Node: ${process.version}
-│ Platform: ${os.platform()} ${os.arch()}
-│ Uptime: ${d}d ${h}h ${min}m ${s}s
-│ RAM: ${usedMB}MB (heap ${heapMB}MB)
-│ Prefix: ${settings?.prefix || '(none)'}
-│ CRM: ${crm.backend || 'json'} · msgs ${crm.messages ?? crm.totalMessages ?? 0}
-│ Host: ${os.hostname()}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+`${legacyCard(`DEVPANEL`, `Role: *\${role}*
+Bot: \${botNumber || client.user?.id || 'n/a'}
+Node: \${process.version}
+Platform: \${os.platform()} \${os.arch()}
+Uptime: \${d}d \${h}h \${min}m \${s}s
+RAM: \${usedMB}MB (heap \${heapMB}MB)
+Prefix: \${settings?.prefix || '(none)'}
+CRM: \${crm.backend || 'json'} · msgs \${crm.messages ?? crm.totalMessages ?? 0}
+Host: \${os.hostname()}`)}`;
 
                 await sendInteractive(client, m, body);
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
             } catch (e) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                await sendInteractive(client, m, `╭─❏ 「 DEVPANEL 」\n│ Failed: ${e?.message || e}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                await sendInteractive(client, m, `${legacyCard(`DEVPANEL`, `Failed: \${e?.message || e}`)}`);
             }
         });
     }

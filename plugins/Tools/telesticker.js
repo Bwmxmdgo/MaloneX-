@@ -4,6 +4,8 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     const { client, m, text, prefix, packname, author } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -11,8 +13,9 @@ export default async (context) => {
     try {
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 Tᴇʟᴇɢʀᴀᴍ Sᴛɪᴄᴋᴇʀ」
-│ Give me a Telegram sticker pack name or link!\n│ \n│ Example: ${prefix}ts itzel39\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `Give me a Telegram sticker pack name or link!
+
+Example: \${prefix}ts itzel39`)}`);
         }
 
         let packName = text.trim();
@@ -36,8 +39,10 @@ export default async (context) => {
 
         if (!data?.status || !data?.result?.sticker || data.result.sticker.length === 0) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 Tᴇʟᴇɢʀᴀᴍ Sᴛɪᴄᴋᴇʀ」
-│ That sticker pack doesn't exist or\n│ your internet is worse than your face.\n│ \n│ Pack: ${packName}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `That sticker pack doesn't exist or
+your internet is worse than your face.
+
+Pack: \${packName}`)}`);
         }
 
         const stickers = data.result.sticker;
@@ -46,8 +51,9 @@ export default async (context) => {
         const stickerAuthor = author || '𝐌𝐚𝐥𝐨𝐧𝐞𝐗';
 
         await client.sendMessage(m.chat, { react: { text: '🔃', key: m.reactKey } });
-        await sendInteractive(client, m, `╭─❏ 「 Tᴇʟᴇɢʀᴀᴍ Sᴛɪᴄᴋᴇʀ」
-│ Pack: ${packTitle}\n│ Total: ${stickers.length} stickers\n│ Converting to WhatsApp stickers...\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `Pack: \${packTitle}
+Total: \${stickers.length} stickers
+Converting to WhatsApp stickers...`)}`);
 
         let sentCount = 0;
         let failedCount = 0;
@@ -92,13 +98,16 @@ export default async (context) => {
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
-        const extraNote = tgsSkipped > 0 ? `\n│ Skipped ${tgsSkipped} .tgs (Lottie, unsupported)` : '';
-        await sendInteractive(client, m, `╭─❏ 「 Tᴇʟᴇɢʀᴀᴍ Sᴛɪᴄᴋᴇʀ」
-│ Success: ${sentCount} stickers\n│ Failed: ${failedCount} stickers${extraNote}\n│ Pack: ${packTitle}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        const extraNote = tgsSkipped > 0 ? `
+Skipped ${tgsSkipped} .tgs (Lottie, unsupported)` : '';
+        await sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `Success: \${sentCount} stickers
+Failed: \${failedCount} stickers\${extraNote}
+Pack: \${packTitle}`)}`);
 
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Something broke!\n│ Either the API is down or\n│ the sticker pack name is invalid.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞ᴅ 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`ERROR`, `Something broke!
+Either the API is down or
+the sticker pack name is invalid.`)}`);
     }
 };

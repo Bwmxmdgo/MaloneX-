@@ -4,6 +4,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   await ownerMiddleware(context, async () => {
     const { client, m, args } = context;
@@ -12,8 +14,7 @@ export default async (context) => {
     const jid = m.chat;
 
     const formatStylishReply = (title, message) => {
-      return `╭─❏ 「 ${title}」
-│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+      return `${legacyCard(`\${title}`, `\${message}`)}`;
     };
 
     if (!jid.endsWith('@g.us')) {
@@ -33,17 +34,25 @@ export default async (context) => {
 
       if (isEnabled === action) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return await client.sendMessage(m.chat, { text: formatStylishReply("ANTIDEMOTE", `Antidemote is already ${value.toUpperCase()}.\n│ \n│ 📌 Usage: ${prefix}antidemote on | ${prefix}antidemote off`) });
+        return await client.sendMessage(m.chat, { text: formatStylishReply("ANTIDEMOTE", `Antidemote is already ${value.toUpperCase()}.
+
+📌 Usage: ${prefix}antidemote on | ${prefix}antidemote off`) });
       }
 
       await updateGroupSetting(jid, 'antidemote', action);
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-      return await client.sendMessage(m.chat, { text: formatStylishReply("ANTIDEMOTE", `Antidemote ${value.toUpperCase()}!\n│ Demotions are under my watch, king!\n│ \n│ 📌 Usage: ${prefix}antidemote on | ${prefix}antidemote off`) });
+      return await client.sendMessage(m.chat, { text: formatStylishReply("ANTIDEMOTE", `Antidemote ${value.toUpperCase()}!
+Demotions are under my watch, king!
+
+📌 Usage: ${prefix}antidemote on | ${prefix}antidemote off`) });
     }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 ANTIDEMOTE」
-│ Status: ${settings.antidemote ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}antidemote on\n│ ${prefix}antidemote off\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+          await sendInteractive(client, m, `${legacyCard(`ANTIDEMOTE`, `Status: \${settings.antidemote ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}antidemote on
+\${prefix}antidemote off`)}`);
 
   });
 };

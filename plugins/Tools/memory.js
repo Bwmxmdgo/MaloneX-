@@ -1,5 +1,7 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
   function fmt(n, unit) {
       return (n / 1024 / 1024).toFixed(1) + ' MB' + (unit ? ' ' + unit : '');
   }
@@ -31,19 +33,30 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
           const heapBar = bar(mu.heapUsed, mu.heapTotal);
 
           const msg =
-              `╭─❏ 「 BOT MEMORY 」\n` +
-              `│ 📦 Heap Used:  ${heapUsed} MB\n` +
-              `│ 📊 Heap Total: ${heapTotal} MB\n` +
-              `│ [${heapBar}]\n` +
-              `│\n` +
-              `│ 💾 RSS:        ${rss} MB\n` +
-              `│ 🔌 External:   ${external} MB\n` +
-              `│\n` +
-              `│ ⏱ Uptime:     ${uptimeStr}\n` +
-              `│ 🟢 Node:       ${process.version}\n` +
-              `│ 💻 Platform:   ${process.platform}\n` +
-              `╰───────────────\n` +
-              `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+              `${legacyCard(`BOT MEMORY`, ``)}` +
+              `📦 Heap Used:  ${heapUsed} MB
+` +
+              `📊 Heap Total: ${heapTotal} MB
+` +
+              `[${heapBar}]
+` +
+              `
+` +
+              `💾 RSS:        ${rss} MB
+` +
+              `🔌 External:   ${external} MB
+` +
+              `
+` +
+              `⏱ Uptime:     ${uptimeStr}
+` +
+              `🟢 Node:       ${process.version}
+` +
+              `💻 Platform:   ${process.platform}
+` +
+              `━━━━━━━━━━━━━━━━━━━━
+` +
+              `> 👑 *MaloneX*`;
 
           await sendInteractive(client, m, msg);
       }

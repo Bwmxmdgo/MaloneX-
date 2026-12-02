@@ -2,6 +2,8 @@ import axios from 'axios';
 import FormData from 'form-data';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import fs from 'fs';
@@ -39,25 +41,25 @@ export default async (context) => {
 
     if (!/image/.test(quotedMime)) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 TO GHIBLI」
-│ Please reply to or send an image\n│ with this command, genius.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`TO GHIBLI`, `Please reply to or send an image
+with this command, genius.`)}`);
     }
 
-    await sendInteractive(client, m, `╭─❏ 「 TO GHIBLI」
-│ Creating your Ghibli-style artwork...\n│ Please wait.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    await sendInteractive(client, m, `${legacyCard(`TO GHIBLI`, `Creating your Ghibli-style artwork...
+Please wait.`)}`);
 
     try {
         const media = await quoted.download();
         if (!media) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Failed to download the image.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`FAILED`, `Failed to download the image.
+Try again later.`)}`);
         }
 
         if (media.length > 10 * 1024 * 1024) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ The image is too large (max 10MB).\n│ Compress it, you hoarder.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`FAILED`, `The image is too large (max 10MB).
+Compress it, you hoarder.`)}`);
         }
 
         const { url: imageUrl } = await uploadImage(media);
@@ -74,12 +76,12 @@ export default async (context) => {
             m.chat,
             {
                 image: ghibliImage,
-                caption: `╭─❏ 「 GHIBLI STYLE」
-│ Your image has been reimagined in\n│ *Studio Ghibli* style!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` }
+                caption: `${legacyCard(`GHIBLI STYLE`, `Your image has been reimagined in
+*Studio Ghibli* style!`)}` }
         );
     } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        await sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Error while generating Ghibli-style\n│ image generation failed.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`ERROR`, `Error while generating Ghibli-style
+image generation failed.`)}`);
     }
 };

@@ -31,7 +31,8 @@ export default {
     } catch {}
 
     const bodyText =
-      `*👑 ${BRAND.upper} · OWNER DETAILS*\n` + rule() + '\n' +
+      `*👑 ${BRAND.upper} · OWNER DETAILS*
+` + rule() + '\n' +
       section('Owner') + '\n' +
       row('Owner', `@${devPhone} 🇰🇪`, '👤') + '\n' +
       row('Tag', `@${devName}`, '📌') + '\n' +
@@ -43,8 +44,10 @@ export default {
       row('Total Groups', totalGroups, '💬') + '\n' +
       '' + '\n' +
       section('Rules') + '\n' +
-      `• Don't call the owner's number\n` +
-      `• Be respectful — no spam\n` +
+      `• Don't call the owner's number
+` +
+      `• Be respectful — no spam
+` +
       `• Serious bugs only` + '\n' +
       note(`Respect the owner ❤️`) + '\n' +
       rule() + '\n' +
@@ -74,7 +77,10 @@ export default {
                   booking_url: waUrl,
                   phone_number: `+${devPhone}`,
                   booking_management_url: "https://brian.pairsite.space/",
-                  description: `*👤 Name:* ${devName}\n*📞 Number:* +${devPhone}\n*⚡ Status:* Developer\n*Country:* Kenya`,
+                  description: `*👤 Name:* ${devName}
+*📞 Number:* +${devPhone}
+*⚡ Status:* Developer
+*Country:* Kenya`,
                   email: "",
                   display_text: "Owner Info",
                   display_content: {
@@ -114,7 +120,12 @@ export default {
         }
       }, {});
 
-      const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${devName}\nORG:${devOrg};\nTEL;type=CELL;type=VOICE;waid=${devPhone}:+${devPhone}\nEND:VCARD`;
+      const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:${devName}
+ORG:${devOrg};
+TEL;type=CELL;type=VOICE;waid=${devPhone}:+${devPhone}
+END:VCARD`;
       await client.sendMessage(m.chat, {
         contacts: {
           displayName: devName,
@@ -124,7 +135,12 @@ export default {
 
     } catch (error) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${devName}\nORG:${devOrg};\nTEL;type=CELL;type=VOICE;waid=${devPhone}:+${devPhone}\nEND:VCARD`;
+      const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:${devName}
+ORG:${devOrg};
+TEL;type=CELL;type=VOICE;waid=${devPhone}:+${devPhone}
+END:VCARD`;
       await sendInteractive(client, m, bodyText);
       await client.sendMessage(m.chat, { contacts: { displayName: devName, contacts: [{ vcard }] } });
     }

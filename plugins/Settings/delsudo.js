@@ -3,6 +3,8 @@ import { getSettings, getSudoUsers, removeSudoUser } from '../../database/config
 import { resolvePhoneNumber, resolveSenderJid } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 function cleanPhone(input) {
     if (!input) return '';
     let s = String(input).trim();
@@ -42,38 +44,26 @@ export default async (context) => {
 
         if (!numberToRemove || !/^\d{7,15}$/.test(numberToRemove)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `╭─❏ 「 DELSUDO」
-│ Provide a valid number or quote a user, genius.
-│ Spaces, +, dashes are auto-cleaned.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `${legacyCard(`DELSUDO`, `Provide a valid number or quote a user, genius.
+Spaces, +, dashes are auto-cleaned.`)}`);
         }
 
         const settings = await getSettings();
         if (!settings) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `╭─❏ 「 DELSUDO」
-│ Settings not found. Something's seriously broken.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `${legacyCard(`DELSUDO`, `Settings not found. Something's seriously broken.`)}`);
         }
 
         const sudoUsers = await getSudoUsers();
 
         if (!sudoUsers.includes(numberToRemove)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `╭─❏ 「 DELSUDO」
-│ That number is not a sudo user.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return await sendInteractive(client, m, `${legacyCard(`DELSUDO`, `That number is not a sudo user.`)}`);
         }
 
         await removeSudoUser(numberToRemove);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
-        await sendInteractive(client, m, `╭─❏ 「 DELSUDO」
-│ ${numberToRemove} removed from Sudo Users.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`DELSUDO`, `\${numberToRemove} removed from Sudo Users.`)}`);
     });
 };

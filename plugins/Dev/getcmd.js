@@ -1,5 +1,7 @@
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import { promises as fs } from 'fs';
@@ -29,15 +31,15 @@ export default async (context) => {
 
     if (!DEVELOPER.includes(normalizeNumber(m.sender))) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-        return await sendInteractive(client, m, `╭─❏ 「 ACCESS DENIED」
-│ This command is restricted to the bot owner.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return await sendInteractive(client, m, `${legacyCard(`ACCESS DENIED`, `This command is restricted to the bot owner.`)}`);
     }
 
     if (!text) {
-        const categoryList = CATEGORIES.map(c => `╭─❏ 「 GETCMD 」
-│ • ${c}`).join('\n');
-        return await sendInteractive(client, m, `╭─❏ 「 GETCMD」
-│ Usage: ${prefix}getcmd <name>\n│ \n│ Categories:\n${categoryList}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        const categoryList = CATEGORIES.map(c => `${legacyCard(`GETCMD`, `• \${c}`)}`).join('\n');
+        return await sendInteractive(client, m, `${legacyCard(`GETCMD`, `Usage: \${prefix}getcmd <name>
+
+Categories:
+\${categoryList}`)}`);
     }
 
     const rawInput = text.trim().endsWith('.js') ? text.trim().slice(0, -3) : text.trim();
@@ -49,12 +51,13 @@ export default async (context) => {
         try {
             const data = await fs.readFile(filePath, 'utf8');
             const fileBuffer = Buffer.from(data, 'utf8');
-            const aliasNote = commandName !== rawInput ? `╭─❏ 「 GETCMD 」
-│ Alias: ${rawInput} → ${commandName}\n` : '';
+            const aliasNote = commandName !== rawInput ? `${legacyCard(`GETCMD`, `Alias: \${rawInput} → \${commandName}`)}` : '';
 
             const responseId = Math.random().toString(36).substring(2);
-            const introText = `╭─❏ 「 COMMAND FILE」
-│ File: ${commandName}.js\n│ Category: ${category}\n│ Size: ${data.length} chars\n${aliasNote}│ \n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            const introText = `${legacyCard(`COMMAND FILE`, `File: \${commandName}.js
+Category: \${category}
+Size: \${data.length} chars
+\${aliasNote}│ `)}`;
             
             const encodedData = Buffer.from(JSON.stringify({
                 "response_id": responseId,
@@ -146,8 +149,10 @@ export default async (context) => {
                 document: fileBuffer,
                 fileName: `${commandName}.js`,
                 mimetype: 'application/javascript',
-                caption: `╭─❏ 「 GETCMD 」
-│ 📄 ${commandName}.js\n│ Category: ${category}\n│ Size: ${data.length} chars\n${aliasNote}╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                caption: `${legacyCard(`GETCMD`, `📄 \${commandName}.js
+Category: \${category}
+Size: \${data.length} chars
+\${aliasNote}━━━━━━━━━━━━━━━━━━━━`)}`
             });
             
             fileFound = true;
@@ -155,15 +160,16 @@ export default async (context) => {
         } catch (err) {
             if (err.code !== 'ENOENT') {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return await sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Error reading file: ${err.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return await sendInteractive(client, m, `${legacyCard(`ERROR`, `Error reading file: \${err.message}`)}`);
             }
         }
     }
 
     if (!fileFound) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        await sendInteractive(client, m, `╭─❏ 「 NOT FOUND」
-│ "${rawInput}" not found in any category.\n│ \n│ Tip: use ${prefix}getcmd with no args\n│ to see all categories.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`NOT FOUND`, `"\${rawInput}" not found in any category.
+
+Tip: use \${prefix}getcmd with no args
+to see all categories.`)}`);
     }
 };

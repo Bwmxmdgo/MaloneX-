@@ -2,6 +2,8 @@ import axios from 'axios';
 import FormData from 'form-data';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import fs from 'fs';
@@ -42,8 +44,8 @@ export default {
 
         if (!quoted) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 TO ANIME」
-│ Send or reply to an image!\n│ Example: Send image → .toanime\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`TO ANIME`, `Send or reply to an image!
+Example: Send image → .toanime`)}`);
         }
 
         let quotedMime = '';
@@ -57,8 +59,8 @@ export default {
 
         if (!quotedMime || !quotedMime.startsWith('image/')) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 TO ANIME」
-│ The replied message is *not an image*!\n│ Please send or reply to a *photo*.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`TO ANIME`, `The replied message is *not an image*!
+Please send or reply to a *photo*.`)}`);
         }
 
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -69,8 +71,8 @@ export default {
 
             if (media.length > 10 * 1024 * 1024) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 TO ANIME」
-│ Image too large! Max 10MB.\n│ Compress it, you hoarder.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`TO ANIME`, `Image too large! Max 10MB.
+Compress it, you hoarder.`)}`);
             }
 
             const { url: imageUrl } = await uploadImage(media);
@@ -90,8 +92,8 @@ export default {
 
             await client.sendMessage(m.chat, {
                 image: animeBuffer,
-                caption: `╭─❏ 「 ANIME TRANSFORMATION」
-│ ANIME TRANSFORMATION COMPLETE!\n│ Look at this weeb result.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+                caption: `${legacyCard(`ANIME TRANSFORMATION`, `ANIME TRANSFORMATION COMPLETE!
+Look at this weeb result.`)}`,
                 mentions: [m.sender]
             });
 
@@ -103,8 +105,7 @@ export default {
                 ? `API Error: ${err.response.status}`
                 : err.message.includes('timeout') ? 'API timed out.' : 'Failed. Try again later.';
 
-            await sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ ${errorMsg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `\${errorMsg}`)}`);
         }
     }
 };

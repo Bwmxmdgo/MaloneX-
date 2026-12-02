@@ -1,14 +1,15 @@
 import fs from 'fs';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     const { client, m, participants } = context;
 
     if (!m.isGroup) {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Command meant for groups.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`ERROR`, `Command meant for groups.`)}`);
     }
 
     try {
@@ -16,18 +17,23 @@ export default async (context) => {
         const vcard = gcdata.participants
             .map((a, i) => {
                 const number = a.id.split('@')[0];
-                return `BEGIN:VCARD\nVERSION:3.0\nFN:[${i}] +${number}\nTEL;type=CELL;type=VOICE;waid=${number}:+${number}\nEND:VCARD`;
+                return `BEGIN:VCARD
+VERSION:3.0
+FN:[${i}] +${number}
+TEL;type=CELL;type=VOICE;waid=${number}:+${number}
+END:VCARD`;
             })
             .join('\n');
 
         const cont = './contacts.vcf';
 
-        await sendInteractive(client, m, `╭─❏ 「 VCF」
-│ A moment, MaloneX is compiling\n│ ${gcdata.participants.length} contacts into a VCF...\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`VCF`, `A moment, MaloneX is compiling
+\${gcdata.participants.length} contacts into a VCF...`)}`);
 
         await fs.promises.writeFile(cont, vcard);
-        await sendInteractive(client, m, `╭─❏ 「 VCF」
-│ Import this VCF in a separate\n│ email account to avoid messing\n│ with your contacts...\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`VCF`, `Import this VCF in a separate
+email account to avoid messing
+with your contacts...`)}`);
 
         await client.sendMessage(
             m.chat,
@@ -35,8 +41,8 @@ export default async (context) => {
                 document: fs.readFileSync(cont),
                 mimetype: 'text/vcard',
                 fileName: 'Group contacts.vcf',
-                caption: `╭─❏ 「 VCF」
-│ VCF for ${gcdata.subject}\n│ ${gcdata.participants.length} contacts\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                caption: `${legacyCard(`VCF`, `VCF for \${gcdata.subject}
+\${gcdata.participants.length} contacts`)}`
             },
             { ephemeralExpiration: 86400 }
         );
@@ -45,7 +51,7 @@ export default async (context) => {
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         console.error(`VCF error: ${error.message}`);
-        await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Failed to generate VCF.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed to generate VCF.
+Try again later.`)}`);
     }
 };

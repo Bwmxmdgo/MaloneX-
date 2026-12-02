@@ -1,8 +1,9 @@
 import { getGroupSettings, addWarn, resetWarn, getWarnLimit } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
-const fmt = (msg) => `╭─❏ 「 ANTISTATUSMENTION 」
-│  ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`ANTISTATUSMENTION`, ` \${msg}`)}`;
 
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
@@ -47,14 +48,16 @@ export default async (client, m) => {
 
         if (isAdmin) {
             await client.sendMessage(m.chat, {
-                text: fmt(`Admin @${username} dropped a status mention.\nAdmins are exempt.`),
+                text: fmt(`Admin @${username} dropped a status mention.
+Admins are exempt.`),
                 mentions: [sender] });
             return;
         }
 
         if (!isBotAdmin) {
             await client.sendMessage(m.chat, {
-                text: fmt(`@${username} sent a status mention.\nMake me admin to enable enforcement.`),
+                text: fmt(`@${username} sent a status mention.
+Make me admin to enable enforcement.`),
                 mentions: [sender] });
             return;
         }
@@ -73,11 +76,13 @@ export default async (client, m) => {
             try {
                 await client.groupParticipantsUpdate(m.chat, [sender], 'remove');
                 await client.sendMessage(m.chat, {
-                    text: fmt(`🚫 @${username} KICKED for status mention.\nMessage deleted. Rules are enforced.`),
+                    text: fmt(`🚫 @${username} KICKED for status mention.
+Message deleted. Rules are enforced.`),
                     mentions: [sender] });
             } catch (e) {
                 await client.sendMessage(m.chat, {
-                    text: fmt(`Tried to kick @${username} for status mention but failed.\nCheck my permissions.`),
+                    text: fmt(`Tried to kick @${username} for status mention but failed.
+Check my permissions.`),
                     mentions: [sender] });
             }
             return;
@@ -91,13 +96,19 @@ export default async (client, m) => {
             await resetWarn(m.chat, username);
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
             await client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${username} KICKED!\n│ Reason: Status mention spam\n│ Warns: ${newCount}/${MAX_WARNS}\n│ Warn limit reached.`),
+                text: fmt(`🚨 @${username} KICKED!
+Reason: Status mention spam
+Warns: ${newCount}/${MAX_WARNS}
+Warn limit reached.`),
                 mentions: [sender] });
             return;
         }
 
         await client.sendMessage(m.chat, {
-            text: fmt(`⚠️ @${username}, warned for status mention!\n│ Message deleted.\n│ Warns: ${newCount}/${MAX_WARNS}\n│ ${remaining} warnings remaining.`),
+            text: fmt(`⚠️ @${username}, warned for status mention!
+Message deleted.
+Warns: ${newCount}/${MAX_WARNS}
+${remaining} warnings remaining.`),
             mentions: [sender] });
     } catch (err) {
         console.error('[ANTISTATUSMENTION] Error:', err.message);

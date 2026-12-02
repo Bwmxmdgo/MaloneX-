@@ -3,12 +3,14 @@ import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 CALL PRIVACY」\n│ ${msg}\n╰───────────────\n> ©𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`CALL PRIVACY`, `\${msg}`)}`;
         const options = ['all', 'known', 'none'];
         const value = (args[0] || '').toLowerCase();
 
@@ -24,7 +26,11 @@ export default async (context) => {
             }
         }
 
-        const bodyText = fmt(`Who can call you?\n\n│ ${prefix}callprivacy all\n│ ${prefix}callprivacy known\n│ ${prefix}callprivacy none`);
+        const bodyText = fmt(`Who can call you?
+
+${prefix}callprivacy all
+${prefix}callprivacy known
+${prefix}callprivacy none`);
         const _devMode = await getDeviceMode();
         if (_devMode === 'ios') {
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });

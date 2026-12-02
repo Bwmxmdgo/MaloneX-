@@ -1,7 +1,9 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { uploadToUrl } from '../../lib/toUrl.js';
 
-const box = (title, body) => `╭─❏ 「 ${title}」\n│ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
 
 export default {
   name: 'readqr',
@@ -29,7 +31,8 @@ export default {
       if (!decoded) throw new Error('No QR code found in that image');
 
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('READ QR', `Decoded:\n│ ${decoded}`));
+      return sendInteractive(client, m, box('READ QR', `Decoded:
+${decoded}`));
     } catch (e) {
       console.error('readqr error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

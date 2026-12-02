@@ -2,6 +2,8 @@ import axios from 'axios';
 import FormData from 'form-data';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 async function uploadToCatbox(buffer) {
     const form = new FormData();
     form.append('reqtype', 'fileupload');
@@ -17,18 +19,17 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         const quoted = m.quoted ? m.quoted : m;
         const quotedMime = quoted.mimetype || '';
-        if (!/image/.test(quotedMime)) return sendInteractive(client, m, `╭─❏ 「 TO FIGURE」
-│ That is not an image.\n│ Quote a valid image.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        if (!/image/.test(quotedMime)) return sendInteractive(client, m, `${legacyCard(`TO FIGURE`, `That is not an image.
+Quote a valid image.`)}`);
         const media = await quoted.download();
         if (!media) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Failed to download the image.\n│ Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`FAILED`, `Failed to download the image.
+Try again.`)}`);
         }
         if (media.length > 10 * 1024 * 1024) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Image too large. Maximum is 10MB.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`FAILED`, `Image too large. Maximum is 10MB.`)}`);
         }
         const imageUrl = await uploadToCatbox(media);
         const apiURL = `https://api.fikmydomainsz.xyz/imagecreator/tofigur?url=${encodeURIComponent(imageUrl)}`;
@@ -37,8 +38,8 @@ export default async (context) => {
         const resultUrl = response.data.result;
         const figureBuffer = (await axios.get(resultUrl, { responseType: 'arraybuffer' })).data;
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        await client.sendMessage(m.chat, { image: Buffer.from(figureBuffer), caption: `╭─❏ 「 TO FIGURE」
-│ Here. It is now a "figure".\n│ You are welcome.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` });
+        await client.sendMessage(m.chat, { image: Buffer.from(figureBuffer), caption: `${legacyCard(`TO FIGURE`, `Here. It is now a "figure".
+You are welcome.`)}` });
     } catch (err) {
         console.error('tofigur error:', err);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
@@ -47,7 +48,6 @@ export default async (context) => {
         if (err.message.includes('Network Error')) userMessage = 'Network error. Are you on dial-up?';
         if (err.message.includes('Upload Refused')) userMessage = "Image upload failed.";
         if (err.message.includes('API vomited')) userMessage = 'The art service rejected this image.';
-        await sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ ${userMessage}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${userMessage}`)}`);
     }
 };

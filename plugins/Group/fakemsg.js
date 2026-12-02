@@ -1,8 +1,10 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const box = (title, body) => {
-    const lines = String(body).split('\n').map(l => l.startsWith('│') ? l : `│ ${l}`).join('\n');
-    return `╭─❏ 「 ${title} 」\n${lines}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const lines = String(body).split('\n').map(l => l.startsWith('') ? l : `${l}`).join('\n');
+    return `${legacyCard(`\${title}`, `\${lines}`)}`;
 };
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -18,10 +20,12 @@ export default {
             return sendInteractive(client, m, box('FAKEMSG', 'This command only works in groups.'));
         }
         if (!m.quoted) {
-            return sendInteractive(client, m, box('FAKEMSG', `Reply to the message you want to edit.\n│ Usage: ${prefix}fakemsg <new text>`));
+            return sendInteractive(client, m, box('FAKEMSG', `Reply to the message you want to edit.
+Usage: ${prefix}fakemsg <new text>`));
         }
         if (!text) {
-            return sendInteractive(client, m, box('FAKEMSG', `Enter the replacement text.\n│ Usage: ${prefix}fakemsg <new text>`));
+            return sendInteractive(client, m, box('FAKEMSG', `Enter the replacement text.
+Usage: ${prefix}fakemsg <new text>`));
         }
 
         const stanzaId = m.quoted.key?.id || m.quoted.id;

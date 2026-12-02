@@ -1,14 +1,16 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveTiktok, dlDownload } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, `╭─❏ 「 TikTok Audio」\n│ Example: ${prefix}tikaudio https://vt.tiktok.com/xxx\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    return sendInteractive(client, m, `${legacyCard(`TikTok Audio`, `Example: \${prefix}tikaudio https://vt.tiktok.com/xxx`)}`);
   }
-  if (!text.includes('tiktok.com')) return sendInteractive(client, m, '╭─❏ 「 TikTok Audio」\n│ That\'s not a TikTok link.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗');
+  if (!text.includes('tiktok.com')) return sendInteractive(client, m, legacyCard(`TikTok Audio`, `That's not a TikTok link.`));
   try {
     const media = await resolveTiktok(text.trim());
     if (!media.music) throw new Error('No audio URL found');
@@ -20,10 +22,12 @@ export default async (context) => {
       ptt: false,
       fileName: `${(media.musicTitle || media.title || 'tiktok-audio').slice(0, 60)}.mp3`
     });
-    await sendInteractive(client, m, `╭─❏ 「 TikTok Audio」\n│ 🎵 ${(media.musicTitle || media.title || 'N/A').slice(0, 80)}\n│ 👤 ${media.author || 'N/A'}\n│ ⏱ ${media.duration || 'N/A'}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    await sendInteractive(client, m, `${legacyCard(`TikTok Audio`, `🎵 \${(media.musicTitle || media.title || 'N/A').slice(0, 80)}
+👤 \${media.author || 'N/A'}
+⏱ \${media.duration || 'N/A'}`)}`);
   } catch (e) {
     console.error('tikaudio error:', e);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, `╭─❏ 「 TikTok Audio」\n│ Failed: ${e.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+    sendInteractive(client, m, `${legacyCard(`TikTok Audio`, `Failed: \${e.message}`)}`);
   }
 };

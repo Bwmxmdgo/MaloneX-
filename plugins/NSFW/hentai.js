@@ -1,6 +1,8 @@
 import fetch from 'node-fetch';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 
 const PROVIDERS = [
@@ -38,8 +40,7 @@ export default async (context) => {
     const { client, m, text } = context;
 
     const formatStylishReply = (message) => {
-        return `╭─❏ 「 HENTAI 」
-│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        return `${legacyCard(`HENTAI`, `\${message}`)}`;
     };
 
     if (!text) {
@@ -62,7 +63,11 @@ export default async (context) => {
             const tags = (post.tags || '').split(' ').slice(0, 8).join(', ');
             await client.sendMessage(m.chat, {
                 image: { url: post.file_url },
-                caption: formatStylishReply(`🎨 Hentai Content\n\n🔍 *Search:* ${text}\n🏷️ *Tags:* ${tags}\n📦 *Source:* ${result.provider}`)
+                caption: formatStylishReply(`🎨 Hentai Content
+
+🔍 *Search:* ${text}
+🏷️ *Tags:* ${tags}
+📦 *Source:* ${result.provider}`)
             });
         }
 

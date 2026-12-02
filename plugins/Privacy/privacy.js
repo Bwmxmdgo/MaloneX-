@@ -1,4 +1,6 @@
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
 
     await ownerMiddleware(context, async () => {
@@ -18,8 +20,14 @@ const Myself = await client.decodeJid(client.user.id);
                 calladd
         } = await client.fetchPrivacySettings(true);
         
-        const fnn = `╭─❏ 「 PRIVACY SETTINGS」
-│ Name: ${client.user.name}\n│ Online: ${online}\n│ Profile Picture: ${profile}\n│ Last Seen: ${last}\n│ Read Receipt: ${readreceipts}\n│ Group Add: ${groupadd}\n│ Status: ${status}\n│ Call Add: ${calladd}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fnn = `${legacyCard(`PRIVACY SETTINGS`, `Name: \${client.user.name}
+Online: \${online}
+Profile Picture: \${profile}
+Last Seen: \${last}
+Read Receipt: \${readreceipts}
+Group Add: \${groupadd}
+Status: \${status}
+Call Add: \${calladd}`)}`;
 
 
 const avatar = await client.profilePictureUrl(Myself, 'image').catch(_ => 'https://telegra.ph/file/b34645ca1e3a34f1b3978.jpg');

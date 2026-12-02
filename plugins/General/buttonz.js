@@ -1,5 +1,7 @@
 import makeWASocket from '@whiskeysockets/baileys';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
   name: 'buttonz',
   aliases: ['btn'],
@@ -10,8 +12,7 @@ export default {
     try {
       await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
       await client.sendMessage(m.chat, {
-        text: `╭─❏ 「 Mᴇɴᴜ」
-│ Choose an option from the list:\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+        text: `${legacyCard(`MENU`, `Choose an option from the list:`)}`,
         footer: 'MaloneX Bot',
         sections: [
           {

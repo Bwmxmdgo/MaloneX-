@@ -4,6 +4,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const { client, m, args, prefix } = context;
@@ -12,8 +14,7 @@ export default async (context) => {
         const jid = m.chat;
 
         const formatStylishReply = (title, message) => {
-            return `╭─❏ 「 ${title}」
-│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            return `${legacyCard(`\${title}`, `\${message}`)}`;
         };
 
         if (!jid.endsWith('@g.us')) {
@@ -42,17 +43,24 @@ export default async (context) => {
 
             if (isEnabled === action) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return await client.sendMessage(m.chat, { text: formatStylishReply("ANTITAG", `Antitag is already ${value.toUpperCase()}, genius!\n│ \n│ 📌 Usage: ${prefix}antitag on | ${prefix}antitag off`) });
+                return await client.sendMessage(m.chat, { text: formatStylishReply("ANTITAG", `Antitag is already ${value.toUpperCase()}, genius!
+
+📌 Usage: ${prefix}antitag on | ${prefix}antitag off`) });
             }
 
             await updateGroupSetting(jid, 'antitag', action);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return await client.sendMessage(m.chat, { text: formatStylishReply("ANTITAG", `Antitag has been turned ${value.toUpperCase()} for this group.\n│ \n│ 📌 Usage: ${prefix}antitag on | ${prefix}antitag off`) });
+            return await client.sendMessage(m.chat, { text: formatStylishReply("ANTITAG", `Antitag has been turned ${value.toUpperCase()} for this group.
+
+📌 Usage: ${prefix}antitag on | ${prefix}antitag off`) });
         }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 ANTITAG」
-│ Status: ${settings.antitag ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}antitag on\n│ ${prefix}antitag off\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+          await sendInteractive(client, m, `${legacyCard(`ANTITAG`, `Status: \${settings.antitag ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}antitag on
+\${prefix}antitag off`)}`);
 
     });
 };

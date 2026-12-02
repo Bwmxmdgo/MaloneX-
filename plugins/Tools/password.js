@@ -1,5 +1,7 @@
 import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
   
+import { legacyCard } from '../../lib/brand.js';
+
   export default {
       name: 'password',
       aliases: ['genpass', 'passgen', 'strongpass'],
@@ -11,11 +13,12 @@ import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
           const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
           let pass = '';
           for (let i = 0; i < len; i++) pass += chars[Math.floor(Math.random() * chars.length)];
-          const resultText = `╭─❏ 「 Pᴀssᴡᴏʀᴅ Gᴇɴ」
-│
-│ 🔐 Length: ${len} chars\n│
-│ ${pass}\n│
-│ Save it. I won't regenerate it for you.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+          const resultText = `${legacyCard(`PAssWORD GEN`, `
+🔐 Length: \${len} chars
+
+\${pass}
+
+Save it. I won't regenerate it for you.`)}`;
           try {
               const msg = await generateWAMessageFromContent(m.chat, proto.Message.fromObject({
                   interactiveMessage: {

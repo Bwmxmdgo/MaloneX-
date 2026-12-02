@@ -3,6 +3,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { runEval, buildScope, formatResult } from '../../lib/evalRunner.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const BLOCKED_PATTERNS = [
     /process\.env/,
     /config\/settings/,
@@ -19,12 +21,15 @@ export default async (context) => {
         try {
             if (!raw) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                return sendInteractive(client, m, `╭─❏ 「 EVAL 」\n│ You sent nothing.\n│ What am I supposed to eval,\n│ your disappointment?\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`EVAL`, `You sent nothing.
+What am I supposed to eval,
+your disappointment?`)}`);
             }
             for (const pattern of BLOCKED_PATTERNS) {
                 if (pattern.test(raw)) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                    return sendInteractive(client, m, `╭─❏ 「 BLOCKED 」\n│ That eval is blocked for security.\n│ Nice try though.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                    return sendInteractive(client, m, `${legacyCard(`BLOCKED`, `That eval is blocked for security.
+Nice try though.`)}`);
                 }
             }
 
@@ -36,7 +41,7 @@ export default async (context) => {
             await sendInteractive(client, m, output);
         } catch (err) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 EVAL ERROR 」\n│ ${String(err)}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`EVAL ERROR`, `\${String(err)}`)}`);
         }
     });
 };

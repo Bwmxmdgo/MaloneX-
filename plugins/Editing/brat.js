@@ -2,6 +2,8 @@ import axios from 'axios';
 import { Sticker, StickerTypes } from 'wa-sticker-formatter';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import { promises as fs } from 'fs';
@@ -20,8 +22,8 @@ export default {
 
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 BRAT」
-│ Text required.\n│ @` + m.sender.split('@')[0] + '!\n│ Example: ' + prefix + 'brat hello\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗', { mentions: [m.sender] });
+            return sendInteractive(client, m, `${legacyCard(`BRAT`, `Text required.
+@`)}` + m.sender.split('@')[0] + '!\nExample: ' + prefix + 'brat hello\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*', { mentions: [m.sender] });
         }
 
         try {
@@ -80,8 +82,8 @@ export default {
                 errorMessage = 'Failed to process. Try again later.';
             }
 
-            await sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Brat text generation failed.\n│ ${errorMessage}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `Brat text generation failed.
+\${errorMessage}`)}`);
         }
     }
 };

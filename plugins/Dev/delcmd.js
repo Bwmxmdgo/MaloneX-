@@ -1,5 +1,7 @@
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import { promises as fs } from 'fs';
@@ -23,7 +25,7 @@ export default async (context) => {
         const { client, m, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 DELCMD」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`DELCMD`, `\${msg}`)}`;
 
         const rawInput = sanitizeName((text || '').trim());
         if (!rawInput) {
@@ -32,7 +34,8 @@ export default async (context) => {
         }
 
         const commandName = sanitizeName(resolveAlias(rawInput));
-        const aliasNote = commandName !== rawInput ? `\n│ Alias: ${rawInput} → ${commandName}` : '';
+        const aliasNote = commandName !== rawInput ? `
+Alias: ${rawInput} → ${commandName}` : '';
 
         if (PROTECTED.includes(commandName)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -62,7 +65,8 @@ export default async (context) => {
         }
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        await sendInteractive(client, m, fmt(`Deleted "${commandName}.js" from ${deletedFrom}.${aliasNote}\n│ Restarting to apply...`));
+        await sendInteractive(client, m, fmt(`Deleted "${commandName}.js" from ${deletedFrom}.${aliasNote}
+Restarting to apply...`));
         setTimeout(() => { process.exit(0); }, 2000);
     });
 };

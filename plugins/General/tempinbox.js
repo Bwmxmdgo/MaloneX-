@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { checkTempInbox, formatInboxText, resolveSessionCode } from '../../lib/tempMail.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'tempinbox',
     aliases: ['checkinbox', 'tempmailinbox', 'tempcheck'],
@@ -13,13 +15,10 @@ export default {
         const sessionId = rawArg ? (resolveSessionCode(rawArg) || rawArg) : null;
 
         if (!sessionId) {
-            return sendInteractive(client, m, `╭─❏ 「 Tᴇᴍᴘ Iɴʙᴏx」
-│ Yo, where's the session ID?
-│ You created the temp mail, right?
-│ Usage: ${prefix}tempinbox YOUR_SESSION_ID
-│ Create one first with ${prefix}tempmail
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`TEMP INBOx`, `Yo, where's the session ID?
+You created the temp mail, right?
+Usage: \${prefix}tempinbox YOUR_SESSION_ID
+Create one first with \${prefix}tempmail`)}`);
         }
 
         try {
@@ -28,14 +27,11 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
             if (total === 0) {
-                return sendInteractive(client, m, `╭─❏ 「 Tᴇᴍᴘ Iɴʙᴏx」
-│ Inbox is empty, genius.
-│ No emails yet.
-│ Use your temp email somewhere
-│ and check back.
-│ Total Emails: 0
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`TEMP INBOx`, `Inbox is empty, genius.
+No emails yet.
+Use your temp email somewhere
+and check back.
+Total Emails: 0`)}`);
             }
 
             const inboxText = formatInboxText(total, emails);
@@ -58,9 +54,6 @@ export default {
                 ? 'That session ID is invalid. Create a new email with tempmail first.'
                 : 'Failed to check inbox. The email provider is not responding, try again in a bit.';
 
-            await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ ${errorMessage}
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `\${errorMessage}`)}`);
         }
     } };

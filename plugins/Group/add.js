@@ -2,6 +2,8 @@ import middleware from '../../utils/botUtil/middleware.js';
 import { getBinaryNodeChild, getBinaryNodeChildren } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await middleware(context, async () => {
         const { client, m, participants, botname, groupMetadata, text, pushname } = context;
@@ -9,8 +11,8 @@ export default async (context) => {
 
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Provide number to be added.\n│ Format: add 254794730077\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`ERROR`, `Provide number to be added.
+Format: add 254794730077`)}`);
         }
 
         const _participants = participants.map((user) => user.id.split(':')[0] + '@s.whatsapp.net');
@@ -30,8 +32,8 @@ export default async (context) => {
 
         if (!users.length) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 ADD」
-│ None of those numbers exist on WhatsApp\n│ or they're already in the group. 🙄\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`ADD`, `None of those numbers exist on WhatsApp
+or they're already in the group. 🙄`)}`);
         }
 
         const response = await client.query({
@@ -58,20 +60,19 @@ export default async (context) => {
 
             let teza;
             if (user.attrs.error === 401) {
-                teza = `╭─❏ 「 ADD 」
-│ @${jid.split('@')[0].split(':')[0]} has blocked the bot.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+                teza = `${legacyCard(`ADD`, `@\${jid.split('@')[0].split(':')[0]} has blocked the bot.`)}`;
             } else if (user.attrs.error === 403) {
-                teza = `╭─❏ 「 ADD 」
-│ @${jid.split('@')[0].split(':')[0]} has set privacy settings for group adding.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+                teza = `${legacyCard(`ADD`, `@\${jid.split('@')[0].split(':')[0]} has set privacy settings for group adding.`)}`;
             } else if (user.attrs.error === 408) {
-                teza = `╭─❏ 「 ADD 」
-│ @${jid.split('@')[0].split(':')[0]} recently left the group.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+                teza = `${legacyCard(`ADD`, `@\${jid.split('@')[0].split(':')[0]} recently left the group.`)}`;
             }
 
             await sendInteractive(client, m, teza);
 
-            let links = `╭─❏ 「 GROUP INVITE」
-│ ${pushname} is trying to add you to\n│ ${groupMetadata.subject}\n│ \n│ https://chat.whatsapp.com/${respon}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            let links = `${legacyCard(`GROUP INVITE`, `\${pushname} is trying to add you to
+\${groupMetadata.subject}
+
+https://chat.whatsapp.com/\${respon}`)}`;
 
             await client.sendMessage(jid, { text: links });
         }

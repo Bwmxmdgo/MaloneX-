@@ -3,6 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 
+import { legacyCard } from 'lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -898,7 +900,9 @@ async function startToxic() {
       autobioInterval = setInterval(() => {
         try {
           const date = new Date();
-          client.updateProfileStatus(`${botname} 𝐢𝐬 𝐚𝐜𝐭𝐢𝐯𝐞 𝟐𝟒/𝟕\n\n${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 𝐚 ${date.toLocaleString('en-US', { weekday: 'long', timeZone: 'Africa/Nairobi' })}.`);
+          client.updateProfileStatus(`${botname} 𝐢𝐬 𝐚𝐜𝐭𝐢𝐯𝐞 𝟐𝟒/𝟕
+
+${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 𝐚 ${date.toLocaleString('en-US', { weekday: 'long', timeZone: 'Africa/Nairobi' })}.`);
         } catch (e) {}
       }, 10 * 60 * 1000);
     }
@@ -1246,7 +1250,8 @@ async function startToxic() {
           followed = true;
           try { await client.newsletterFollow(CHANNEL_JID); } catch {}
         }
-        console.log(chalk.green(`\n╭───(    `) + chalk.bold.cyan(`𝐌𝐚𝐥𝐨𝐧𝐞𝐗`) + chalk.green(`    )───`));
+        console.log(chalk.green(`
+━━━━━━━━━━━━━━━━━━━━(    `) + chalk.bold.cyan(`𝐌𝐚𝐥𝐨𝐧𝐞𝐗`) + chalk.green(`    )───`));
         console.log(chalk.green(`> ───≫ `) + chalk.yellow(`🚀 Connected Successfully`) + chalk.green(`<<───`));
         console.log(chalk.green(`> `) + chalk.white(`\`々\` 𝐒𝐭𝐚𝐭𝐮𝐬 : `) + chalk.green(`Started Successfully ✓`));
         // print the LIVE access mode (fresh read), not the boot-time snapshot:
@@ -1254,7 +1259,8 @@ async function startToxic() {
         let _bootMode = settingss?.mode || 'public';
         try { const _freshMode = await getCachedSettings(); if (_freshMode?.mode) _bootMode = _freshMode.mode; } catch {}
         console.log(chalk.green(`> `) + chalk.white(`\`々\` 𝐌𝐨𝐝𝐞 : `) + chalk.cyan(`${_bootMode}`));
-        console.log(chalk.green(`╰───────────────\n`));
+        console.log(chalk.green(`━━━━━━━━━━━━━━━━━━━━
+`));
         global._toxicConnectTime = Date.now();
         if (global._toxicDrainTimer) clearTimeout(global._toxicDrainTimer);
         if (global._toxicDrainInterval) clearInterval(global._toxicDrainInterval);
@@ -1317,11 +1323,11 @@ async function startToxic() {
           if (global._toxicReconnectTimer) { clearTimeout(global._toxicReconnectTimer); global._toxicReconnectTimer = null; }
           try { fs.rmSync(sessionName, { recursive: true, force: true }); } catch (e) {}
           invalidateSettingsCache();
-          console.log(chalk.red('\n╭─❏ 「 SESSION LOGGED OUT 」'));
-          console.log(chalk.red('│ The WhatsApp session is no longer valid (401 / logged out).'));
-          console.log(chalk.yellow('│ Generate a fresh SESSION, set it, then start the bot again.'));
-          console.log(chalk.red('│ Stopping now to avoid an endless reconnect loop.'));
-          console.log(chalk.red('╰───────────────\n'));
+          console.log(chalk.red(legacyCard(`SESSION LOGGED OUT`, ``)));
+          console.log(chalk.red('The WhatsApp session is no longer valid (401 / logged out).'));
+          console.log(chalk.yellow('Generate a fresh SESSION, set it, then start the bot again.'));
+          console.log(chalk.red('Stopping now to avoid an endless reconnect loop.'));
+          console.log(chalk.red('━━━━━━━━━━━━━━━━━━━━\n'));
           setTimeout(() => process.exit(0), 1500);
           return;
         }
@@ -1329,10 +1335,10 @@ async function startToxic() {
         if (reason === DisconnectReason.connectionReplaced || reason === 440) {
           global._toxicShuttingDown = true;
           if (global._toxicReconnectTimer) { clearTimeout(global._toxicReconnectTimer); global._toxicReconnectTimer = null; }
-          console.log(chalk.red('\n╭─❏ 「 SESSION REPLACED 」'));
-          console.log(chalk.red('│ Another instance is connected with this same SESSION (440).'));
-          console.log(chalk.yellow('│ Stop any other deployment using it. Exiting this one.'));
-          console.log(chalk.red('╰───────────────\n'));
+          console.log(chalk.red(legacyCard(`SESSION REPLACED`, ``)));
+          console.log(chalk.red('Another instance is connected with this same SESSION (440).'));
+          console.log(chalk.yellow('Stop any other deployment using it. Exiting this one.'));
+          console.log(chalk.red('━━━━━━━━━━━━━━━━━━━━\n'));
           setTimeout(() => process.exit(0), 1500);
           return;
         }
@@ -1340,11 +1346,11 @@ async function startToxic() {
         if (reason === DisconnectReason.forbidden || reason === 403) {
           global._toxicShuttingDown = true;
           if (global._toxicReconnectTimer) { clearTimeout(global._toxicReconnectTimer); global._toxicReconnectTimer = null; }
-          console.log(chalk.red('\n╭─❏ 「 CONNECTION FORBIDDEN 」'));
-          console.log(chalk.red('│ WhatsApp refused the connection (403) — the account may be banned or blocked.'));
-          console.log(chalk.yellow('│ Resolve the account issue first, then start the bot again.'));
-          console.log(chalk.red('│ Stopping now to avoid an endless reconnect loop.'));
-          console.log(chalk.red('╰───────────────\n'));
+          console.log(chalk.red(legacyCard(`CONNECTION FORBIDDEN`, ``)));
+          console.log(chalk.red('WhatsApp refused the connection (403) — the account may be banned or blocked.'));
+          console.log(chalk.yellow('Resolve the account issue first, then start the bot again.'));
+          console.log(chalk.red('Stopping now to avoid an endless reconnect loop.'));
+          console.log(chalk.red('━━━━━━━━━━━━━━━━━━━━\n'));
           setTimeout(() => process.exit(0), 1500);
           return;
         }

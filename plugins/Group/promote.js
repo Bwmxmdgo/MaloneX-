@@ -3,6 +3,8 @@ import { resolveTargetJid } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveTarget as resolveUserTarget, pickActionableJid, primeGroupUsernames } from '../../lib/usernameResolver.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 
@@ -29,15 +31,14 @@ export default {
 
             if (!rawJid) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 USAGE」
-│ Mention or quote a user.\n│ Example: ${prefix}promote @user\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`USAGE`, `Mention or quote a user.
+Example: \${prefix}promote @user`)}`);
             }
 
             const target = picked?.jid || resolveTargetJid(rawJid, participants) || pickActionableJid(rawJid, participants);
             if (!target) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 PROMOTE 」
-│ Couldn't find that person in this group.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`PROMOTE`, `Couldn't find that person in this group.`)}`);
             }
 
             const _targetNum = target.split('@')[0].replace(/\D/g, '');
@@ -45,22 +46,21 @@ export default {
             const _botLid = (client.user?.lid || '').split(':')[0].split('@')[0].replace(/\D/g, '');
       if (OWNER_NUMBERS.includes(_targetNum) || _targetNum === _botNum || (_botLid && _targetNum === _botLid)) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 PROMOTE 」
-│ That command cannot be used on the dev or the bot.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`PROMOTE`, `That command cannot be used on the dev or the bot.`)}`);
             }
 
             try {
                 await client.groupParticipantsUpdate(m.chat, [target], 'promote');
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                 await client.sendMessage(m.chat, {
-                    text: `╭─❏ 「 PROMOTED」
-│ ${picked?.label || '@' + target.split('@')[0]} is now an admin.\n│ Don't let the power go to\n│ your empty head.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+                    text: `${legacyCard(`PROMOTED`, `\${picked?.label || '@' + target.split('@')[0]} is now an admin.
+Don't let the power go to
+your empty head.`)}`,
                     mentions: [target]
                 });
             } catch (error) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                await sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Failed to promote: ${error.message?.slice(0, 60)}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                await sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed to promote: \${error.message?.slice(0, 60)}`)}`);
             }
         });
     }

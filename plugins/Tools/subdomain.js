@@ -1,10 +1,12 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { nexrayGet } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `╭─❏ 「 SUBDOMAIN FINDER」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const fmt = (msg) => `${legacyCard(`SUBDOMAIN FINDER`, `\${msg}`)}`;
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, fmt(`Example: ${prefix}subdomain google.com`));
@@ -14,12 +16,12 @@ export default async (context) => {
     const d = await nexrayGet('/tools/subdomainfinder', { domain }, 90000);
     const list = Array.isArray(d) ? d : [];
     if (!list.length) throw new Error('no subdomains found');
-    const lines = [`🔎 Domain: ${domain}`, `│ Found: ${list.length}`];
+    const lines = [`🔎 Domain: ${domain}`, `Found: ${list.length}`];
     list.slice(0, 30).forEach((item, i) => {
-      lines.push(`│ ${i + 1}. ${item.subdomain || item}`);
-      if (item.ip) lines.push(`│    IP: ${item.ip} | Cloudflare: ${item.cloudflare ? 'Yes' : 'No'}`);
+      lines.push(`${i + 1}. ${item.subdomain || item}`);
+      if (item.ip) lines.push(`   IP: ${item.ip} | Cloudflare: ${item.cloudflare ? 'Yes' : 'No'}`);
     });
-    if (list.length > 30) lines.push(`│ ...and ${list.length - 30} more`);
+    if (list.length > 30) lines.push(`...and ${list.length - 30} more`);
     await sendInteractive(client, m, fmt(lines.join('\n')));
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
   } catch (e) {

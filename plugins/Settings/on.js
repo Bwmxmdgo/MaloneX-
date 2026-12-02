@@ -1,7 +1,9 @@
 import { getSettings, updateSetting, getGroupSettings, updateGroupSetting } from '../../database/config.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (msg) => `╭─❏ 「 ENABLE」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`ENABLE`, `\${msg}`)}`;
 
 const BOT = {
     autolike: 'Auto Status Like',
@@ -62,12 +64,13 @@ export default {
         const isGroup = m.chat?.endsWith('@g.us');
 
         if (!key) {
-            const botLines = Object.entries(BOT).map(([k, l]) => `│ • *${prefix}on ${k}*`).join('\n');
+            const botLines = Object.entries(BOT).map(([k, l]) => `• *${prefix}on ${k}*`).join('\n');
             const grpLines = isGroup
-                ? '\n│ \n│ 🔷 *Group Settings*\n' + [...Object.entries(GROUP), ...Object.entries(GROUP_MODE)].map(([k, v]) => `│ • *${prefix}on ${k}*  (${typeof v === 'string' ? v : v.label})`).join('\n')
+                ? '\n\n🔷 *Group Settings*\n' + [...Object.entries(GROUP), ...Object.entries(GROUP_MODE)].map(([k, v]) => `• *${prefix}on ${k}*  (${typeof v === 'string' ? v : v.label})`).join('\n')
                 : '';
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, fmt(`🔷 *Bot Settings*\n${botLines}${grpLines}`));
+            return sendInteractive(client, m, fmt(`🔷 *Bot Settings*
+${botLines}${grpLines}`));
         }
 
         const settings = await getSettings();
@@ -109,6 +112,7 @@ export default {
         }
 
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, fmt(`Unknown setting: *${key}*\nType *${prefix}on* to see all toggleable settings.`));
+        return sendInteractive(client, m, fmt(`Unknown setting: *${key}*
+Type *${prefix}on* to see all toggleable settings.`));
     }
 };

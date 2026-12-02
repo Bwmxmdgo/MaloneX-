@@ -2,6 +2,8 @@ import { BufferJSON, WA_DEFAULT_EPHEMERAL, generateWAMessageFromContent, proto, 
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { legacyCard } from '../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import path from 'path';
@@ -842,7 +844,7 @@ export default async (client, m, chatUpdate, store) => {
                     text: String(textMsg ?? ''),
                     title: 'MaloneX',
                     subtitle: '',
-                    footer: '©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗',
+                    footer: '👑 *MaloneX*',
                     interactiveButtons: [{ name: 'inapp_signup', buttonParamsJson: '{}' }],
                     ...options
                 });
@@ -878,7 +880,8 @@ export default async (client, m, chatUpdate, store) => {
             const senderNumber = (m.sender || '').replace(/@s\.whatsapp\.net$/, '').split(':')[0];
             if (bannedUsers.includes(senderNumber)) {
                 await client.sendMessage(m.chat, {
-                    text: `╭─❏ 「 BANNED 」\n│ You're banned from using commands.\n│ Get lost.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    text: `${legacyCard(`BANNED`, `You're banned from using commands.
+Get lost.`)}`
                 });
                 return;
             }
@@ -964,7 +967,8 @@ export default async (client, m, chatUpdate, store) => {
                         // Prefer chat when bot itself triggers (fromMe) so it works on bot number
                         const _dest = (m.key?.fromMe || m.fromMe) ? (m.chat || _dm) : _dm;
                         if (_buf && _dest) {
-                            const _cap = `╭─❏ 「 VIEW ONCE」\n│ Retrieved successfully.\n│ Chat: ${m.isGroup ? 'Group' : 'DM'}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+                            const _cap = `${legacyCard(`VIEW ONCE`, `Retrieved successfully.
+Chat: \${m.isGroup ? 'Group' : 'DM'}`)}`;
                             if (_img) await client.sendMessage(_dest, { image: _buf, caption: _cap });
                             else if (_vid) await client.sendMessage(_dest, { video: _buf, caption: _cap });
                             else await client.sendMessage(_dest, { audio: _buf, mimetype: (_aud.mimetype || 'audio/ogg; codecs=opus'), ptt: _aud.ptt !== false });
@@ -1071,7 +1075,11 @@ export default async (client, m, chatUpdate, store) => {
                         const voMedia = isViewOnceMessage(rawMessage) ? getViewOnceMedia(rawMessage) : null;
                         try {
                             if (voMedia) {
-                                const hdr = `╭─❏ 「 DELETED MSG 」\n│ Time: ${deleteTime}\n│ Chat: ${groupName}\n│ Type: ${messageType}\n│ Deleted by: @${deleter}\n│ Sender: @${sender.split('@')[0]}\n╰───────────────`;
+                                const hdr = `${legacyCard(`DELETED MSG`, `Time: \${deleteTime}
+Chat: \${groupName}
+Type: \${messageType}
+Deleted by: @\${deleter}
+Sender: @\${sender.split('@')[0]}`)}`;
                                 const senderJid = deletedMessage.key.participant || deletedMessage.key.remoteJid || '';
                                 if (voMedia.image) {
                                     const buf = await downloadDeletedMedia(client, store, chatJidToSearch, senderJid, voMedia.image, 'image');
@@ -1091,24 +1099,94 @@ export default async (client, m, chatUpdate, store) => {
                                 else { await client.sendMessage(botJid, { text: hdr + '\n\n👁️ *Deleted View Once (media unavailable)*', mentions: [sender] }); }
                             } else {
                                 const msg = extractInnerMessage(rawMessage);
-                                const hdr = `╭─❏ 「 DELETED MSG 」\n│ Time: ${deleteTime}\n│ Chat: ${groupName}\n│ Type: ${messageType}\n│ Deleted by: @${deleter}\n│ Sender: @${sender.split('@')[0]}`;
-                                if (msg.conversation) { await client.sendMessage(botJid, { text: hdr + `\n\n│\n│ 📝 *Deleted Content:*\n${msg.conversation}`, mentions: [sender] }); }
-                                else if (msg.extendedTextMessage?.text) { await client.sendMessage(botJid, { text: hdr + `\n╰───────☉\n\n📝 *Deleted Content:*\n${msg.extendedTextMessage.text}`, mentions: [sender] }); }
-                                else if (msg.imageMessage) { const buf = await downloadMedia(client, msg.imageMessage, 'image'); await client.sendMessage(botJid, { image: buf, caption: hdr + `\n╰───────────────\n\n📸 *Deleted Image:*\n${msg.imageMessage.caption || ''}`, mentions: [sender] }); }
-                                else if (msg.videoMessage) { const buf = await downloadMedia(client, msg.videoMessage, 'video'); await client.sendMessage(botJid, { video: buf, caption: hdr + `\n╰───────────────\n\n🎥 *Deleted Video:*\n${msg.videoMessage.caption || ''}`, mentions: [sender] }); }
-                                else if (msg.audioMessage) { const buf = await downloadMedia(client, msg.audioMessage, 'audio'); await client.sendMessage(botJid, { text: hdr + `\n╰───────────────\n\n🎵 *Deleted Audio*`, mentions: [sender] }); await client.sendMessage(botJid, { audio: buf, ptt: msg.audioMessage.ptt || false, mimetype: 'audio/mpeg' }); }
-                                else if (msg.stickerMessage) { const buf = await downloadMedia(client, msg.stickerMessage, 'sticker'); await client.sendMessage(botJid, { text: hdr + `\n╰───────☉\n\n😀 *Deleted Sticker*`, mentions: [sender] }); await client.sendMessage(botJid, { sticker: buf }); }
-                                else if (msg.documentMessage) { const buf = await downloadMedia(client, msg.documentMessage, 'document'); await client.sendMessage(botJid, { document: buf, mimetype: msg.documentMessage.mimetype || 'application/octet-stream', fileName: msg.documentMessage.fileName || 'document', caption: hdr + `\n╰───────────────\n\n📄 *Deleted Document:*\n${msg.documentMessage.fileName || ''}\n${msg.documentMessage.caption || ''}`, mentions: [sender] }); }
-                                else if (msg.contactMessage) { await client.sendMessage(botJid, { text: hdr + `\n╰───────────────☉\n\n👤 *Deleted Contact:*\n${msg.contactMessage.displayName || 'Contact'}`, mentions: [sender] }); await client.sendMessage(botJid, { contacts: { displayName: msg.contactMessage.displayName, contacts: [{ vcard: msg.contactMessage.vcard }] } }); }
-                                else if (msg.locationMessage) { await client.sendMessage(botJid, { text: hdr + `\n╰───────────────\n\n📍 *Deleted Location*`, mentions: [sender] }); await client.sendMessage(botJid, { location: { degreesLatitude: msg.locationMessage.degreesLatitude, degreesLongitude: msg.locationMessage.degreesLongitude, name: msg.locationMessage.name || '', address: msg.locationMessage.address || '' } }); }
-                                else if (msg.pollCreationMessage || msg.pollCreationMessageV3) { const poll = msg.pollCreationMessage || msg.pollCreationMessageV3; const pOpts = (poll.options || []).map(o => o.optionName).join('\n々 '); await client.sendMessage(botJid, { text: hdr + `\n╰───────────────\n\n📊 *Deleted Poll:*\n${poll.name || 'Poll'}\n々 ${pOpts}`, mentions: [sender] }); }
-                                else if (msg.pollUpdateMessage) { const pu = msg.pollUpdateMessage; const pk = pu.pollCreationMessageKey || {}; await client.sendMessage(botJid, { text: hdr + `\n╰───────────────\n\n🗳️ *Deleted Vote:*\nPoll: ${pk.id || '?'}\nVoted by: @${sender.split('@')[0]}`, mentions: [sender] }); }
-                                else if (msg.reactionMessage) { const rm = msg.reactionMessage; await client.sendMessage(botJid, { text: hdr + `\n╰───────────────\n\n${rm.text ? '❤️ *Deleted Reaction:* ' + rm.text : '❤️ *Deleted Reaction*'}${rm.key?.id ? '\nOn message: ' + rm.key.id : ''}`, mentions: [sender] }); }
-                                else if (msg.interactiveMessage || msg.templateMessage || msg.buttonsMessage || msg.listMessage || msg.templateButtonReplyMessage || msg.buttonsResponseMessage || msg.listResponseMessage) { const desc = describeInteractive(msg); await client.sendMessage(botJid, { text: hdr + `\n╰───────────────\n\n🔘 *Deleted Buttons / Interactive:*\n${desc || 'No readable text'}`, mentions: [sender] }); }
-                                else if (msg.liveLocationMessage) { const ll = msg.liveLocationMessage; await client.sendMessage(botJid, { text: hdr + `\n╰───────────────\n\n📍 *Deleted Live Location*`, mentions: [sender] }); await client.sendMessage(botJid, { location: { degreesLatitude: ll.degreesLatitude, degreesLongitude: ll.degreesLongitude, name: ll.caption || '', address: '' } }); }
-                                else if (msg.contactsArrayMessage) { const names = (msg.contactsArrayMessage.contacts || []).map(c => c.displayName).filter(Boolean).join(', '); await client.sendMessage(botJid, { text: hdr + `\n╰───────────────\n\n👤 *Deleted Contacts:*\n${names || 'Contact'}`, mentions: [sender] }); }
-                                else if (msg.groupInviteMessage) { const gi = msg.groupInviteMessage; await client.sendMessage(botJid, { text: hdr + `\n╰───────────────\n\n👥 *Deleted Group Invite:*\n${gi.groupName || ''}\n${gi.inviteCode ? 'Code: ' + gi.inviteCode : ''}`, mentions: [sender] }); }
-                                else { const anyText = extractAnyText(msg); await client.sendMessage(botJid, { text: hdr + `\n╰───────────────\n\n⚠️ *Deleted content could not be recovered*${anyText ? '\n\n📝 *Text found:*\n' + anyText : ''}`, mentions: [sender] }); }
+                                const hdr = `${legacyCard(`DELETED MSG`, `Time: \${deleteTime}
+Chat: \${groupName}
+Type: \${messageType}
+Deleted by: @\${deleter}
+Sender: @\${sender.split('@')[0]}`)}`;
+                                if (msg.conversation) { await client.sendMessage(botJid, { text: hdr + `
+
+
+📝 *Deleted Content:*
+${msg.conversation}`, mentions: [sender] }); }
+                                else if (msg.extendedTextMessage?.text) { await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━☉
+
+📝 *Deleted Content:*
+${msg.extendedTextMessage.text}`, mentions: [sender] }); }
+                                else if (msg.imageMessage) { const buf = await downloadMedia(client, msg.imageMessage, 'image'); await client.sendMessage(botJid, { image: buf, caption: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+📸 *Deleted Image:*
+${msg.imageMessage.caption || ''}`, mentions: [sender] }); }
+                                else if (msg.videoMessage) { const buf = await downloadMedia(client, msg.videoMessage, 'video'); await client.sendMessage(botJid, { video: buf, caption: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+🎥 *Deleted Video:*
+${msg.videoMessage.caption || ''}`, mentions: [sender] }); }
+                                else if (msg.audioMessage) { const buf = await downloadMedia(client, msg.audioMessage, 'audio'); await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+🎵 *Deleted Audio*`, mentions: [sender] }); await client.sendMessage(botJid, { audio: buf, ptt: msg.audioMessage.ptt || false, mimetype: 'audio/mpeg' }); }
+                                else if (msg.stickerMessage) { const buf = await downloadMedia(client, msg.stickerMessage, 'sticker'); await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━☉
+
+😀 *Deleted Sticker*`, mentions: [sender] }); await client.sendMessage(botJid, { sticker: buf }); }
+                                else if (msg.documentMessage) { const buf = await downloadMedia(client, msg.documentMessage, 'document'); await client.sendMessage(botJid, { document: buf, mimetype: msg.documentMessage.mimetype || 'application/octet-stream', fileName: msg.documentMessage.fileName || 'document', caption: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+📄 *Deleted Document:*
+${msg.documentMessage.fileName || ''}
+${msg.documentMessage.caption || ''}`, mentions: [sender] }); }
+                                else if (msg.contactMessage) { await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━☉
+
+👤 *Deleted Contact:*
+${msg.contactMessage.displayName || 'Contact'}`, mentions: [sender] }); await client.sendMessage(botJid, { contacts: { displayName: msg.contactMessage.displayName, contacts: [{ vcard: msg.contactMessage.vcard }] } }); }
+                                else if (msg.locationMessage) { await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+📍 *Deleted Location*`, mentions: [sender] }); await client.sendMessage(botJid, { location: { degreesLatitude: msg.locationMessage.degreesLatitude, degreesLongitude: msg.locationMessage.degreesLongitude, name: msg.locationMessage.name || '', address: msg.locationMessage.address || '' } }); }
+                                else if (msg.pollCreationMessage || msg.pollCreationMessageV3) { const poll = msg.pollCreationMessage || msg.pollCreationMessageV3; const pOpts = (poll.options || []).map(o => o.optionName).join('\n々 '); await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+📊 *Deleted Poll:*
+${poll.name || 'Poll'}
+々 ${pOpts}`, mentions: [sender] }); }
+                                else if (msg.pollUpdateMessage) { const pu = msg.pollUpdateMessage; const pk = pu.pollCreationMessageKey || {}; await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+🗳️ *Deleted Vote:*
+Poll: ${pk.id || '?'}
+Voted by: @${sender.split('@')[0]}`, mentions: [sender] }); }
+                                else if (msg.reactionMessage) { const rm = msg.reactionMessage; await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+${rm.text ? '❤️ *Deleted Reaction:* ' + rm.text : '❤️ *Deleted Reaction*'}${rm.key?.id ? '\nOn message: ' + rm.key.id : ''}`, mentions: [sender] }); }
+                                else if (msg.interactiveMessage || msg.templateMessage || msg.buttonsMessage || msg.listMessage || msg.templateButtonReplyMessage || msg.buttonsResponseMessage || msg.listResponseMessage) { const desc = describeInteractive(msg); await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+🔘 *Deleted Buttons / Interactive:*
+${desc || 'No readable text'}`, mentions: [sender] }); }
+                                else if (msg.liveLocationMessage) { const ll = msg.liveLocationMessage; await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+📍 *Deleted Live Location*`, mentions: [sender] }); await client.sendMessage(botJid, { location: { degreesLatitude: ll.degreesLatitude, degreesLongitude: ll.degreesLongitude, name: ll.caption || '', address: '' } }); }
+                                else if (msg.contactsArrayMessage) { const names = (msg.contactsArrayMessage.contacts || []).map(c => c.displayName).filter(Boolean).join(', '); await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+👤 *Deleted Contacts:*
+${names || 'Contact'}`, mentions: [sender] }); }
+                                else if (msg.groupInviteMessage) { const gi = msg.groupInviteMessage; await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+👥 *Deleted Group Invite:*
+${gi.groupName || ''}
+${gi.inviteCode ? 'Code: ' + gi.inviteCode : ''}`, mentions: [sender] }); }
+                                else { const anyText = extractAnyText(msg); await client.sendMessage(botJid, { text: hdr + `
+━━━━━━━━━━━━━━━━━━━━
+
+⚠️ *Deleted content could not be recovered*${anyText ? '\n\n📝 *Text found:*\n' + anyText : ''}`, mentions: [sender] }); }
                             }
                         } catch (error) { console.log('❌ [ANTIDELETE ERROR]:', error.message); }
                 }
@@ -1140,10 +1218,20 @@ export default async (client, m, chatUpdate, store) => {
                                 const newInner = extractInnerMessage(newMessage);
                                 const newText = newInner.conversation || newInner.extendedTextMessage?.text || newInner.imageMessage?.caption || newInner.videoMessage?.caption || '';
                                 if (newText) {
-                                    let fullMsg = `╭─❏ 「 EDITED MSG 」\n│ Time: ${editTime}\n│ Chat: ${groupName}\n│ Edited by: @${editor}\n╰───────────────`;
-                                    if (originalText) fullMsg += `\n\nOriginal:\n${originalText}`;
-                                    else fullMsg += `\n\n📌 *Original message not in cache.*`;
-                                    fullMsg += `\n\nEdited to:\n${newText}`;
+                                    let fullMsg = `${legacyCard(`EDITED MSG`, `Time: \${editTime}
+Chat: \${groupName}
+Edited by: @\${editor}`)}`;
+                                    if (originalText) fullMsg += `
+
+Original:
+${originalText}`;
+                                    else fullMsg += `
+
+📌 *Original message not in cache.*`;
+                                    fullMsg += `
+
+Edited to:
+${newText}`;
                                     await client.sendMessage(botJid, { text: fullMsg, mentions: [m.key.participant || m.sender] });
                                 }
                             }

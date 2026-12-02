@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const sendRichCode = async (client, m, introText, code, language) => {
     const responseId = Math.random().toString(36).substring(2);
     const encodedData = Buffer.from(JSON.stringify({
@@ -39,11 +41,12 @@ export default async (context) => {
     const { client, m, text, prefix } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-    const fmt = (msg) => `╭─❏ 「 CLONEWEB」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const fmt = (msg) => `${legacyCard(`CLONEWEB`, `\${msg}`)}`;
 
     if (!text) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, fmt(`Get the raw source code of a website.\n│ Example: ${prefix}cloneweb https://example.com`));
+        return sendInteractive(client, m, fmt(`Get the raw source code of a website.
+Example: ${prefix}cloneweb https://example.com`));
     }
 
     try {
@@ -69,14 +72,17 @@ export default async (context) => {
         try { host = new URL(url).hostname; } catch {}
 
         const preview = source.length > 12000 ? source.slice(0, 12000) + '\n... [truncated, full source attached below]' : source;
-        const introText = `╭─❏ 「 CLONEWEB」\n│ Source: ${host}\n│ Status: ${res.status}\n│ Size: ${source.length} chars\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const introText = `${legacyCard(`CLONEWEB`, `Source: \${host}
+Status: \${res.status}
+Size: \${source.length} chars`)}`;
 
         await sendRichCode(client, m, introText, preview, 'html');
         await client.sendMessage(m.chat, {
             document: Buffer.from(source, 'utf8'),
             fileName: host.replace(/[^a-z0-9.-]/gi, '_') + '.html',
             mimetype: 'text/html',
-            caption: fmt(`📄 Full source of ${host}\n│ ${source.length} chars`)
+            caption: fmt(`📄 Full source of ${host}
+${source.length} chars`)
         });
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
     } catch (e) {

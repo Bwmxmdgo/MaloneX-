@@ -3,9 +3,15 @@ import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 
-const H = (title) => `╭─❏ 「 ${title}」\n├`;
-const F = `╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
-const box = (title, lines) => `${H(title)}\n${lines.map(l => `│ ${l}`).join('\n')}\n│\n${F}`;
+import { legacyCard } from '../../lib/brand.js';
+
+const H = (title) => `${legacyCard(`\${title}`, `├`)}`;
+const F = `━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`;
+const box = (title, lines) => `${H(title)}
+${lines.map(l => `│ ${l}`).join('\n')}
+
+${F}`;
 
 async function sendSelectButtons(client, m, fq, bodyText, title, rows) {
     const _dev = await getDeviceMode();
@@ -14,7 +20,7 @@ async function sendSelectButtons(client, m, fq, bodyText, title, rows) {
     }
     try {
         const btnV2 = new ButtonV2(client);
-        btnV2.setBody(bodyText).setFooter('> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗');
+        btnV2.setBody(bodyText).setFooter('> 👑 *MaloneX*');
         for (const row of rows.slice(0, 3)) {
             btnV2.addButton(row.header || row.title, row.id);
         }

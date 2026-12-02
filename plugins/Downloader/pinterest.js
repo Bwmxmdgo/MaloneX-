@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolvePinterestSearch, resolvePinterestPin } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 function isPinterestUrl(t) {
   return /pinterest\.com|pin\.it/i.test(String(t || ''));
 }
@@ -8,11 +10,13 @@ function isPinterestUrl(t) {
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `╭─❏ 「 PINTEREST 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const fmt = (msg) => `${legacyCard(`PINTEREST`, `\${msg}`)}`;
 
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, fmt(`Usage:\n│ ${prefix}pinterest Spider man\n│ ${prefix}pinterest https://pin.it/...`));
+    return sendInteractive(client, m, fmt(`Usage:
+${prefix}pinterest Spider man
+${prefix}pinterest https://pin.it/...`));
   }
 
   try {

@@ -4,6 +4,8 @@ import path from 'path';
 import { tmpdir } from 'os';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'tomp3',
     aliases: ['toaudio', 'mp3', 'extractaudio', 'vid2mp3', 'videotomp3'],
@@ -18,20 +20,23 @@ export default {
 
             if (!m.quoted) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 TO MP3」\n│ Reply to a video with .tomp3\n│ No video was quoted.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`TO MP3`, `Reply to a video with .tomp3
+No video was quoted.`)}`);
             }
 
             const quotedMime = m.quoted.mimetype || '';
 
             if (!/video/.test(quotedMime)) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 TO MP3」\n│ That is not a video.\n│ Quote a video message and try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`TO MP3`, `That is not a video.
+Quote a video message and try again.`)}`);
             }
 
             const videoBuffer = await m.quoted.download();
             if (!videoBuffer || !videoBuffer.length) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 FAILED」\n│ Could not download the video.\n│ Try again or resend the video.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`FAILED`, `Could not download the video.
+Try again or resend the video.`)}`);
             }
 
             const ts = Date.now();
@@ -77,7 +82,7 @@ export default {
                 userMessage = 'Failed to download the video. Try sending it again.';
             }
 
-            await sendInteractive(client, m, `╭─❏ 「 FAILED」\n│ ${userMessage}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${userMessage}`)}`);
 
         } finally {
             try { if (tempInput) fs.unlinkSync(tempInput); } catch (_) {}

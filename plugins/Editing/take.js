@@ -2,6 +2,8 @@ import { Sticker, StickerTypes } from 'wa-sticker-formatter';
 import { promises as fs } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 import path from 'path';
@@ -37,20 +39,21 @@ export default async (context) => {
 
         if (!mediaMsg) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, '╭─❏ 「 TAKE 」\n│ \n│ Quote or send an image, short video,\n│ or sticker to steal the watermark.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐡');
+            return sendInteractive(client, m, legacyCard(`TAKE`, `Quote or send an image, short video,
+or sticker to steal the watermark.`));
         }
 
         const mime = mediaMsg.mimetype || '';
 
         if (!/image|video|webp/.test(mime)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, '╭─❏ 「 TAKE 」\n│ \n│ That\'s not an image, video or sticker.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐡');
+            return sendInteractive(client, m, legacyCard(`TAKE`, `That's not an image, video or sticker.`));
         }
 
         const videoSeconds = mediaMsg.seconds || 0;
         if (/video/.test(mime) && videoSeconds > 30) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, '╭─❏ 「 TAKE 」\n│ \n│ Videos must be 30 seconds or shorter.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐡');
+            return sendInteractive(client, m, legacyCard(`TAKE`, `Videos must be 30 seconds or shorter.`));
         }
 
         const buffer = await client.downloadMediaMessage(mediaMsg);
@@ -82,6 +85,7 @@ export default async (context) => {
     } catch (error) {
         console.error('WatermarkSticker error:', error);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-        await sendInteractive(client, m, '╭─❏ 「 ERROR 」\n│ \n│ Error while creating sticker.\n│ Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐡');
+        await sendInteractive(client, m, legacyCard(`ERROR`, `Error while creating sticker.
+Try again later.`));
     }
 };

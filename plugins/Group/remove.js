@@ -3,6 +3,8 @@ import { resolveTargetJid } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveTarget as resolveUserTarget, pickActionableJid, primeGroupUsernames } from '../../lib/usernameResolver.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 
@@ -26,8 +28,7 @@ export default {
 
       if (!rawJid) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 REMOVE 」
-│ Mention or quote a user. ${prefix}kick @user\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`REMOVE`, `Mention or quote a user. \${prefix}kick @user`)}`);
       }
 
       const participants = groupParticipants;
@@ -36,8 +37,7 @@ export default {
 
       if (!targetJid) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 REMOVE 」
-│ Couldn't find that person in this group.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`REMOVE`, `Couldn't find that person in this group.`)}`);
       }
 
       const _targetNum = targetJid.split('@')[0].replace(/\D/g, '');
@@ -45,22 +45,19 @@ export default {
       const _botLid = (client.user?.lid || '').split(':')[0].split('@')[0].replace(/\D/g, '');
       if (OWNER_NUMBERS.includes(_targetNum) || _targetNum === _botNum || (_botLid && _targetNum === _botLid)) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 REMOVE 」
-│ That command cannot be used on the dev or the bot.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`REMOVE`, `That command cannot be used on the dev or the bot.`)}`);
       }
 
       try {
         await client.groupParticipantsUpdate(m.chat, [targetJid], 'remove');
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         await client.sendMessage(m.chat, {
-          text: `╭─❏ 「 KICKED」
-│ ${picked?.label || '@' + targetJid.split('@')[0]} was removed.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+          text: `${legacyCard(`KICKED`, `\${picked?.label || '@' + targetJid.split('@')[0]} was removed.`)}`,
           mentions: [targetJid]
         });
       } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        await sendInteractive(client, m, `╭─❏ 「 REMOVE 」
-│ Couldn't kick that user.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`REMOVE`, `Couldn't kick that user.`)}`);
       }
     });
   }

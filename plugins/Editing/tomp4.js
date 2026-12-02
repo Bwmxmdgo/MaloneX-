@@ -8,6 +8,8 @@ import sharp from 'sharp';
 import { downloadContentFromMessage } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const require = createRequire(import.meta.url);
 const execFileAsync = promisify(execFile);
 
@@ -155,8 +157,9 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             if (!m.quoted) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 TO VIDEO」
-│ The command requires a STICKER or VIDEO.\n│ Your empty reply suggests you\n│ cannot read.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`TO VIDEO`, `The command requires a STICKER or VIDEO.
+Your empty reply suggests you
+cannot read.`)}`);
             }
 
             const quoted = m.quoted;
@@ -170,11 +173,12 @@ export default {
                 videoMsg = quoted;
             }
 
-            if (!stickerMsg && !videoMsg) return sendInteractive(client, m, `╭─❏ 「 TO VIDEO」
-│ That is a file, not a sticker or video.\n│ The .webp extension is a clue\n│ you seem to have missed.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            if (!stickerMsg && !videoMsg) return sendInteractive(client, m, `${legacyCard(`TO VIDEO`, `That is a file, not a sticker or video.
+The .webp extension is a clue
+you seem to have missed.`)}`);
 
-            const statusMsg = await sendInteractive(client, m, `╭─❏ 「 TO VIDEO」
-│ Forcing your ${videoMsg ? 'video' : 'sticker'} into\n│ an MP4. A pointless endeavor.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            const statusMsg = await sendInteractive(client, m, `${legacyCard(`TO VIDEO`, `Forcing your \${videoMsg ? 'video' : 'sticker'} into
+an MP4. A pointless endeavor.`)}`);
 
             const quotedDl = typeof quoted.download === 'function' ? () => quoted.download() : null;
             let videoBuffer = null;
@@ -198,24 +202,22 @@ export default {
             if (!videoBuffer) {
                 if (statusKey) await client.sendMessage(m.chat, { delete: statusKey }).catch(() => {});
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ Failed to download. Your media is\n│ as inaccessible as common sense.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                return sendInteractive(client, m, `${legacyCard(`FAILED`, `Failed to download. Your media is
+as inaccessible as common sense.`)}`);
             }
 
             if (statusKey) await client.sendMessage(m.chat, { delete: statusKey }).catch(() => {});
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            await client.sendMessage(m.chat, { video: videoBuffer, caption: `╭─❏ 「 TO VIDEO」
-│ Behold, your "video".\n╰───────────────\n> ©𝐏𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` });
-            await client.sendMessage(m.chat, { document: videoBuffer, mimetype: 'video/mp4', fileName: `sticker_${Date.now()}.mp4`, caption: `╭─❏ 「 MP4 FILE」
-│ Document version. Marginally\n│ more useful.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` });
+            await client.sendMessage(m.chat, { video: videoBuffer, caption: `${legacyCard(`TO VIDEO`, `Behold, your "video".`)}` });
+            await client.sendMessage(m.chat, { document: videoBuffer, mimetype: 'video/mp4', fileName: `sticker_${Date.now()}.mp4`, caption: `${legacyCard(`MP4 FILE`, `Document version. Marginally
+more useful.`)}` });
         } catch (err) {
             console.error('ToMP4 error:', err.message);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             let userMessage = 'The conversion failed utterly. What did you expect?';
             if (/timed out|timeout/i.test(err.message)) userMessage = 'The process timed out. Your sticker is likely more complex than your thoughts.';
             if (/ffmpeg/i.test(err.message)) userMessage = 'The converter refused to process this. Try a simpler sticker.';
-            await sendInteractive(client, m, `╭─❏ 「 FAILED」
-│ ${userMessage}\n╰───────────────\n> ©𝐏𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${userMessage}`)}`);
         }
     }
 };

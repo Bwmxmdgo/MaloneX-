@@ -2,9 +2,11 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { encodePollVoteButton } from '../../lib/pollVote.js';
 import { getPollSecret } from '../../lib/pollSecrets.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const box = (title, body) => {
-    const lines = String(body).split('\n').map(l => l.startsWith('│') ? l : `│ ${l}`).join('\n');
-    return `╭─❏ 「 ${title} 」\n${lines}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const lines = String(body).split('\n').map(l => l.startsWith('') ? l : `${l}`).join('\n');
+    return `${legacyCard(`\${title}`, `\${lines}`)}`;
 };
 
 export default {
@@ -65,13 +67,14 @@ export default {
             secret = m.msg?.contextInfo?.quotedMessage?.messageContextInfo?.messageSecret || null;
         }
         if (!secret) {
-            return fail("I wasn't here when that poll was posted, so I don't have its voting key.\n│ Post a fresh poll while I'm online, then reply .vote to it.");
+            return fail("I wasn't here when that poll was posted, so I don't have its voting key.\nPost a fresh poll while I'm online, then reply .vote to it.");
         }
 
         try {
             if (options.length <= 3) {
                 await client.sendMessage(m.chat, {
-                    text: `📊 *${pollName}*\nTap an option to vote:`,
+                    text: `📊 *${pollName}*
+Tap an option to vote:`,
                     footer: 'MaloneX poll vote',
                     interactiveButtons: options.map((name) => ({
                         name: 'quick_reply',
@@ -80,7 +83,8 @@ export default {
                 });
             } else {
                 await client.sendMessage(m.chat, {
-                    text: `📊 *${pollName}*\nPick an option to vote:`,
+                    text: `📊 *${pollName}*
+Pick an option to vote:`,
                     footer: 'MaloneX poll vote',
                     buttonText: 'Vote',
                     sections: [{ title: pollName, rows: options.map((name) => ({ title: name, rowId: encodePollVoteButton(pollId, creatorJid, secret, name) })) }]

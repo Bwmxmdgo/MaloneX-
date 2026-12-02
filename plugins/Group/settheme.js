@@ -1,6 +1,8 @@
 import { CHAT_THEMES } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const PRESETS = Array.isArray(CHAT_THEMES) && CHAT_THEMES.length ? CHAT_THEMES : [
     'Default-Blue@Minimal',
     'Default-Blue@Tonal@Minimal',
@@ -37,7 +39,8 @@ const COLOR_PRESETS = {
 };
 
 const formatStylishReply = (message) => {
-    return `╭─❏ 「 SETTHEME 」\n│ \n│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    return `${legacyCard(`SETTHEME`, `
+\${message}`)}`;
 };
 
 const normalize = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -128,9 +131,19 @@ export default {
             const action = (words[0] || '').toLowerCase();
 
             if (!action || action === 'list' || action === 'help') {
-                const list = PRESETS.map((preset, index) => `${index + 1}. ${preset}`).join('\n│ ');
+                const list = PRESETS.map((preset, index) => `${index + 1}. ${preset}`).join('\n');
                 const colors = Object.keys(COLOR_PRESETS).filter((c) => c !== 'gray').join(', ');
-                return sendInteractive(client, m, formatStylishReply(`Chat themes:\n│ ${list}\n│ \n│ Pick by number: ${pfx}settheme 2\n│ Or by name: ${pfx}settheme emerald\n│ Solid color: ${pfx}settheme pink\n│ Any hex: ${pfx}settheme #ff69b4\n│ Light + dark: ${pfx}settheme blue navy\n│ Flat (no doodle): ${pfx}settheme blue nodoodle\n│ Colors: ${colors}\n│ Remove: ${pfx}settheme clear`));
+                return sendInteractive(client, m, formatStylishReply(`Chat themes:
+${list}
+
+Pick by number: ${pfx}settheme 2
+Or by name: ${pfx}settheme emerald
+Solid color: ${pfx}settheme pink
+Any hex: ${pfx}settheme #ff69b4
+Light + dark: ${pfx}settheme blue navy
+Flat (no doodle): ${pfx}settheme blue nodoodle
+Colors: ${colors}
+Remove: ${pfx}settheme clear`));
             }
 
             if (typeof client.setChatTheme !== 'function' || typeof client.setChatThemeColor !== 'function') {

@@ -1,13 +1,14 @@
 import { setWarnLimit, getWarnLimit } from '../../database/config.js';
 import middleware from '../../utils/botUtil/middleware.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await middleware(context, async () => {
         const { client, m, body } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `╭─❏ 「 SET WARN LIMIT」
-│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const fmt = (msg) => `${legacyCard(`SET WARN LIMIT`, `\${msg}`)}`;
 
         const current = await getWarnLimit(m.chat);
 
@@ -15,7 +16,14 @@ export default async (context) => {
 
         if (!rawInput) {
             return await client.sendMessage(m.chat, {
-                text: fmt(`Current warn limit for this group: *${current}*\n│ \n│ Usage: .setwarncount <number>\n│ Example: .setwarncount 5\n│ \n│ When a user hits the limit\n│ they get kicked automatically. 😈\n│ Min: 1 — Max: 10`)
+                text: fmt(`Current warn limit for this group: *${current}*
+
+Usage: .setwarncount <number>
+Example: .setwarncount 5
+
+When a user hits the limit
+they get kicked automatically. 😈
+Min: 1 — Max: 10`)
             });
         }
 
@@ -34,7 +42,8 @@ export default async (context) => {
         await setWarnLimit(m.chat, num);
 
         await client.sendMessage(m.chat, {
-            text: fmt(`✅ Warn limit updated to *${num}*.\n│ Members now get kicked after ${num} warns. 😈`)
+            text: fmt(`✅ Warn limit updated to *${num}*.
+Members now get kicked after ${num} warns. 😈`)
         });
     });
 };

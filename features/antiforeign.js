@@ -1,6 +1,8 @@
 import { getGroupSettings } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
+import { legacyCard } from '../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 
@@ -59,8 +61,8 @@ export default async (client, event) => {
                 try {
                     await client.groupParticipantsUpdate(event.id, [resolvedJid], 'remove');
                     await client.sendMessage(event.id, {
-                        text: `╭─❏ 「 ANTIFOREIGN」
-│ 🚫 @${pNum} was removed.\n│ Foreign numbers not allowed here!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+                        text: `${legacyCard(`ANTIFOREIGN`, `🚫 @\${pNum} was removed.
+Foreign numbers not allowed here!`)}`,
                         mentions: [resolvedJid]
                     });
                 } catch {}

@@ -2,9 +2,11 @@ import { getSettings } from '../../database/config.js';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const formatStylishReply = (message) => {
-    return `╭─❏ 「 GPP 」
-│ \n│ ${message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    return `${legacyCard(`GPP`, `
+\${message}`)}`;
 };
 
 export default async (context) => {

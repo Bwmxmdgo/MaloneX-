@@ -1,4 +1,6 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 const fancyStyles = {
   0: {"0":"0","1":"1","2":"2","3":"3","4":"4","5":"5","6":"6","7":"7","8":"8","9":"9","a":"ค","b":"๖","c":"¢","d":"໓","e":"ē","f":"f","g":"ງ","h":"h","i":"i","j":"ว","k":"k","l":"l","m":"๓","n":"ຖ","o":"໐","p":"p","q":"๑","r":"r","s":"Ş","t":"t","u":"น","v":"ง","w":"ຟ","x":"x","y":"ฯ","z":"ຊ","A":"ค","B":"๖","C":"¢","D":"໓","E":"ē","F":"f","G":"ງ","H":"h","I":"i","J":"ว","K":"k","L":"l","M":"๓","N":"ຖ","O":"໐","P":"p","Q":"๑","R":"r","S":"Ş","T":"t","U":"น","V":"ง","W":"ຟ","X":"x","Y":"ฯ","Z":"ຊ" },
   1: {"0":"0","1":"1","2":"2","3":"3","4":"4","5":"5","6":"6","7":"7","8":"8","9":"9","a":"ą","b":"ც","c":"ƈ","d":"ɖ","e":"ɛ","f":"ʄ","g":"ɠ","h":"ɧ","i":"ı","j":"ʝ","k":"ƙ","l":"Ɩ","m":"ɱ","n":"ŋ","o":"ơ","p":"℘","q":"զ","r":"ཞ","s":"ʂ","t":"ɬ","u":"ų","v":"۷","w":"ῳ","x":"ҳ","y":"ყ","z":"ʑ","A":"ą","B":"ც","C":"ƈ","D":"ɖ","E":"ɛ","F":"ʄ","G":"ɠ","H":"ɧ","I":"ı","J":"ʝ","K":"ƙ","L":"Ɩ","M":"ɱ","N":"ŋ","O":"ơ","P":"℘","Q":"զ","R":"ཞ","S":"ʂ","T":"ɬ","U":"ų","V":"۷","W":"ῳ","X":"ҳ","Y":"ყ","Z":"ʑ" },
@@ -67,15 +69,17 @@ export default {
 
     if (!text) {
       const example = 'MaloneX';
-      let preview = `╭─❏ 「 Fᴀɴᴄʏ Tᴇxᴛ」
-│
-│ Usage: ${prefix}fancy <number> <text>\n│ Example: ${prefix}fancy 1 MaloneX\n│
-│ Available styles (1-${totalStyles}):\n`;
+      let preview = `${legacyCard(`FANCY TExT`, `
+Usage: \${prefix}fancy <number> <text>
+Example: \${prefix}fancy 1 MaloneX
+
+Available styles (1-\${totalStyles}):`)}`;
       for (let i = 0; i < totalStyles; i++) {
         const styled = applyStyle(example, i);
-        if (styled) preview += `│ ${i + 1}. ${styled}\n`;
+        if (styled) preview += `${i + 1}. ${styled}
+`;
       }
-      preview += `╰───────────────`;
+      preview += `━━━━━━━━━━━━━━━━━━━━`;
       await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
       return client.sendMessage(m.chat, { text: preview });
     }
@@ -84,16 +88,17 @@ export default {
     const styleNum = parseInt(args[0]);
 
     if (isNaN(styleNum) || styleNum < 1 || styleNum > totalStyles) {
-      return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│
-│ Invalid style number!\n│ Use 1-${totalStyles}\n│ Example: ${prefix}fancy 1 MaloneX\n╰───────────────`);
+      return sendInteractive(client, m, `${legacyCard(`ERROR`, `
+Invalid style number!
+Use 1-\${totalStyles}
+Example: \${prefix}fancy 1 MaloneX`)}`);
     }
 
     const inputText = args.slice(1).join(' ');
     if (!inputText) {
-      return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│
-│ No text provided!\n│ ${prefix}fancy ${styleNum} Your Text Here\n╰───────────────`);
+      return sendInteractive(client, m, `${legacyCard(`ERROR`, `
+No text provided!
+\${prefix}fancy \${styleNum} Your Text Here`)}`);
     }
 
     try {
@@ -103,9 +108,9 @@ export default {
       await client.sendMessage(m.chat, { text: styledText });
     } catch (error) {
       await client.sendMessage(m.chat, { react: { text: '', key: m.reactKey } }).catch(() => {});
-      await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│
-│ Failed to apply fancy style.\n│ Try again or use a different number.\n╰───────────────`);
+      await sendInteractive(client, m, `${legacyCard(`ERROR`, `
+Failed to apply fancy style.
+Try again or use a different number.`)}`);
     }
   }
 };

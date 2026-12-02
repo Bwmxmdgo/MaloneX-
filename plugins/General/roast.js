@@ -1,5 +1,7 @@
 import { getAnime } from '../../lib/toxicApi.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const ROASTS = [
     "Your WiFi password is probably 'password123'. Clown behaviour.",
     "You're the reason shampoo bottles say 'lather, rinse, repeat' — because some people need extra instructions.",
@@ -40,8 +42,9 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '🔥', key: m.reactKey } });
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
         await client.sendMessage(m.chat, {
-            text: `╭─❏ 「 Rᴏᴀsᴛ」
-│ 🎯 Target: ${target}\n│ \n│ ${roast}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+            text: `${legacyCard(`ROAsT`, `🎯 Target: \${target}
+
+\${roast}`)}`,
             mentions: [mentioned]
         });
     }

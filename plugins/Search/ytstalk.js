@@ -1,10 +1,12 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { nexrayGet } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `╭─❏ 「 YOUTUBE CHANNEL」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const fmt = (msg) => `${legacyCard(`YOUTUBE CHANNEL`, `\${msg}`)}`;
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, fmt(`Example: ${prefix}ytstalk username`));
@@ -16,18 +18,18 @@ export default async (context) => {
     const ch = d.channel || d;
     const lines = [
       `📺 Name: ${ch.name || ch.username || '-'}`,
-      `│ Username: ${ch.username || username}`,
-      `│ Subscribers: ${ch.subscriberCount || '-'}`,
-      `│ Videos: ${ch.videoCount || '-'}`,
-      `│ Channel: ${ch.channelUrl || '-'}`,
-      `│ Description: ${(ch.description || '-').slice(0, 200)}`
+      `Username: ${ch.username || username}`,
+      `Subscribers: ${ch.subscriberCount || '-'}`,
+      `Videos: ${ch.videoCount || '-'}`,
+      `Channel: ${ch.channelUrl || '-'}`,
+      `Description: ${(ch.description || '-').slice(0, 200)}`
     ];
     const videos = Array.isArray(d.latest_videos) ? d.latest_videos.slice(0, 5) : [];
     if (videos.length) {
-      lines.push('│', '│ Latest videos:');
+      lines.push('', 'Latest videos:');
       videos.forEach((v, i) => {
-        lines.push(`│ ${i + 1}. ${(v.title || '').slice(0, 60)}`);
-        if (v.url) lines.push(`│ ${v.url}`);
+        lines.push(`${i + 1}. ${(v.title || '').slice(0, 60)}`);
+        if (v.url) lines.push(`${v.url}`);
       });
     }
     const avatar = ch.avatar || ch.avatarUrl || ch.thumbnail;

@@ -1,6 +1,8 @@
 import { getGroupSettings, addWarn, resetWarn, getWarnLimit } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
+import { legacyCard } from '../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
@@ -12,7 +14,7 @@ const _pNum = (p) => {
     return _num(p.lid || base);
 };
 const isDevJid = (jid) => OWNER_NUMBERS.includes(_num(jid));
-const fmt = (msg) => `╭─❏ 「 ANTILINKGC 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const fmt = (msg) => `${legacyCard(`ANTILINKGC`, `\${msg}`)}`;
 
 const WA_LINK_RE = /(?:https?:\/\/)?(?:www\.)?(?:chat\.whatsapp\.com\/[A-Za-z0-9]+|whatsapp\.com\/channel\/[A-Za-z0-9_-]+)/i;
 
@@ -57,7 +59,8 @@ export default async (client, m) => {
 
         if (!isBotAdmin) {
             await client.sendMessage(m.chat, {
-                text: fmt(`@${username} sent a WhatsApp group/channel link.\nMake me admin so I can act.`),
+                text: fmt(`@${username} sent a WhatsApp group/channel link.
+Make me admin so I can act.`),
                 mentions: [sender]
             });
             return;
@@ -76,7 +79,8 @@ export default async (client, m) => {
 
         if (mode === 'delete' || mode === 'on') {
             await client.sendMessage(m.chat, {
-                text: fmt(`🚫 @${username}, WhatsApp group/channel links are not allowed here.\n│ Message deleted.`),
+                text: fmt(`🚫 @${username}, WhatsApp group/channel links are not allowed here.
+Message deleted.`),
                 mentions: [sender]
             });
             return;
@@ -86,7 +90,8 @@ export default async (client, m) => {
             try {
                 await client.groupParticipantsUpdate(m.chat, [sender], 'remove');
                 await client.sendMessage(m.chat, {
-                    text: fmt(`🚨 @${username} KICKED!\n│ Reason: WhatsApp group/channel links are not allowed here.`),
+                    text: fmt(`🚨 @${username} KICKED!
+Reason: WhatsApp group/channel links are not allowed here.`),
                     mentions: [sender]
                 });
             } catch {}
@@ -101,12 +106,18 @@ export default async (client, m) => {
             await resetWarn(m.chat, username);
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
             await client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${username} KICKED!\n│ Reason: WhatsApp group/channel links are not allowed here.\n│ Warns: ${newCount}/${MAX_WARNS}`),
+                text: fmt(`🚨 @${username} KICKED!
+Reason: WhatsApp group/channel links are not allowed here.
+Warns: ${newCount}/${MAX_WARNS}`),
                 mentions: [sender]
             });
         } else {
             await client.sendMessage(m.chat, {
-                text: fmt(`⚠️ @${username}, warned!\n│ Reason: WhatsApp group/channel links are not allowed here.\n│ Message deleted.\n│ Warns: ${newCount}/${MAX_WARNS}\n│ ${remaining} warnings remaining.`),
+                text: fmt(`⚠️ @${username}, warned!
+Reason: WhatsApp group/channel links are not allowed here.
+Message deleted.
+Warns: ${newCount}/${MAX_WARNS}
+${remaining} warnings remaining.`),
                 mentions: [sender]
             });
         }

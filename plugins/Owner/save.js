@@ -1,5 +1,7 @@
 import { downloadContentFromMessage } from '@whiskeysockets/baileys';
   
+import { legacyCard } from '../../lib/brand.js';
+
   async function _dlMedia(client, m) {
       const mtype = m.quoted.mtype || '';
       const typeMap = {
@@ -33,12 +35,14 @@ import { downloadContentFromMessage } from '@whiskeysockets/baileys';
               return client.sendMessage(m.chat, {
                   text:
                       `` +
-                      `╭─❏ 「 SAVE」
+                      `${legacyCard(`SAVE`, ``)}` +
+                      `
 ` +
-                      `│ \n` +
-                      `│ Reply to something first, genius.\n` +
-                      `╰───────────────\n` +
-                      `> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                      `Reply to something first, genius.
+` +
+                      `━━━━━━━━━━━━━━━━━━━━
+` +
+                      `> 👑 *MaloneX*`
               });
           }
 

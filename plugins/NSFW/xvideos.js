@@ -2,17 +2,19 @@ import axios from 'axios';
 import * as cheerio from 'cheerio';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     const { client, m, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     if (!text) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 XVIDEOS」\n│ Provide a search query.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`XVIDEOS`, `Provide a search query.`)}`);
     }
     if (text.length > 150) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `╭─❏ 「 XVIDEOS」\n│ Keep the query under 150 characters.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`XVIDEOS`, `Keep the query under 150 characters.`)}`);
     }
 
     const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36';
@@ -33,8 +35,9 @@ export default async (context) => {
 
         if (!firstHref) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 XVIDEOS 」
-│ \n│ No results for "${text}".\n│ Try different keywords.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`XVIDEOS`, `
+No results for "\${text}".
+Try different keywords.`)}`);
         }
 
         const videoUrl = `https://www.xvideos.com${firstHref}`;
@@ -52,8 +55,9 @@ export default async (context) => {
         const mp4Url = highUrl || lowUrl;
         if (!mp4Url) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 XVIDEOS 」
-│ \n│ Found it but no MP4 link.\n│ Try a different search, genius.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`XVIDEOS`, `
+Found it but no MP4 link.
+Try a different search, genius.`)}`);
         }
 
         const cleanTitle = `${videoTitle.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 60)}`;
@@ -64,8 +68,9 @@ export default async (context) => {
             video: { url: mp4Url },
             mimetype: 'video/mp4',
             fileName: `${cleanTitle}.mp4`,
-            caption: `╭─❏ 「 XVIDEOS」
-│ *${videoTitle.slice(0, 80)}*\n│ \n│ NSFW result.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+            caption: `${legacyCard(`XVIDEOS`, `*\${videoTitle.slice(0, 80)}*
+
+NSFW result.`)}`,
             contextInfo: {
                 externalAdReply: {
                     title: videoTitle.length > 80 ? videoTitle.substring(0, 77) + '...' : videoTitle,
@@ -77,7 +82,7 @@ export default async (context) => {
 
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-        sendInteractive(client, m, `╭─❏ 「 ERROR」
-│ Something went wrong.\n│ ${error.message?.slice(0, 60)}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        sendInteractive(client, m, `${legacyCard(`ERROR`, `Something went wrong.
+\${error.message?.slice(0, 60)}`)}`);
     }
 };

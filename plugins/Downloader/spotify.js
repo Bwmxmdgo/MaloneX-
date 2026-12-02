@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveSpotify, mediaBuffer } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
   name: 'spotify',
   aliases: ['spotifydl', 'spoti', 'spt'],
@@ -13,12 +15,12 @@ export default {
       const query = (text || '').trim();
       if (!query) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, "╭─❏ 「 SPOTIFY」\n│ Give me a song name or a Spotify link.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗");
+        return sendInteractive(client, m, legacyCard(`SPOTIFY`, `Give me a song name or a Spotify link.`));
       }
 
       if (query.length > 200) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, "╭─❏ 「 SPOTIFY」\n│ Song title longer than my patience. 200 chars MAX!\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗");
+        return sendInteractive(client, m, legacyCard(`SPOTIFY`, `Song title longer than my patience. 200 chars MAX!`));
       }
 
       const song = await resolveSpotify(query);
@@ -48,13 +50,14 @@ export default {
         document: buf,
         mimetype: 'audio/mpeg',
         fileName: `${filename.replace(/[<>:"/\\|?*]/g, '_')}.mp3`,
-        caption: `╭─❏ 「 SPOTIFY」\n│ ${filename} - ${artist}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+        caption: `${legacyCard(`SPOTIFY`, `\${filename} - \${artist}`)}`
       });
 
     } catch (error) {
       console.error('Spotify error:', error);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      await sendInteractive(client, m, `╭─❏ 「 SPOTIFY ERROR」\n│ Download failed.\n│ ${error.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      await sendInteractive(client, m, `${legacyCard(`SPOTIFY ERROR`, `Download failed.
+\${error.message}`)}`);
     }
   }
 };

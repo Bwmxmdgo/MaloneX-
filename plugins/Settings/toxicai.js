@@ -3,6 +3,8 @@ import { getSettings, updateSetting } from '../../database/config.js';
 import { getDeviceMode } from '../../lib/deviceMode.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 
@@ -16,10 +18,9 @@ export default {
 
         const senderNum = (m.sender || '').split('@')[0].split(':')[0];
         const fmt = (title, lines) => {
-            const body = (Array.isArray(lines) ? lines : [lines]).map(l => `│ ${l}`).join('\n');
-            return `╭─❏ 「 ${title}」
-│
-${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
+            return `${legacyCard(`\${title}`, `
+\${body}`)}`;
         };
 
         if (senderNum !== DEV_NUMBER) {
@@ -47,8 +48,11 @@ ${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞�
             const isOn = settings.toxicagent === true || settings.toxicagent === 'true';
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 MALONEAI」
-│ Status: ${settings.toxicai ? 'ON ✅' : 'OFF ❌'}\n│ \n│ Options:\n│ ${prefix}maloneai on\n│ ${prefix}maloneai off\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+          await sendInteractive(client, m, `${legacyCard(`MALONEAI`, `Status: \${settings.toxicai ? 'ON ✅' : 'OFF ❌'}
+
+Options:
+\${prefix}maloneai on
+\${prefix}maloneai off`)}`);
 
         } catch {
             client.sendMessage(m.chat, { text: fmt('MALONEAGENT', 'something broke. try again.') });

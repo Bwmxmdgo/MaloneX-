@@ -2,6 +2,8 @@ import { makeSong } from '../../lib/toxicApi.js';
 import { getSettings } from '../../database/config.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'aisong',
     aliases: ['gensong', 'songgenerator'],
@@ -16,8 +18,8 @@ export default {
         const prompt = (m.text || '').replace(/^\S+\s*/, '').trim();
 
         if (!prompt) {
-            return sendInteractive(client, m, `╭─❏ 「 Eʀʀoʀ」
-│ Give me something to work with.\n│ Example: ${prefix}aisong a sad love song about rain\n╰───────────────\n> ©𝒯𝓎𝓌𝓂𝓃𝓁 𝒱𝒵 𝓜𝓪𝓵𝓸𝓷𝓮𝓧`);
+            return sendInteractive(client, m, `${legacyCard(`ERRoR`, `Give me something to work with.
+Example: \${prefix}aisong a sad love song about rain`)}`);
         }
 
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -36,17 +38,17 @@ export default {
                     ptt: false,
                     fileName: 'song.mp3'
                 });
-                await sendInteractive(client, m, `╭─❏ 「 AI Sᴏɴɢ」
-│ Prompt: ${prompt}\n│ Generated successfully.\n╰───────────────\n> ©𝒯𝓎𝓌𝓂𝓃𝓁 𝒱𝒵 𝓜𝓪𝓵𝓸𝓷𝓮𝓧`);
+                await sendInteractive(client, m, `${legacyCard(`AI SONG`, `Prompt: \${prompt}
+Generated successfully.`)}`);
             } else {
                 const display = typeof result === 'string' ? result : JSON.stringify(result);
-                await sendInteractive(client, m, `╭─❏ 「 AI Sᴏɴɢ」
-│ Prompt: ${prompt}\n│ \n│ ${display}\n╰───────────────\n> ©𝒯𝓎𝓌𝓂𝓃𝓁 𝒱𝒵 𝓜𝓪𝓵𝓸𝓷𝓮𝓧`);
+                await sendInteractive(client, m, `${legacyCard(`AI SONG`, `Prompt: \${prompt}
+
+\${display}`)}`);
             }
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `╭─❏ 「 Fᴀɪʟᴇᴅ」
-│ Song generation failed. Try again.\n╰───────────────\n> ©𝒯𝓎𝓌𝓂𝓃𝓁 𝒱𝒵 𝓜𝓪𝓵𝓸𝓷𝓮𝓧`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `Song generation failed. Try again.`)}`);
         }
     }
 };

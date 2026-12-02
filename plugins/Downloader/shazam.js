@@ -1,6 +1,8 @@
 import acrcloud from 'acrcloud';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     const { client, m } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -16,8 +18,7 @@ export default async (context) => {
 
         if (!m.quoted) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 SHAZAM 」
-│ Quote an audio or video message.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`SHAZAM`, `Quote an audio or video message.`)}`);
         }
 
         const p = m.quoted ? m.quoted : m;
@@ -26,25 +27,18 @@ export default async (context) => {
         const { status, metadata } = await acr.identify(buffer);
         if (status.code !== 0) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 SHAZAM 」
-│ Song not recognized.\n│ Your audio is as indecipherable as your life choices.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`SHAZAM`, `Song not recognized.
+Your audio is as indecipherable as your life choices.`)}`);
         }
 
         const { title, artists, album, genres, release_date } = metadata.music[0];
-        let txt = `╭─❏ 「 SHAZAM」
-`;
-        txt += `╭─❏ 「 SHAZAM 」
-│ Title: ${title}\n`;
-        if (artists) txt += `╭─❏ 「 SHAZAM 」
-│ Artists: ${artists.map(v => v.name).join(', ')}\n`;
-        if (album) txt += `╭─❏ 「 SHAZAM 」
-│ Album: ${album.name}\n`;
-        if (genres) txt += `╭─❏ 「 SHAZAM 」
-│ Genres: ${genres.map(v => v.name).join(', ')}\n`;
-        if (release_date) txt += `╭─❏ 「 SHAZAM 」
-│ Release: ${release_date}\n`;
-        txt += `╭─❏ 「 SHAZAM 」
-╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        let txt = `${legacyCard(`SHAZAM`, ``)}`;
+        txt += `${legacyCard(`SHAZAM`, `Title: \${title}`)}`;
+        if (artists) txt += `${legacyCard(`SHAZAM`, `Artists: \${artists.map(v => v.name).join(', ')}`)}`;
+        if (album) txt += `${legacyCard(`SHAZAM`, `Album: \${album.name}`)}`;
+        if (genres) txt += `${legacyCard(`SHAZAM`, `Genres: \${genres.map(v => v.name).join(', ')}`)}`;
+        if (release_date) txt += `${legacyCard(`SHAZAM`, `Release: \${release_date}`)}`;
+        txt += `${legacyCard(`SHAZAM`, ``)}`;
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         await sendInteractive(client, m, txt);
@@ -52,7 +46,7 @@ export default async (context) => {
     } catch (error) {
         console.error('Music recognition error:', error);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-        await sendInteractive(client, m, `╭─❏ 「 SHAZAM ERROR」
-│ Music recognition failed.\n│ ${error.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`SHAZAM ERROR`, `Music recognition failed.
+\${error.message}`)}`);
     }
 };

@@ -1,13 +1,15 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { resolveYoutubeVideo, mediaBuffer, isYoutubeUrl, youtubeSearch } from '../../lib/downloaderChain.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
   const { client, m, text } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `╭─❏ 「 VIDEO」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+  const fmt = (msg) => `${legacyCard(`VIDEO`, `\${msg}`)}`;
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, fmt('Type a title or YouTube link.\n│ Example: .video PIXY LEGACY'));
+    return sendInteractive(client, m, fmt('Type a title or YouTube link.\nExample: .video PIXY LEGACY'));
   }
   try {
     let url = text.trim();
@@ -30,12 +32,14 @@ export default async (context) => {
       video: buf,
       mimetype: 'video/mp4',
       fileName: `${title}.mp4`,
-      caption: `*${title}*\n${media.channel || video?.channel || ''} · ${media.duration || video?.duration || ''}`.trim()
+      caption: `*${title}*
+${media.channel || video?.channel || ''} · ${media.duration || video?.duration || ''}`.trim()
     }, { quoted: m });
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
   } catch (error) {
     console.error('Video error:', error);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    await sendInteractive(client, m, fmt(`Download failed.\n│ ${error.message || error}`));
+    await sendInteractive(client, m, fmt(`Download failed.
+${error.message || error}`));
   }
 };

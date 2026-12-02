@@ -1,6 +1,8 @@
 import middleware from '../../utils/botUtil/middleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await middleware(context, async () => {
         const { client, m, isBotAdmin } = context;
@@ -8,11 +10,11 @@ export default async (context) => {
 
         if (!m.isGroup) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 XKILL」\n│ This command is meant for groups.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`XKILL`, `This command is meant for groups.`)}`);
         }
         if (!isBotAdmin) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 XKILL」\n│ I need admin privileges.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`XKILL`, `I need admin privileges.`)}`);
         }
 
         const normalizeJid = (jid) => {
@@ -47,8 +49,10 @@ export default async (context) => {
         });
 
         await client.sendMessage(m.chat, { react: { text: '⚠️', key: m.reactKey } });
-        await sendInteractive(client, m, `╭─❏ 「 TERMINATION」
-│ GROUP TERMINATION INITIATED\n│ Removing ${usersToKick.length} participants.\n│ The group will be renamed.\n│ THIS PROCESS CANNOT BE STOPPED.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`TERMINATION`, `GROUP TERMINATION INITIATED
+Removing \${usersToKick.length} participants.
+The group will be renamed.
+THIS PROCESS CANNOT BE STOPPED.`)}`);
 
         try { await client.groupUpdateSubject(m.chat, "Group Terminated"); } catch (e) {}
         try { await client.groupUpdateDescription(m.chat, "Terminated by MaloneX\n\nThis group was closed by an admin."); } catch (e) {}
@@ -64,7 +68,8 @@ export default async (context) => {
         }
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        await sendInteractive(client, m, `╭─❏ 「 COMPLETE」
-│ TERMINATION COMPLETE\n│ All participants removed.\n│ Group secured.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`COMPLETE`, `TERMINATION COMPLETE
+All participants removed.
+Group secured.`)}`);
     });
 };

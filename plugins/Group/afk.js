@@ -1,6 +1,8 @@
 import { setAfk, removeAfk, isAfk } from '../../features/afk.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'afk',
     alias: ['away', 'brb'],
@@ -14,14 +16,14 @@ export default {
         if (isAfk(senderNum)) {
             removeAfk(senderNum);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 AFK 」
-│ AFK removed. Welcome back, ghost. 👁️\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`AFK`, `AFK removed. Welcome back, ghost. 👁️`)}`);
         }
 
         setAfk(senderNum, reason);
         return client.sendMessage(m.chat, {
-            text: `╭─❏ 「 AFK SET」
-│ @${senderNum} went AFK.\n│ Reason: ${reason}\n│ Don't bother them. 🚫\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`,
+            text: `${legacyCard(`AFK SET`, `@\${senderNum} went AFK.
+Reason: \${reason}
+Don't bother them. 🚫`)}`,
             mentions: [m.sender]
         });
     }

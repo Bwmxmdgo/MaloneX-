@@ -3,7 +3,9 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { downloadContentFromMessage, downloadMediaMessage } from '@whiskeysockets/baileys';
 import Jimp from 'jimp-legacy';
 
-const fmt = (title, msg) => `╭─❏ 「 ${title}」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (title, msg) => `${legacyCard(`\${title}`, `\${msg}`)}`;
 
 const streamToBuffer = async (stream) => {
     const chunks = [];

@@ -12,6 +12,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 import { getGreeting } from '../../lib/language.js';
 import { getCommandCategories } from '../../lib/menuCommands.js';
+import { openMenuSession } from '../../lib/menuSession.js';
 import { BRAND, version, timeGreeting, row, rule, footer, menuHead, note, ICON } from '../../lib/brand.js';
 
 const getTimeGreeting = () => {
@@ -32,74 +33,31 @@ const locationQuoted = (pushName) => ({
     }
 });
 
-const activeCatMenus = new Map();
-
-const unwrapContent = (rawMsg) => {
-    let content = rawMsg?.message;
-    while (content) {
-        if (content.deviceSentMessage?.message) { content = content.deviceSentMessage.message; continue; }
-        if (content.ephemeralMessage?.message) { content = content.ephemeralMessage.message; continue; }
-        if (content.viewOnceMessage?.message) { content = content.viewOnceMessage.message; continue; }
-        if (content.viewOnceMessageV2?.message) { content = content.viewOnceMessageV2.message; continue; }
-        if (content.viewOnceMessageV2Extension?.message) { content = content.viewOnceMessageV2Extension.message; continue; }
-        break;
-    }
-    return content;
-};
-
-const resolveChatIds = async (client, chat) => {
-    const ids = new Set([chat]);
-    try {
-        const lm = client.signalRepository?.lidMapping;
-        if (lm?.getPNForLID && chat.endsWith('@lid')) {
-            const pn = await lm.getPNForLID(chat);
-            if (pn) ids.add(pn);
-        }
-        if (lm?.getLIDForPN && chat.endsWith('@s.whatsapp.net')) {
-            const lid = await lm.getLIDForPN(chat);
-            if (lid) ids.add(lid);
-        }
-    } catch {}
-    return ids;
-};
-
 const registerCategoryHandler = async (client, m, pict, categories) => {
-    const key = m.chat + '|' + m.sender;
-    if (activeCatMenus.has(key)) {
-        client.ev.off('messages.upsert', activeCatMenus.get(key).handler);
-        activeCatMenus.delete(key);
-    }
-    const chatIds = await resolveChatIds(client, m.chat);
-    const handler = async (update) => {
-        try {
-            const msg = update.messages?.[0];
-            if (!msg?.message || !chatIds.has(msg.key.remoteJid)) return;
-            const content = unwrapContent(msg);
-            const resp = content?.interactiveResponseMessage?.nativeFlowResponseMessage;
-            if (!resp) return;
-            let params = {};
-            try { params = JSON.parse(resp.paramsJson || '{}'); } catch { return; }
-            const selectedId = params.id || params.selectedId;
-            if (!selectedId?.startsWith('menu_cat_')) return;
+    // Interactive category picker routed through the hardened menu-session
+    // engine (batch-safe, LID-aware, deduped, expiring, never silently fails).
+    await openMenuSession(client, m, {
+        ttlMs: 600000,
+        render: () => ({ image: pict }),
+        onSelect: async (selectedId, ctx) => {
+            if (!selectedId?.startsWith('menu_cat_')) return null;
             const catName = selectedId.replace('menu_cat_', '');
             const cat = categories.find(c => c.name === catName);
-            if (!cat) return;
+            if (!cat) return null;
             const text =
                 `${ICON.menu} *${BRAND.upper} · ${cat.name}*\n` + rule() + '\n' +
                 cat.commands.map(c => `• *${c}*`).join('\n') + '\n' + rule() + '\n' +
                 footer(BRAND.taglines.menu);
-            await client.sendMessage(m.chat, { image: pict, caption: text, mentions: [m.sender] }, { quoted: msg });
-        } catch (e) {
+            if (pict) {
+                try {
+                    return await client.sendMessage(m.chat, { image: pict, caption: text, mentions: [m.sender] }, { quoted: ctx.message });
+                } catch (e) {
+                    console.log('⚠️ [menu] category image failed, sending text:', e?.message?.split('\n')[0]);
+                }
+            }
+            return client.sendMessage(m.chat, { text, mentions: [m.sender] });
         }
-    };
-    client.ev.on('messages.upsert', handler);
-    activeCatMenus.set(key, { handler });
-    setTimeout(() => {
-        if (activeCatMenus.has(key)) {
-            client.ev.off('messages.upsert', activeCatMenus.get(key).handler);
-            activeCatMenus.delete(key);
-        }
-    }, 600000);
+    });
 };
 
 export default {
@@ -118,8 +76,12 @@ export default {
         if (cleanText !== '' && !['menu', 'commands', 'list', 'cmds', 'm', 'help', 'cmd', 'commandlist', 'allcmds'].includes(firstWord)) {
             const commandName = cleanText.split(' ')[0];
             return sendInteractive(client, m,
-                `*${ICON.error} ${BRAND.upper} · MENU*\n` + rule() + '\n' +
-                `*❌ UNEXPECTED TEXT*\n\nText after "${commandName}" was ignored.\n` +
+                `*${ICON.error} ${BRAND.upper} · MENU*
+` + rule() + '\n' +
+                `*❌ UNEXPECTED TEXT*
+
+Text after "${commandName}" was ignored.
+` +
                 note(`Use ${prefix}menu on its own.`) + '\n' + rule() + '\n' + footer());
         }
 
@@ -134,7 +96,8 @@ export default {
         const menuCaption = menuHeadLines.join('\n');
 
         const menuText =
-            `${ICON.menu} *${BRAND.upper} · MENU*\n` + rule() + '\n' + menuCaption + '\n' + rule() + '\n' + footer(BRAND.taglines.menu);
+            `${ICON.menu} *${BRAND.upper} · MENU*
+` + rule() + '\n' + menuCaption + '\n' + rule() + '\n' + footer(BRAND.taglines.menu);
 
         const sections = [
             {
@@ -175,23 +138,41 @@ export default {
 
         if (device === 'ios') {
             const iosMenuText =
-                `${ICON.menu} *${BRAND.upper} · MENU*\n` + rule() + '\n' +
-                `*${BRAND.name.toUpperCase()}* — _${BRAND.tagline}_\n` +
+                `${ICON.menu} *${BRAND.upper} · MENU*
+` + rule() + '\n' +
+                `*${BRAND.name.toUpperCase()}* — _${BRAND.tagline}_
+` +
                 menuHead({ senderName, prefix, mode, totalCommands }).join('\n') + '\n' + rule() + '\n' +
-                `*▸ CORE*\n` +
-                `• ${prefix}fullmenu — all commands\n` +
-                `• ${prefix}dev — developer contact\n` +
-                `• ${prefix}bug — report a bug\n\n` +
-                `*▸ INFO*\n` +
-                `• ${prefix}ping — bot speed\n` +
-                `• ${prefix}settings — bot settings\n` +
-                `• ${prefix}mode — toggle mode\n` +
-                `• ${prefix}uptime — bot uptime\n\n` +
-                `*▸ CATEGORIES*\n` +
-                `• ${prefix}generalmenu · ${prefix}settingsmenu · ${prefix}ownermenu\n` +
-                `• ${prefix}groupmenu · ${prefix}aimenu · ${prefix}downloadmenu\n` +
-                `• ${prefix}editingmenu · ${prefix}effectsmenu · ${prefix}utilsmenu\n` +
-                `• ${prefix}privacymenu\n` + rule() + '\n' + footer(BRAND.taglines.menu);
+                `*▸ CORE*
+` +
+                `• ${prefix}fullmenu — all commands
+` +
+                `• ${prefix}dev — developer contact
+` +
+                `• ${prefix}bug — report a bug
+
+` +
+                `*▸ INFO*
+` +
+                `• ${prefix}ping — bot speed
+` +
+                `• ${prefix}settings — bot settings
+` +
+                `• ${prefix}mode — toggle mode
+` +
+                `• ${prefix}uptime — bot uptime
+
+` +
+                `*▸ CATEGORIES*
+` +
+                `• ${prefix}generalmenu · ${prefix}settingsmenu · ${prefix}ownermenu
+` +
+                `• ${prefix}groupmenu · ${prefix}aimenu · ${prefix}downloadmenu
+` +
+                `• ${prefix}editingmenu · ${prefix}effectsmenu · ${prefix}utilsmenu
+` +
+                `• ${prefix}privacymenu
+` + rule() + '\n' + footer(BRAND.taglines.menu);
             await client.sendMessage(m.chat, {
                 text: iosMenuText, mentions: [m.sender]
             });
@@ -241,7 +222,8 @@ export default {
                     },
                     body: { text: menuCaption },
                     footer: {
-                        text: `${footer(BRAND.taglines.menu)}\n> ${prefix}menu2 (full list) · ${prefix}menu3 (numbered)`
+                        text: `${footer(BRAND.taglines.menu)}
+> ${prefix}menu2 (full list) · ${prefix}menu3 (numbered)`
                     },
                     nativeFlowMessage: {
                         buttons: [

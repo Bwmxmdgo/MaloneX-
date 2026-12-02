@@ -2,12 +2,14 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { generateAndSendReport } from '../../features/autoreport.js';
 import { getGroupSettings, updateGroupSetting } from '../../database/config.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const _intervals = new Map();
 const _lastReportTimes = new Map();
 
 const REPORT_INTERVAL = 24 * 60 * 60 * 1000;
 
-const fmt = (msg) => `╭─❏ 「 AUTOREPORT」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const fmt = (msg) => `${legacyCard(`AUTOREPORT`, `\${msg}`)}`;
 
 async function runReport(client, jid) {
     const result = await generateAndSendReport(client, jid);
@@ -59,7 +61,7 @@ export default {
             const ok = await runReport(client, m.chat);
             if (ok) {
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                return sendInteractive(client, m, fmt('Daily report posted to group status!\n│ Next auto-report in 24 hours.\n│ \n│ Turn off anytime: ' + (prefix || '.') + 'autoreport off'));
+                return sendInteractive(client, m, fmt('Daily report posted to group status!\nNext auto-report in 24 hours.\n\nTurn off anytime: ' + (prefix || '.') + 'autoreport off'));
             } else {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, fmt('Failed to generate report. Not enough chat data yet.'));
@@ -72,7 +74,7 @@ export default {
             } catch {}
             startAutoReport(client, m.chat);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return sendInteractive(client, m, fmt('Auto-report ENABLED!\n│ I will post group stats to status every 24 hours.\n│ \n│ Turn off: ' + (prefix || '.') + 'autoreport off'));
+            return sendInteractive(client, m, fmt('Auto-report ENABLED!\nI will post group stats to status every 24 hours.\n\nTurn off: ' + (prefix || '.') + 'autoreport off'));
         }
 
         if (['off', 'disable', 'stop', 'false'].includes(arg)) {
@@ -81,7 +83,7 @@ export default {
             } catch {}
             stopAutoReport(m.chat);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, fmt('Auto-report DISABLED.\n│ No more daily spam to your group status.'));
+            return sendInteractive(client, m, fmt('Auto-report DISABLED.\nNo more daily spam to your group status.'));
         }
 
         const gs = await getGroupSettings(m.chat);
@@ -93,7 +95,15 @@ export default {
             : 'Never';
 
         await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, fmt(`Auto-report is currently *${isEnabled ? 'ON' : 'OFF'}*\n│ Last report: ${timeStr}\n│ \n│ Usage:\n│ ${(prefix || '.')}autoreport on — enable daily reports\n│ ${(prefix || '.')}autoreport off — disable\n│ ${(prefix || '.')}autoreport now — post report immediately\n│ \n│ Aliases: ${(prefix || '.')}autorp, ${(prefix || '.')}arp`));
+        return sendInteractive(client, m, fmt(`Auto-report is currently *${isEnabled ? 'ON' : 'OFF'}*
+Last report: ${timeStr}
+
+Usage:
+${(prefix || '.')}autoreport on — enable daily reports
+${(prefix || '.')}autoreport off — disable
+${(prefix || '.')}autoreport now — post report immediately
+
+Aliases: ${(prefix || '.')}autorp, ${(prefix || '.')}arp`));
     }
 };
 

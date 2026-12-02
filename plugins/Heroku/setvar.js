@@ -3,6 +3,8 @@ import { herokuAppName, getHerokuApiKey } from '../../config/settings.js';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js'; 
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     await ownerMiddleware(context, async () => {
         const herokuApiKey = getHerokuApiKey();
@@ -10,13 +12,15 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
         if (!herokuAppName || !herokuApiKey) {
-            await sendInteractive(client, m, "╭─❏ 「 SETVAR」\n│ Heroku app name or API key not set.\n│ Set HEROKU_APP_NAME and HEROKU_API_KEY first.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗");
+            await sendInteractive(client, m, legacyCard(`SETVAR`, `Heroku app name or API key not set.
+Set HEROKU_APP_NAME and HEROKU_API_KEY first.`));
             return;
         }
 
         if (!text) {
-            await sendInteractive(client, m, `╭─❏ 「 SETVAR」
-│ Provide a variable and value.\n│ Format: ${prefix}setvar VAR_NAME=VALUE\n│ Example: ${prefix}setvar MYCODE=254\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`SETVAR`, `Provide a variable and value.
+Format: \${prefix}setvar VAR_NAME=VALUE
+Example: \${prefix}setvar MYCODE=254`)}`);
             return;
         }
 
@@ -34,23 +38,25 @@ export default async (context) => {
                 );
 
                 if (response.status === 200) {
-                    await sendInteractive(client, m, `╭─❏ 「 SETVAR」
-│ ${varName} updated to "${value}"\n│ Wait 2min for bot to restart, be patient.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                    await sendInteractive(client, m, `${legacyCard(`SETVAR`, `\${varName} updated to "\${value}"
+Wait 2min for bot to restart, be patient.`)}`);
                 } else {
-                    await sendInteractive(client, m, "│ Failed to update the config variable. Try again.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗");
+                    await sendInteractive(client, m, "Failed to update the config variable. Try again.\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*");
                 }
             } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 const errorMessage = error.response?.data || error.message;
-                await sendInteractive(client, m, `╭─❏ 「 HEROKU ERROR」
-│ Failed to set config var.\n│ ${errorMessage}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                await sendInteractive(client, m, `${legacyCard(`HEROKU ERROR`, `Failed to set config var.
+\${errorMessage}`)}`);
                 console.error("Error updating config var:", errorMessage);
             }
         }
 
         const parts = text.split("=");
         if (parts.length !== 2) {
-            await sendInteractive(client, m, `╭─❏ 「 SETVAR」\n│ Invalid format.\n│ Use: ${prefix}setvar VAR_NAME=VALUE\n│ Example: ${prefix}setvar MYCODE=254\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            await sendInteractive(client, m, `${legacyCard(`SETVAR`, `Invalid format.
+Use: \${prefix}setvar VAR_NAME=VALUE
+Example: \${prefix}setvar MYCODE=254`)}`);
             return;
         }
 

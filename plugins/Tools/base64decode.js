@@ -1,6 +1,8 @@
 import { generateWAMessageFromContent, proto } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'base64decode',
     aliases: ['unbase64', 'debase64', 'frombase64', 'decode64', 'b64decode'],
@@ -20,8 +22,9 @@ export default {
 
         if (!input) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Bᴀsᴇ64 Dᴇᴄᴏᴅᴇ」
-│ You gave me nothing. Classic.\n│ Usage: .unbase64 SGVsbG8gV29ybGQ=\n│        .debase64 [reply to base64]\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`BAsE64 DECODE`, `You gave me nothing. Classic.
+Usage: .unbase64 SGVsbG8gV29ybGQ=
+       .debase64 [reply to base64]`)}`);
         }
 
         let decoded = '';
@@ -31,14 +34,18 @@ export default {
             if (!decoded || !decoded.trim()) throw new Error('empty result');
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            return sendInteractive(client, m, `╭─❏ 「 Bᴀsᴇ64 Dᴇᴄᴏᴅᴇ」
-│ That's not valid Base64.\n│ Learn what Base64 is first.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`BAsE64 DECODE`, `That's not valid Base64.
+Learn what Base64 is first.`)}`);
         }
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
-        const resultText = `╭─❏ 「 Bᴀsᴇ64 Dᴇᴄᴏᴅᴇ」
-│ 📥 Input (Base64):\n│ ${input.slice(0, 60)}${input.length > 60 ? '...' : ''}\n│ \n│ 📤 Decoded:\n│ \n${decoded}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+        const resultText = `${legacyCard(`BAsE64 DECODE`, `📥 Input (Base64):
+\${input.slice(0, 60)}\${input.length > 60 ? '...' : ''}
+
+📤 Decoded:
+
+\${decoded}`)}`;
 
         try {
             const msg = await generateWAMessageFromContent(m.chat, proto.Message.fromObject({

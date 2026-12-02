@@ -351,7 +351,7 @@ function smsg(conn, m, store, resolvedChatJid = null) {
         text: String(text),
         title: 'MaloneX',
         subtitle: '',
-        footer: '©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗',
+        footer: '👑 *MaloneX*',
         interactiveButtons: [{ name: 'inapp_signup', buttonParamsJson: '{}' }],
         ...options
       });

@@ -3,22 +3,23 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 import { groqChat } from '../../lib/groqChat.js';
 
 
+import { legacyCard } from '../../lib/brand.js';
+
   export default async (context) => {
       const { client, m, text, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
       if (!text) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-          return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Give me something to work with.\n│ Example: ${prefix}gemini What is AI?\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+          return sendInteractive(client, m, `${legacyCard(`ERROR`, `Give me something to work with.
+Example: \${prefix}gemini What is AI?`)}`);
       }
       let _km = {};
       try { _km = await import('../../keys.js'); } catch {}
       const _groqKeys = _km.GROQ_API_KEYS?.length ? _km.GROQ_API_KEYS : [_km.GROQ_API_KEY || process.env.GROQ_KEY_1 || process.env.GROQ_API_KEY || ''].filter(Boolean);
       if (!_groqKeys.length) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-          return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ No GROQ key set. Add GROQ_KEY_1 to env vars.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+          return sendInteractive(client, m, `${legacyCard(`ERROR`, `No GROQ key set. Add GROQ_KEY_1 to env vars.`)}`);
       }
       const _callGroq = async (payload) => {
           const tried = new Set();
@@ -44,13 +45,11 @@ import { groqChat } from '../../lib/groqChat.js';
           await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
           const { reply } = await groqChat({ messages, temperature: 0.7, max_tokens: 1024 });
           await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-          await sendInteractive(client, m, `╭─❏ 「 Gᴇᴍɪɴɪ Rᴇsᴘᴏɴsᴇ」
-│ ${reply}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+          await sendInteractive(client, m, `${legacyCard(`GEMINI REsPONsE`, `\${reply}`)}`);
       } catch (error) {
           console.error('Gemini command error:', error);
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-          return sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Gemini crashed. ${error.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+          return sendInteractive(client, m, `${legacyCard(`ERROR`, `Gemini crashed. \${error.message}`)}`);
       }
   };
   

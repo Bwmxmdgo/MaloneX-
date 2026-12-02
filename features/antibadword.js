@@ -1,6 +1,8 @@
 import { getGroupSettings, addWarn, resetWarn, getWarnLimit, getBadWords } from '../database/config.js';
 import { resolveTargetJid } from '../lib/lidResolver.js';
 
+import { legacyCard } from '../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 
@@ -16,7 +18,7 @@ const _pNum = (p) => {
 
 const isDevJid = (jid) => OWNER_NUMBERS.includes(_num(jid));
 
-const fmt = (msg) => `╭─❏ 「 ANTIBADWORD 」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+const fmt = (msg) => `${legacyCard(`ANTIBADWORD`, `\${msg}`)}`;
 
 const DEFAULT_BAD_WORDS = [
     'fuck', 'fucking', 'fucker', 'motherfucker', 'asshole', 'bitch', 'bastard',
@@ -71,7 +73,8 @@ export default async (client, m) => {
 
         if (!isBotAdmin) {
             await client.sendMessage(m.chat, {
-                text: fmt(`@${username} used a bad word.\nMake me admin to enable enforcement.`),
+                text: fmt(`@${username} used a bad word.
+Make me admin to enable enforcement.`),
                 mentions: [sender] });
             return;
         }
@@ -95,7 +98,9 @@ export default async (client, m) => {
             try {
                 await client.groupParticipantsUpdate(m.chat, [sender], 'remove');
                 await client.sendMessage(m.chat, {
-                    text: fmt(`🚨 @${username} KICKED!\n│ Reason: Bad language\n│ Kick mode enabled.`),
+                    text: fmt(`🚨 @${username} KICKED!
+Reason: Bad language
+Kick mode enabled.`),
                     mentions: [sender]
                 });
             } catch {}
@@ -110,14 +115,22 @@ export default async (client, m) => {
             await resetWarn(m.chat, username);
             try { await client.groupParticipantsUpdate(m.chat, [sender], 'remove'); } catch {}
             await client.sendMessage(m.chat, {
-                text: fmt(`🚨 @${username} KICKED!\n│ Reason: Bad language\n│ Warns: ${newCount}/${MAX_WARNS}\n│ Warn limit reached.\n│ Warn count wiped clean.`),
+                text: fmt(`🚨 @${username} KICKED!
+Reason: Bad language
+Warns: ${newCount}/${MAX_WARNS}
+Warn limit reached.
+Warn count wiped clean.`),
                 mentions: [sender]
             });
             return;
         }
 
         await client.sendMessage(m.chat, {
-            text: fmt(`⚠️ @${username}, warned!\n│ Reason: Bad language\n│ Message deleted.\n│ Warns: ${newCount}/${MAX_WARNS}\n│ ${remaining} warnings remaining.`),
+            text: fmt(`⚠️ @${username}, warned!
+Reason: Bad language
+Message deleted.
+Warns: ${newCount}/${MAX_WARNS}
+${remaining} warnings remaining.`),
             mentions: [sender]
         });
     } catch (err) {

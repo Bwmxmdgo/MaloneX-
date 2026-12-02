@@ -4,6 +4,8 @@ import { commands, aliases } from '../handlers/commandHandler.js';
 import { getConversationHistory, addConversationMessage, clearConversationHistory } from '../database/config.js';
 import { getCachedAllowed } from '../lib/settingsCache.js';
 
+import { legacyCard } from '../lib/brand.js';
+
 let _keyMod = { getNextGroqKey: () => '', markKeyFailed: () => {}, GROQ_API_KEYS: [] };
 try { _keyMod = await import('../keys.js'); } catch {}
 
@@ -39,16 +41,15 @@ function boxWrap(text) {
         if (!t) { processed.push('├'); continue; }
         if (/https?:\/\/\S+/.test(t)) {
             processed.push('├');
-            processed.push(`│ ${t}`);
+            processed.push(`${t}`);
             processed.push('├');
         } else {
-            processed.push(`│ ${line}`);
+            processed.push(`${line}`);
         }
     }
     const body = processed.join('\n');
-    return `╭─❏ 「 MALONEX AI」
-│
-${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    return `${legacyCard(`MALONEX AI`, `
+\${body}`)}`;
 }
 
 function extractCmds(text) {

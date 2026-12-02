@@ -1,11 +1,12 @@
 import middleware from '../../utils/botUtil/middleware.js';
 import { resolveTargetJid } from '../../lib/lidResolver.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const BOX = (title, lines) => {
-    const body = (Array.isArray(lines) ? lines : [lines]).map(l => `│ ${l}`).join('\n');
-    return `╭─❏ 「 ${title}」
-│
-${body}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
+    return `${legacyCard(`\${title}`, `
+\${body}`)}`;
 };
 
 const resolveP = (p, participants) => {

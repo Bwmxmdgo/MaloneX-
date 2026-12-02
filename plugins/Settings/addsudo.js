@@ -3,6 +3,8 @@ import { getSudoUsers, addSudoUser } from '../../database/config.js';
 import { resolvePhoneNumber, resolveSenderJid } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 function cleanPhone(input) {
     if (!input) return '';
     let s = String(input).trim();
@@ -46,33 +48,21 @@ export default async (context) => {
 
         if (!numberToAdd || !/^\d{7,15}$/.test(numberToAdd)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, targetWasUnresolvedLid ? `╭─❏ 「 ADD SUDO」
-│ Couldn't resolve that user's phone number from their LID.
-│ Type the number instead.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` : `╭─❏ 「 ADD SUDO」
-│ Provide a valid number or quote a user.
-│ Spaces, + and dashes are auto-cleaned.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, targetWasUnresolvedLid ? `${legacyCard(`ADD SUDO`, `Couldn't resolve that user's phone number from their LID.
+Type the number instead.`)}` : `${legacyCard(`ADD SUDO`, `Provide a valid number or quote a user.
+Spaces, + and dashes are auto-cleaned.`)}`);
         }
 
         const sudoUsers = await getSudoUsers();
         if (sudoUsers.includes(numberToAdd)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `╭─❏ 「 ADD SUDO」
-│ Already a sudo user.
-│ ${numberToAdd} is already in the list.
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            return sendInteractive(client, m, `${legacyCard(`ADD SUDO`, `Already a sudo user.
+\${numberToAdd} is already in the list.`)}`);
         }
 
         await addSudoUser(numberToAdd);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        return sendInteractive(client, m, `╭─❏ 「 ADD SUDO」
-│ Bow down!
-│ ${numberToAdd} is now a Sudo King!
-╰───────────────
-> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return sendInteractive(client, m, `${legacyCard(`ADD SUDO`, `Bow down!
+\${numberToAdd} is now a Sudo King!`)}`);
     });
 };

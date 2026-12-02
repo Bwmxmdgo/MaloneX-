@@ -3,6 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { legacyCard } from '../../lib/brand.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -15,8 +17,8 @@ export default {
 
     if (text) {
       await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-      return client.sendMessage(m.chat, { text: `╭─❏ 「 Eʀʀᴏʀ」
-│ @${m.sender.split('@')[0].split(':')[0]}, extra input detected.\n│ Just use .test.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗` }, { mentions: [m.sender] });
+      return client.sendMessage(m.chat, { text: `${legacyCard(`ERROR`, `@\${m.sender.split('@')[0].split(':')[0]}, extra input detected.
+Just use .test.`)}` }, { mentions: [m.sender] });
     }
 
     try {
@@ -44,14 +46,14 @@ export default {
         });
       } else {
         console.error('❌ Audio file not found at any of the following paths:', possibleAudioPaths);
-        await sendInteractive(client, m, `╭─❏ 「 Fᴀɪʟᴇᴅ」
-│ Couldn't find test.mp3 in\n│ the MaloneX directory.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        await sendInteractive(client, m, `${legacyCard(`FAILED`, `Couldn't find test.mp3 in
+the MaloneX directory.`)}`);
       }
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       console.error('Error in test command:', error);
-      await sendInteractive(client, m, `╭─❏ 「 Eʀʀᴏʀ」
-│ Something went wrong with the\n│ test audio. Try again later.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      await sendInteractive(client, m, `${legacyCard(`ERROR`, `Something went wrong with the
+test audio. Try again later.`)}`);
     }
   }
 };

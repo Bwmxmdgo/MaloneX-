@@ -1,7 +1,9 @@
 import { prepareWAMessageMedia } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (msg) => `╭─❏ 「 CDNWA」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`CDNWA`, `\${msg}`)}`;
 
 const MEDIA_TYPES = new Set(['image','video','audio','sticker','document']);
 
@@ -58,7 +60,11 @@ export default {
             if (!link) throw new Error('Failed to get URL from WhatsApp CDN');
 
             await client.sendMessage(m.chat, {
-                text: fmt(`📁 URL:\n│ ${link}\n│ \n│ 💾 Size: ${formattedSize}\n│ 📅 Expires: ${expiryToDate(link)}`)
+                text: fmt(`📁 URL:
+${link}
+
+💾 Size: ${formattedSize}
+📅 Expires: ${expiryToDate(link)}`)
             }, { quoted: m });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         } catch (err) {

@@ -1,6 +1,8 @@
 import { makeEffect } from '../../lib/toxicApi.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const EFFECTS = [
     { id: 'glossysilver', name: 'glossysilver', aliases: ['silverglossy', 'shinysilver', 'silver', 'glossy'], label: 'GLOSSY SILVER 3D', desc: 'Generate glossy silver 3D text' },
     { id: 'glitchtext', name: 'glitchtext', aliases: ['glitch3d', 'digitalglitch', 'glitch'], label: 'DIGITAL GLITCH', desc: 'Generate digital glitch text effect' },
@@ -47,13 +49,12 @@ for (const eff of EFFECTS) {
                 if (!text) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                     return sendInteractive(client, m, 
-                        `╭─❏ 「 ${effect.label}」
-│ Usage: ${prefix}${effect.name} YourText\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                        `${legacyCard(`\${effect.label}`, `Usage: \${prefix}\${effect.name} YourText`)}`
                     );
                 }
                 if (text.length > 50) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                    return sendInteractive(client, m, '│ Text too long. Max 50 chars.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗');
+                    return sendInteractive(client, m, 'Text too long. Max 50 chars.\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*');
                 }
                 try {
                     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -61,13 +62,11 @@ for (const eff of EFFECTS) {
                     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                     await client.sendMessage(m.chat, {
                         image: imgBuffer,
-                        caption: `╭─❏ 「 ${effect.label}」
-╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                        caption: `${legacyCard(`\${effect.label}`, ``)}`
                     });
                 } catch (err) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                    await sendInteractive(client, m, `╭─❏ 「 ${effect.label}」
-│ Failed: ${err.message}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                    await sendInteractive(client, m, `${legacyCard(`\${effect.label}`, `Failed: \${err.message}`)}`);
                 }
             };
         })(eff)

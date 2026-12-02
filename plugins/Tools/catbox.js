@@ -1,6 +1,8 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
-const fmt = (msg) => `╭─❏ 「 CATBOX」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`CATBOX`, `\${msg}`)}`;
 
 function fmtSize(bytes) {
     if (!bytes) return '0 B';
@@ -78,7 +80,12 @@ export default {
             }
 
             await client.sendMessage(m.chat, {
-                text: fmt(`✅ Upload complete!\n│ \n│ 🔗 URL: ${url}\n│ 💾 Size: ${size}\n│ \n│ ${permanent ? 'Permanent link — never expires!' : 'Temporary link — expires in 72 hours (Catbox blocked this upload, used fallback host).'}`)
+                text: fmt(`✅ Upload complete!
+
+🔗 URL: ${url}
+💾 Size: ${size}
+
+${permanent ? 'Permanent link — never expires!' : 'Temporary link — expires in 72 hours (Catbox blocked this upload, used fallback host).'}`)
             }, { quoted: m });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         } catch (err) {

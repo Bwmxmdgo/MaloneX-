@@ -2,6 +2,8 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { setLanguage, getLanguage, getSupportedLanguages } from '../../lib/language.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'language',
     aliases: ['lang', 'setlang', 'setlanguage'],
@@ -11,26 +13,35 @@ export default {
             const { client, m, text, prefix } = context;
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-            const fmt = (msg) => `╭─❏ 「 LANGUAGE」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+            const fmt = (msg) => `${legacyCard(`LANGUAGE`, `\${msg}`)}`;
             const langs = getSupportedLanguages();
 
             if (!text || !text.trim()) {
                 const current = getLanguage();
-                const list = Object.entries(langs).map(([code, name]) => `│ ${code.toUpperCase().padEnd(5)} — ${name}${code === current ? ' *[current]*' : ''}`).join('\n');
+                const list = Object.entries(langs).map(([code, name]) => `${code.toUpperCase().padEnd(5)} — ${name}${code === current ? ' *[current]*' : ''}`).join('\n');
                 await client.sendMessage(m.chat, { react: { text: '🌐', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, fmt(`Current: *${langs[current] || current}* (${current.toUpperCase()})\n│ \n│ Supported languages:\n${list}\n│ \n│ Usage: ${prefix}language <code>\n│ Example: ${prefix}language sw`));
+                return sendInteractive(client, m, fmt(`Current: *${langs[current] || current}* (${current.toUpperCase()})
+
+Supported languages:
+${list}
+
+Usage: ${prefix}language <code>
+Example: ${prefix}language sw`));
             }
 
             const code = text.trim().toLowerCase();
             if (code === 'list' || code === 'help') {
                 const current = getLanguage();
-                const list = Object.entries(langs).map(([c, name]) => `│ ${c.toUpperCase().padEnd(5)} — ${name}${c === current ? ' *[current]*' : ''}`).join('\n');
-                return sendInteractive(client, m, fmt(`Current: *${langs[current] || current}* (${current.toUpperCase()})\n│ \n│ ${list}`));
+                const list = Object.entries(langs).map(([c, name]) => `${c.toUpperCase().padEnd(5)} — ${name}${c === current ? ' *[current]*' : ''}`).join('\n');
+                return sendInteractive(client, m, fmt(`Current: *${langs[current] || current}* (${current.toUpperCase()})
+
+${list}`));
             }
 
             if (!langs[code]) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, fmt(`Language "${code}" is not supported.\n│ Use ${prefix}language to see all supported languages.`));
+                return sendInteractive(client, m, fmt(`Language "${code}" is not supported.
+Use ${prefix}language to see all supported languages.`));
             }
 
             const ok = setLanguage(code);

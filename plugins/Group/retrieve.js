@@ -1,8 +1,10 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 const box = (title, body) => {
-    const lines = String(body).split('\n').map(l => l.startsWith('│') ? l : `│ ${l}`).join('\n');
-    return `╭─❏ 「 ${title} 」\n${lines}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const lines = String(body).split('\n').map(l => l.startsWith('') ? l : `${l}`).join('\n');
+    return `${legacyCard(`\${title}`, `\${lines}`)}`;
 };
 
 const unwrapVO = (msg) => {
@@ -26,7 +28,8 @@ const hasKeys = (mm) => !!(mm && (mm.url || mm.directPath || mm.mediaKey));
 
 async function sendRetrieved(client, m, dest, buffer, kind, mediaMsg) {
     const senderNum = (m.quoted?.sender || '').split('@')[0].split(':')[0] || 'Unknown';
-    const caption = box('VIEW ONCE RETRIEVED', `👁 Sender: @${senderNum}\n│ 📍 Chat: ${m.isGroup ? 'Group' : 'DM'}`);
+    const caption = box('VIEW ONCE RETRIEVED', `👁 Sender: @${senderNum}
+📍 Chat: ${m.isGroup ? 'Group' : 'DM'}`);
     const mentions = m.quoted?.sender ? [m.quoted.sender] : [];
     if (kind === 'image') {
         await client.sendMessage(dest, { image: buffer, caption, mentions });
@@ -153,7 +156,7 @@ export default async (context) => {
 
         if (!buffer || !buffer.length) {
             if (!hasKeys(mediaMsg)) {
-                return await fail("The media in this view-once is no longer available.\n│ Enable .antiviewonce to save view-once media automatically as it arrives.");
+                return await fail("The media in this view-once is no longer available.\nEnable .antiviewonce to save view-once media automatically as it arrives.");
             }
             log('download failed:', lastErr?.message || lastErr || 'empty result');
             return await fail("This media could not be retrieved. It may have expired or been removed.");

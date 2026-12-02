@@ -2,7 +2,9 @@ import { getGroupSettings, updateGroupSetting, getGroupSettingsFresh, getKnownBo
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { computeBotScore } from '../../lib/botSignature.js';
 
-const fmt = (msg) => `╭─❏ 「 ANTIBOT」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+import { legacyCard } from '../../lib/brand.js';
+
+const fmt = (msg) => `${legacyCard(`ANTIBOT`, `\${msg}`)}`;
 
 const _CHECK = new Set(['check', 'debug', 'test', 'scan']);
 const _MARK = new Set(['markbot', 'mark']);
@@ -27,20 +29,32 @@ export default {
         if (_CHECK.has(val)) {
             if (!m.quoted) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, fmt(`Reply to a suspected bot's message with\n│ *${prefix}antibot check* to see what\n│ ANTIBOT sees for that message.`));
+                return sendInteractive(client, m, fmt(`Reply to a suspected bot's message with
+*${prefix}antibot check* to see what
+ANTIBOT sees for that message.`));
             }
             const qId = m.quoted.id || '';
             const qSender = m.quoted.sender || '';
             const qText = m.quoted.text || '';
             const { score, signals } = computeBotScore({ id: qId, rawKeyJid: m.msg?.contextInfo?.participant || '', resolvedSender: qSender, text: qText, isBurst: false });
             await client.sendMessage(m.chat, { react: { text: '🔍', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, fmt(`Message ID: ${qId || '(none)'}\n│ Sender: @${(qSender || '').split('@')[0]}\n│ \n│ non-standard message ID: ${signals.baileysId ? 'YES' : 'no'}\n│ fake sender ID: ${signals.lidOversized ? 'YES' : 'no'}\n│ spammy stylized text: ${signals.styledFont ? 'YES' : 'no'}\n│ message flooding: ${signals.burst ? 'YES' : 'no'}\n│ \n│ Score: ${score}/4 (kicks at 2, warns at 1)`), { mentions: [qSender].filter(Boolean) });
+            return sendInteractive(client, m, fmt(`Message ID: ${qId || '(none)'}
+Sender: @${(qSender || '').split('@')[0]}
+
+non-standard message ID: ${signals.baileysId ? 'YES' : 'no'}
+fake sender ID: ${signals.lidOversized ? 'YES' : 'no'}
+spammy stylized text: ${signals.styledFont ? 'YES' : 'no'}
+message flooding: ${signals.burst ? 'YES' : 'no'}
+
+Score: ${score}/4 (kicks at 2, warns at 1)`), { mentions: [qSender].filter(Boolean) });
         }
 
         if (_MARK.has(val) || _UNMARK.has(val)) {
             if (!m.quoted) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, fmt(`Reply to the bot's message with\n│ *${prefix}antibot markbot* to permanently\n│ flag that sender as a bot everywhere.`));
+                return sendInteractive(client, m, fmt(`Reply to the bot's message with
+*${prefix}antibot markbot* to permanently
+flag that sender as a bot everywhere.`));
             }
             const qSender = m.quoted.sender || m.msg?.contextInfo?.participant || '';
             const qNum = _num(qSender);
@@ -51,7 +65,10 @@ export default {
             if (_MARK.has(val)) {
                 await addKnownBot(qNum);
                 await client.sendMessage(m.chat, { react: { text: '🤖', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, fmt(`@${qNum} is now permanently flagged as a\n│ known bot. Every message from this\n│ number in any group with ANTIBOT ON\n│ will be auto-kicked, no scoring needed.`), { mentions: [qSender].filter(Boolean) });
+                return sendInteractive(client, m, fmt(`@${qNum} is now permanently flagged as a
+known bot. Every message from this
+number in any group with ANTIBOT ON
+will be auto-kicked, no scoring needed.`), { mentions: [qSender].filter(Boolean) });
             }
             await removeKnownBot(qNum);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
@@ -62,7 +79,8 @@ export default {
             const bots = await getKnownBots();
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
             if (!bots.length) return sendInteractive(client, m, fmt('No numbers are flagged as known bots yet.'));
-            return sendInteractive(client, m, fmt(`Known bots:\n│ ${bots.map(n => '@' + n).join('\n│ ')}`), { mentions: bots.map(n => n + '@s.whatsapp.net') });
+            return sendInteractive(client, m, fmt(`Known bots:
+${bots.map(n => '@' + n).join('\n│ ')}`), { mentions: bots.map(n => n + '@s.whatsapp.net') });
         }
 
         const modeLabel =
@@ -72,7 +90,21 @@ export default {
         if (!val) {
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, fmt(
-                `Status: *${modeLabel}*\n│ \n│ Detects bot-style message IDs, fake\n│ sender IDs, stylized spam text, and\n│ message flooding (10+ msgs/3s).\n│ \n│ Usage:\n│ *${prefix}antibot warn*   → warn first, kick on repeat\n│ *${prefix}antibot remove* → kick instantly, no warning\n│ *${prefix}antibot off*   → disable\n│ \n│ *${prefix}antibot check* (reply to a msg) → debug score\n│ *${prefix}antibot markbot* (reply) → force-flag as bot\n│ *${prefix}antibot unmarkbot* (reply) → unflag\n│ *${prefix}antibot botlist* → show flagged numbers`
+                `Status: *${modeLabel}*
+
+Detects bot-style message IDs, fake
+sender IDs, stylized spam text, and
+message flooding (10+ msgs/3s).
+
+Usage:
+*${prefix}antibot warn*   → warn first, kick on repeat
+*${prefix}antibot remove* → kick instantly, no warning
+*${prefix}antibot off*   → disable
+
+*${prefix}antibot check* (reply to a msg) → debug score
+*${prefix}antibot markbot* (reply) → force-flag as bot
+*${prefix}antibot unmarkbot* (reply) → unflag
+*${prefix}antibot botlist* → show flagged numbers`
             ));
         }
 
@@ -84,7 +116,8 @@ export default {
         const validModes = ['off', 'warn', 'remove'];
         if (!validModes.includes(normalised)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, fmt(`Invalid option: *${val}*\n│ Use: *warn*, *remove*, or *off*`));
+            return sendInteractive(client, m, fmt(`Invalid option: *${val}*
+Use: *warn*, *remove*, or *off*`));
         }
 
         if (current === normalised) {
@@ -97,9 +130,9 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
 
         const desc =
-            normalised === 'off'    ? 'Anti-Bot *DISABLED ❌*\n│ Bots are now allowed in this group.' :
-            normalised === 'warn'   ? 'Anti-Bot set to *WARN ⚠️*\n│ First offence → warning.\n│ Repeat → kicked. 🤖❌' :
-                                     'Anti-Bot set to *REMOVE 🚫*\n│ Any bot detected is kicked instantly.\n│ No second chances. 😈';
+            normalised === 'off'    ? 'Anti-Bot *DISABLED ❌*\nBots are now allowed in this group.' :
+            normalised === 'warn'   ? 'Anti-Bot set to *WARN ⚠️*\nFirst offence → warning.\nRepeat → kicked. 🤖❌' :
+                                     'Anti-Bot set to *REMOVE 🚫*\nAny bot detected is kicked instantly.\nNo second chances. 😈';
         return sendInteractive(client, m, fmt(desc));
     }
 };

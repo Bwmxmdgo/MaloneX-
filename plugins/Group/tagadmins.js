@@ -2,6 +2,8 @@ import middleware from '../../utils/botUtil/middleware.js';
 import { resolveTargetJid } from '../../lib/lidResolver.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default {
     name: 'tagadmins',
     aliases: ['tagadminto', 'pingjidmins', 'calladmins'],
@@ -11,7 +13,9 @@ export default {
             const { client, m, text, groupMetadata } = context;
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-            if (!m.isGroup) return sendInteractive(client, m, `│ Group only command.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+            if (!m.isGroup) return sendInteractive(client, m, `Group only command.
+━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`);
 
             const resolveParticipantJid = (p, participants) => {
                 if (p.pn) return String(p.pn).replace(/\D/g, '') + '@s.whatsapp.net';
@@ -25,21 +29,26 @@ export default {
                 const admins = participants.filter(p => p.admin === 'admin' || p.admin === 'superadmin');
                 const mentions = admins.map(p => resolveParticipantJid(p, participants)).filter(Boolean);
 
-                if (!mentions.length) return sendInteractive(client, m, `│ No admins found in this group.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                if (!mentions.length) return sendInteractive(client, m, `No admins found in this group.
+━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`);
 
                 const txt = [
-                    `╭─❏ 「 ADMINS 」`,
-                    text ? `│ ${text}` : `│ Calling all admins 📢`,
-                    `│ `,
-                    ...mentions.map(id => `│ @${id.split('@')[0]}`),
-                    `╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`
+                    `${legacyCard(`ADMINS`, ``)}`,
+                    text ? `${text}` : `Calling all admins 📢`,
+                    ``,
+                    ...mentions.map(id => `@${id.split('@')[0]}`),
+                    `━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`
                 ].join('\n');
 
                 await client.sendMessage(m.chat, { text: txt, mentions });
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             } catch (err) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                await sendInteractive(client, m, `│ Failed to fetch admins.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+                await sendInteractive(client, m, `Failed to fetch admins.
+━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`);
             }
         });
     }

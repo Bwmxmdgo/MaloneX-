@@ -1,10 +1,12 @@
 import { getGroupSettings, updateGroupSetting, getWarnLimit } from '../../database/config.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     const { client, m, args, isAdmin, isBotAdmin, prefix } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-    const fmt = (msg) => `╭─❏ 「 ANTILINK」\n│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const fmt = (msg) => `${legacyCard(`ANTILINK`, `\${msg}`)}`;
 
     if (!m.isGroup) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -38,15 +40,31 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             const desc =
                 value === 'off' ? "Links are now allowed. Hope you know what you're doing." :
-                value === 'warn' ? `Links will be deleted and sender warned.\nAt the warn limit they're KICKED.` :
+                value === 'warn' ? `Links will be deleted and sender warned.
+At the warn limit they're KICKED.` :
                 value === 'delete' ? "Links will be deleted only. No warn or kick." :
                 'Links = Instant kick. No second chances.';
-            return await client.sendMessage(m.chat, { text: fmt(`Antilink set to *${value.toUpperCase()}*.\n│ ${desc}`) });
+            return await client.sendMessage(m.chat, { text: fmt(`Antilink set to *${value.toUpperCase()}*.
+${desc}`) });
         }
 
         const currentMode = String(groupSettings.antilink || "off").toUpperCase();
         const warnLimit = await getWarnLimit(m.chat);
-        const bodyText = fmt(`Current mode: *${currentMode}*\n│ Warn limit: *${warnLimit}* warns before kick\n│ \n│ Usage: ${prefix}antilink off | on | delete | warn | kick\n│ \n│ off — Allow links\n│ on / delete — Delete link only\n│ warn — Delete link + warn the sender. After *${warnLimit}* warns they're auto-kicked.\n│ kick — Delete link + instant kick\n│ \n│ To allow a specific link use: ${prefix}trustlink <link>\n│ This current group link is excluded always and will not be flagged by antilink!\n│ \n│ Change warn limit: ${prefix}setwarncount <number>\n│ Example: ${prefix}setwarncount 5`);
+        const bodyText = fmt(`Current mode: *${currentMode}*
+Warn limit: *${warnLimit}* warns before kick
+
+Usage: ${prefix}antilink off | on | delete | warn | kick
+
+off — Allow links
+on / delete — Delete link only
+warn — Delete link + warn the sender. After *${warnLimit}* warns they're auto-kicked.
+kick — Delete link + instant kick
+
+To allow a specific link use: ${prefix}trustlink <link>
+This current group link is excluded always and will not be flagged by antilink!
+
+Change warn limit: ${prefix}setwarncount <number>
+Example: ${prefix}setwarncount 5`);
 
         await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
         return await client.sendMessage(m.chat, { text: bodyText });

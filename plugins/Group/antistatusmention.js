@@ -1,11 +1,12 @@
 import { getGroupSettings, updateGroupSetting, getWarnLimit } from '../../database/config.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 export default async (context) => {
     const { client, m, args, isAdmin, isBotAdmin } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-    const fmt = (msg) => `╭─❏ 「 ANTISTATUSMENTION」
-│ ${msg}\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    const fmt = (msg) => `${legacyCard(`ANTISTATUSMENTION`, `\${msg}`)}`;
 
     if (!m.isGroup) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -36,17 +37,30 @@ export default async (context) => {
             await updateGroupSetting(m.chat, 'antistatusmention', value);
             const desc =
                 value === 'off' ? 'Status mentions are now allowed. Hope that\'s intentional. 🙄' :
-                value === 'warn' ? `Status mentions deleted + user warned.\nHit the warn limit and they\'re KICKED. 😈` :
+                value === 'warn' ? `Status mentions deleted + user warned.
+Hit the warn limit and they\'re KICKED. 😈` :
                 'Status mention = Instant kick. Zero tolerance. 😈';
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await client.sendMessage(m.chat, { text: fmt(`✅ AntiStatusMention set to *${value.toUpperCase()}*.\n│ ${desc}`) });
+            return await client.sendMessage(m.chat, { text: fmt(`✅ AntiStatusMention set to *${value.toUpperCase()}*.
+${desc}`) });
         }
 
         const currentMode = String(groupSettings.antistatusmention || "off").toUpperCase();
         const warnLimit = await getWarnLimit(m.chat);
 
         await client.sendMessage(m.chat, {
-            text: fmt(`Current mode: *${currentMode}*\n│ Warn limit: *${warnLimit}* (set with .setwarncount)\n│ \n│ 📖 *How to use:*\n│ .antistatusmention off — Allow status mentions\n│ .antistatusmention warn — Delete + warn user\n│ .antistatusmention kick — Delete + instant kick\n│ \n│ In warn mode, hitting the limit\n│ = auto kick. 😈\n│ \n│ Aliases: .antimention`)
+            text: fmt(`Current mode: *${currentMode}*
+Warn limit: *${warnLimit}* (set with .setwarncount)
+
+📖 *How to use:*
+.antistatusmention off — Allow status mentions
+.antistatusmention warn — Delete + warn user
+.antistatusmention kick — Delete + instant kick
+
+In warn mode, hitting the limit
+= auto kick. 😈
+
+Aliases: .antimention`)
         });
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

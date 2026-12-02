@@ -1,6 +1,8 @@
 import axios from 'axios';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
+import { legacyCard } from '../../lib/brand.js';
+
 if (!globalThis.stickerlySession) globalThis.stickerlySession = {};
 
 async function searchStickerly(keyword) {
@@ -54,8 +56,9 @@ export default {
 
     if (!text) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, `╭─❏ 「 STICKERSEARCH 」
-│\n│ Give me a search term.\n│ Example: .stickersearch patrick\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      return sendInteractive(client, m, `${legacyCard(`STICKERSEARCH`, `
+Give me a search term.
+Example: .stickersearch patrick`)}`);
     }
 
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -63,18 +66,24 @@ export default {
     const packs = await searchStickerly(text);
     if (!packs.length) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, `╭─❏ 「 STICKERSEARCH 」
-│\n│ No sticker packs found for "${text}".\n│ Try a different search term.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+      return sendInteractive(client, m, `${legacyCard(`STICKERSEARCH`, `
+No sticker packs found for "\${text}".
+Try a different search term.`)}`);
     }
 
     const top = packs.slice(0, 10);
     globalThis.stickerlySession[m.sender] = { chat: m.chat, packs: top, expiresAt: Date.now() + 5 * 60 * 1000 };
 
-    let list = `╭─❏ 「 STICKERSEARCH 」\n│\n`;
+    let list = `${legacyCard(`STICKERSEARCH`, ``)}`;
     top.forEach((v, i) => {
-      list += `│ ${i + 1}. ${v.name}\n│    Author: ${v.author} • Stickers: ${v.count}\n`;
+      list += `${i + 1}. ${v.name}
+   Author: ${v.author} • Stickers: ${v.count}
+`;
     });
-    list += `│\n│ Reply with a number (1-${top.length}) to send that pack.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`;
+    list += `
+Reply with a number (1-${top.length}) to send that pack.
+━━━━━━━━━━━━━━━━━━━━
+> 👑 *MaloneX*`;
 
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
     await sendInteractive(client, m, list);
