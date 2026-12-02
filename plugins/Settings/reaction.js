@@ -19,7 +19,6 @@ export default async (context) => {
       if (newEmoji) {
         if (newEmoji === 'random') {
           if (currentEmoji === 'random') {
-            await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return await client.sendMessage(m.chat, { text: fmtMsg('Already using random emojis.') });
           }

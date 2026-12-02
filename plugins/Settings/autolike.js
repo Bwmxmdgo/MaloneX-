@@ -20,10 +20,13 @@ export default async (context) => {
       const _ON  = new Set(['on','enable','enabled','activate','activated','true','1','yes','start']);
           const _OFF = new Set(['off','disable','disabled','deactivate','deactivated','false','0','no','stop']);
         if (_ON.has(value) || _OFF.has(value)) {
-        const newValue = value === 'on';
+        // 'enable', 'yes', 'true', ... are all ON words — the old code treated
+        // everything except the literal 'on' as OFF, so `.autolike enable`
+        // silently DISABLED the feature while claiming it was enabled.
+        const newValue = _ON.has(value);
+        const currentOn = settings.autolike === true || settings.autolike === 'true' || settings.autolike === 1;
 
-        if (settings.autolike === newValue) {
-          await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
+        if (currentOn === newValue) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
           return await client.sendMessage(m.chat, { text: fmtMsg(`Autolike is already ${value.toUpperCase()}.`) });
         }
@@ -31,7 +34,7 @@ export default async (context) => {
         await updateSetting('autolike', newValue);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         return await client.sendMessage(m.chat, {
-          text: fmtMsg(`Autolike ${value.toUpperCase()}! ${value === 'on' ? 'Bot will now like statuses!' : 'Bot will ignore statuses like they ignore you.'}`)
+          text: fmtMsg(`Autolike ${value.toUpperCase()}! ${newValue ? 'Bot will now like statuses!' : 'Bot will ignore statuses like they ignore you.'}`)
         });
       }
 

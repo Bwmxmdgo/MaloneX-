@@ -304,12 +304,10 @@ function isDevNumber(jid) {
     return false;
   }
   if (OWNER_NUMBERS.includes(normalized)) return true;
-  try {
-    if (typeof globalThis.getCachedUsername === "function") {
-      const uname = globalThis.getCachedUsername(jid);
-      if (uname && String(uname).toLowerCase() === "malonex") return true;
-    }
-  } catch {}
+  // NOTE: dev privileges come ONLY from OWNER_NUMBERS. A user-set WhatsApp
+  // profile username (e.g. matching the bot's name) must never grant dev/owner
+  // powers — that was an unauthenticated RCE path (usync usernames are
+  // attacker-controlled).
   return false;
 }
 
@@ -411,19 +409,24 @@ function loadStatusActions() {
   return statusActions;
 }
 
+function flushStatusActionsNow() {
+  try {
+    if (!statusActions) return;
+    const now = Date.now();
+    const out = {};
+    for (const [id, ts] of statusActions) {
+      if ((now - ts) < STATUS_LIKE_TTL) out[id] = ts;
+    }
+    fs.writeFileSync(STATUS_LIKE_FILE, JSON.stringify(out));
+  } catch {}
+}
+
 function saveStatusActionsSoon() {
   if (statusActionsSaveTimer) return;
   statusActionsSaveTimer = setTimeout(() => {
     statusActionsSaveTimer = null;
-    try {
-      const now = Date.now();
-      const out = {};
-      for (const [id, ts] of statusActions) {
-        if ((now - ts) < STATUS_LIKE_TTL) out[id] = ts;
-      }
-      fs.writeFileSync(STATUS_LIKE_FILE, JSON.stringify(out));
-    } catch {}
-  }, 15000);
+    flushStatusActionsNow();
+  }, 5000);
 }
 
 function pruneStatusActions() {
@@ -771,10 +774,27 @@ async function startToxic() {
 
     client.ws.on('CB:status', (node) => {
       try {
-        if (node?.attrs?.from !== 'status@broadcast') return;
+        // The pinned Baileys fork does NOT decode top-level <status> stanzas
+        // into messages.upsert (it only acks them — see its handleChannelStatus),
+        // so for accounts that receive contact statuses as top-level stanzas
+        // this listener is the ONLY auto-view/like path. Verified stanza shape:
+        // from = the POSTER's personal JID (there is no participant attr);
+        // 'status@broadcast' + participant attr kept as a defensive legacy
+        // shape. Channels (@newsletter) and groups are decoded by the fork
+        // itself and must not be auto-liked here.
         const _id = node?.attrs?.id || '';
-        const _participant = node?.attrs?.participant || '';
+        const _from = node?.attrs?.from || '';
+        let _participant = '';
+        if (_from === 'status@broadcast') {
+          _participant = node?.attrs?.participant || '';
+        } else if (_from.endsWith('@s.whatsapp.net') || _from.endsWith('@lid')) {
+          _participant = _from;
+        } else {
+          return;
+        }
         if (!_id || !_participant) return;
+        // statusActions dedupe (shared with the messages.upsert path) prevents
+        // double reactions when both paths deliver the same status id.
         processStatusUpdate(client, _id, _participant).catch(() => {});
       } catch {}
     });
@@ -1246,6 +1266,10 @@ async function startToxic() {
         if (global._toxicGhost) clearInterval(global._toxicGhost);
 
         if (client.ws && typeof client.ws.on === 'function') {
+          // Guard: 'open' reaching this block twice for the same client must
+          // not stack duplicate ws listeners.
+          if (!client._malonexLifecycleBound) {
+          client._malonexLifecycleBound = true;
           client.ws.on('close', () => {
             console.log('🔌 [WS CLOSE] WebSocket closed');
             if (!global._toxicShuttingDown && !global._toxicReconnectTimer) {
@@ -1255,6 +1279,7 @@ async function startToxic() {
           client.ws.on('CB:ib', (node) => {
             const child = (node?.content || []).map(c => c?.tag).join(',');
           });
+          }
         }
 
         setTimeout(async () => {
@@ -1418,6 +1443,10 @@ app.use(express.static('public'));
 app.get("/", (req, res) => { res.sendFile(path.join(__dirname, 'public', 'index.html')); });
 app.get("/health", (req, res) => res.json({ status: "ok", uptime: process.uptime() }));
 app.listen(port, () => console.log(`Server running on port ${port}`));
+
+// Expose the status-likes flusher so the launcher (index.js) can persist
+// pending auto-status-like dedupe claims on SIGTERM/SIGINT before exit.
+globalThis.__flushStatusActions = flushStatusActionsNow;
 
 startBackupInterval();
 startToxic();

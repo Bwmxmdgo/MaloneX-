@@ -1,5 +1,6 @@
 import { generateWAMessageFromContent, proto, startPairing, isPairingActive } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 
 function cleanNumber(input) {
     let num = input.replace(/[\s\-\(\)\+\.]/g, '');
@@ -15,6 +16,11 @@ export default {
     aliases: ['getcode', 'paircode', 'pairingcode', 'connect'],
     description: 'Generates a pairing code for WhatsApp multi-device linking',
     run: async (context) => {
+        // Pairing links a NEW DEVICE to this bot's WhatsApp account and hands
+        // out the full Session ID. Owner-only: without this gate any user who
+        // DMs the bot could take over the account. The owner keeps the same
+        // flow for their own deployment needs.
+        await ownerMiddleware(context, async () => {
         const { client, m, text, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
@@ -125,5 +131,6 @@ export default {
             await sendInteractive(client, m, `╭─❏ 「 Pᴀɪʀɪɴɢ Fᴀɪʟᴇᴅ」
 │ Couldn't generate the code.\n│ ${error.message || 'Unknown error'}\n│ \n│ Make sure the number is valid\n│ and actually on WhatsApp.\n│ Then try again, if you can\n│ manage that.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
         }
+        });
     }
 };

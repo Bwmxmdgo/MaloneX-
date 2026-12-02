@@ -20,7 +20,6 @@ const EXTRA_ALIASES = {
   play:       ['ply', 'playy', 'pl', 'music'],
   video:      ['vid', 'videodl'],
   alldl:      ['anylink', 'universaldl'],
-  igstory:    ['instastory'],
   spotify:    ['spotifydl', 'spoti', 'spt', 'spotifysong'],
   soundcloud: ['scdl', 'sc', 'soundclouddl'],
   pinterest:  ['pinterestimg', 'pindl', 'pint'],
@@ -35,7 +34,6 @@ const EXTRA_ALIASES = {
   blocklist:  ['listblock', 'lb', 'blockedlist', 'myblocked'],
   sticker:    ['s', 'stk', 'stkr', 'make', 'stik', 'stikpack'],
   toimg:      ['toimage', 'stickertoimg', 'stkimg'],
-  attp:       ['textsticker'],
   promote:    ['makeadmin', 'addadmin', 'promoteuser'],
   demote:     ['unadmin', 'removeadmin', 'deadmin', 'demoteuser'],
   remove:     ['kick', 'removemember', 'removefrom', 'yeet', 'boot', 'k'],
@@ -119,7 +117,6 @@ const EXTRA_ALIASES = {
   delsudo:    ['delowner'],
   promoteall: ['pall'],
   demoteall:  ['dall'],
-  xreact:     ['rch'],
   listonline: ['whoonline', 'onlinemembers', 'activemembers'],
   listactive: ['activelist', 'aet', 'activeusers', 'topactive', 'active'],
   liststicker: ['sl', 'totalsticker', 'stickert', 'stickerlist', 'stickercount'],
@@ -164,6 +161,17 @@ export const aliases = {};
 
 export let totalCommands = 0;
 
+// Single registration point: duplicate command names used to overwrite
+// silently, leaving the registry in a state where the surviving command and
+// its first-wins aliases came from different plugins.
+function registerCommand(name, run) {
+  if (commands[name] && commands[name] !== run) {
+    console.log(`⚠️ Duplicate command name "${name}" — the earlier registration is overwritten`);
+  }
+  commands[name] = run;
+  totalCommands++;
+}
+
 export const commandsReady = (async () => {
   const pluginsPath = path.join(__dirname, '..', 'plugins');
 
@@ -187,8 +195,7 @@ export const commandsReady = (async () => {
           if (Array.isArray(cmd)) {
             for (const singleCmd of cmd) {
               if (singleCmd && singleCmd.name && typeof singleCmd.run === 'function') {
-                commands[singleCmd.name] = singleCmd.run;
-                totalCommands++;
+                registerCommand(singleCmd.name, singleCmd.run);
                 const allAliases = [...(singleCmd.aliases || []), ...(singleCmd.alias || []), ...(EXTRA_ALIASES[singleCmd.name] || [])];
                 for (const alias of allAliases) {
                   if (!aliases[alias]) aliases[alias] = singleCmd.name;
@@ -197,15 +204,13 @@ export const commandsReady = (async () => {
             }
           } else if (typeof cmd === 'function') {
             const commandName = path.basename(file, '.js');
-            commands[commandName] = cmd;
-            totalCommands++;
+            registerCommand(commandName, cmd);
             const allAliases = [...(EXTRA_ALIASES[commandName] || [])];
             for (const alias of allAliases) {
               if (!aliases[alias]) aliases[alias] = commandName;
             }
           } else if (cmd && cmd.name && typeof cmd.run === 'function') {
-            commands[cmd.name] = cmd.run;
-            totalCommands++;
+            registerCommand(cmd.name, cmd.run);
             const allAliases = [...(cmd.aliases || []), ...(cmd.alias || []), ...(EXTRA_ALIASES[cmd.name] || [])];
             for (const alias of allAliases) {
               if (!aliases[alias]) aliases[alias] = cmd.name;

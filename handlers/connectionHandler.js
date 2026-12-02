@@ -14,6 +14,12 @@ let hasSentStartMessage = false;
 const RECHECK_INTERVAL_MS = 20 * 60 * 1000;
 let trialCheckInterval = null;
 let trialConfirmedPaid = false;
+// The interval must always probe the CURRENT socket: after a reconnect the
+// first socket object is dead, and holding it here both leaks it and makes
+// the trial check silently stop working.
+let latestSocket = null;
+let latestUserId = '';
+let latestBotJid = '';
 
 function getGreeting() {
   const hour = DateTime.now().setZone("Africa/Nairobi").hour;
@@ -50,6 +56,7 @@ async function fetchTrialStatus(userId) {
 }
 
 async function runTrialCheck(socket, userId, botJid) {
+  if (!socket || !userId) return true;
   const status = await fetchTrialStatus(userId);
 
   if (status === 'trial_ended') {
@@ -122,12 +129,15 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
     const hostedOnToxicHosting = await isToxicHosting();
 
     if (hostedOnToxicHosting) {
+      latestSocket = socket;
+      latestUserId = userId;
+      latestBotJid = botJid;
       const canProceed = await runTrialCheck(socket, userId, botJid);
       if (!canProceed) return;
 
       if (!trialConfirmedPaid && !trialCheckInterval) {
         trialCheckInterval = setInterval(() => {
-          runTrialCheck(socket, userId, botJid).catch(() => {});
+          runTrialCheck(latestSocket, latestUserId, latestBotJid).catch(() => {});
         }, RECHECK_INTERVAL_MS);
       }
 

