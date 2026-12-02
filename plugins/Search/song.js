@@ -1,5 +1,5 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
-  import yts from 'yt-search';
+  import { youtubeSearch } from '../../lib/downloaderChain.js';
 export default async (context) => {
   const { client, m, text } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -18,7 +18,7 @@ export default async (context) => {
     return sendInteractive(client, m, formatStylishReply("Keep the song name short — max 100 characters."));
   }
 
-  const { videos } = await yts(text);
+  const videos = await youtubeSearch(text, { limit: 1 });
   if (!videos || videos.length === 0) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, formatStylishReply("No songs found. Try different keywords."));
@@ -26,10 +26,10 @@ export default async (context) => {
 
   const song = videos[0];
   const title = song.title;
-  const artist = song.author?.name || "Unknown Artist";
-  const views = song.views?.toLocaleString() || "Unknown";
-  const duration = song.duration?.toString() || "Unknown";
-  const uploaded = song.ago || "Unknown";
+  const artist = song.channel || "Unknown Artist";
+  const views = song.views ? song.views.toLocaleString() : "Unknown";
+  const duration = song.duration || "Unknown";
+  const uploaded = song.published || "Unknown";
   const thumbnail = song.thumbnail || "";
   const videoUrl = song.url;
 

@@ -1,4 +1,4 @@
-import yts from 'yt-search';
+import { youtubeSearch } from '../../lib/downloaderChain.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 
 export default async (context) => {
@@ -17,19 +17,18 @@ export default async (context) => {
   }
 
   try {
-    const searchResult = await yts(text);
-    if (!searchResult?.videos?.length) {
+    const videos = await youtubeSearch(text, { limit: 5 });
+    if (!videos.length) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       return sendInteractive(client, m, fmt("No YouTube results found. Try another search."));
     }
 
-    const videos = searchResult.videos.slice(0, 5);
     let lines = [`Search: *${text}*`, ''];
     for (let i = 0; i < videos.length; i++) {
       const v = videos[i];
       lines.push(`*${i + 1}. ${v.title}*`);
       lines.push(`📎 ${v.url}`);
-      lines.push(`👤 ${v.author?.name || 'Unknown'} · 👁 ${(v.views || 0).toLocaleString?.() || v.views} · ⏳ ${v.timestamp || ''}`);
+      lines.push(`👤 ${v.channel || 'Unknown'} · 👁 ${(v.views || 0).toLocaleString?.() || v.views} · ⏳ ${v.duration || ''}`);
       lines.push('');
     }
     const body = lines.join('\n').trim();

@@ -1,6 +1,5 @@
-import yts from 'yt-search';
 import { sendInteractive } from '../../lib/sendInteractive.js';
-import { resolveYoutubeVideo, mediaBuffer, isYoutubeUrl } from '../../lib/downloaderChain.js';
+import { resolveYoutubeVideo, mediaBuffer, isYoutubeUrl, youtubeSearch } from '../../lib/downloaderChain.js';
 
 export default async (context) => {
   const { client, m, text } = context;
@@ -14,8 +13,8 @@ export default async (context) => {
     let url = text.trim();
     let video = null;
     if (!isYoutubeUrl(url)) {
-      const searchResult = await yts(`${text} official`);
-      video = searchResult?.videos?.[0];
+      const hits = await youtubeSearch(`${text} official`, { limit: 1 });
+      video = hits[0] || null;
       if (!video?.url) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         return sendInteractive(client, m, fmt(`Nothing found for "${text}".`));
@@ -23,7 +22,7 @@ export default async (context) => {
       url = video.url;
     }
     // pass the search hit through so the resolver skips its own metadata lookup
-    const meta = video ? { title: video.title, channel: video.author?.name, duration: video.timestamp, seconds: video.seconds, thumbnail: video.thumbnail } : null;
+    const meta = video ? { title: video.title, channel: video.channel, duration: video.duration, seconds: video.seconds, thumbnail: video.thumbnail } : null;
     const media = await resolveYoutubeVideo(url, '720', meta);
     const buf = await mediaBuffer(media);
     const title = (media.title || video?.title || 'video').slice(0, 80);
@@ -31,7 +30,7 @@ export default async (context) => {
       video: buf,
       mimetype: 'video/mp4',
       fileName: `${title}.mp4`,
-      caption: `*${title}*\n${media.channel || video?.author?.name || ''} · ${media.duration || video?.timestamp || ''}`.trim()
+      caption: `*${title}*\n${media.channel || video?.channel || ''} · ${media.duration || video?.duration || ''}`.trim()
     }, { quoted: m });
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
   } catch (error) {
