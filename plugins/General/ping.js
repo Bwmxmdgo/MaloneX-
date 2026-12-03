@@ -1,6 +1,6 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { detectHostingPlatform } from '../../lib/hostPlatform.js';
-import { BRAND, card, rule, section, row, footer, timeGreeting, version } from '../../lib/brand.js';
+import { BRAND, card, rule, section, row, footer, timeGreeting } from '../../lib/brand.js';
 
 const getPlatform = () => {
     const plat = process.platform;
@@ -53,7 +53,6 @@ export default {
                     section('System'),
                     row('Memory', `${usedMB} MB`, '💾'),
                     row('Node.JS', process.version, '🟢'),
-                    row('Bot Version', `v${version()}`, '📦'),
                     row('Platform', platform, '🐧'),
                     row('Connection', connected ? '✅ Connected' : '❌ Disconnected', '📡'),
                     '',

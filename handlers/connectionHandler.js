@@ -8,7 +8,7 @@ import { getDeviceMode } from '../lib/deviceMode.js';
 import { ButtonV2 } from '@whiskeysockets/baileys';
 import { isToxicHosting } from '../lib/hostPlatform.js';
 import { buildUpdateReport } from '../lib/updateVerify.js';
-import { BRAND, version, rule, row, footer } from '../lib/brand.js';
+import { BRAND, rule, row, footer } from '../lib/brand.js';
 
 const botName = process.env.BOTNAME || "MaloneX";
 let hasSentStartMessage = false;
@@ -187,7 +187,7 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
             rule(),
             `${getGreeting()}`,
             '',
-            `Welcome to *${BRAND.name} v${version()}* — you're connected.`,
+            `Welcome to *${BRAND.name}* — you're connected.`,
             '',
             row('Mode', settings.mode, '📡'),
             row('Prefix', settings.prefix, '⌨️'),
@@ -203,7 +203,7 @@ async function connectionHandler(socket, connectionUpdate, reconnect) {
             rule(),
             `${getGreeting()}`,
             '',
-            `Welcome back to *${BRAND.name} v${version()}* — connection established.`,
+            `Welcome back to *${BRAND.name}* — connection established.`,
             '',
             row('Mode', settings.mode, '📡'),
             row('Prefix', settings.prefix, '⌨️'),

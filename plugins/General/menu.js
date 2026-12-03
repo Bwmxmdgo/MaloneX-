@@ -13,7 +13,7 @@ import { ButtonV2 } from '@whiskeysockets/baileys';
 import { getGreeting } from '../../lib/language.js';
 import { getCommandCategories } from '../../lib/menuCommands.js';
 import { openMenuSession } from '../../lib/menuSession.js';
-import { BRAND, version, timeGreeting, row, rule, footer, menuHead, note, ICON } from '../../lib/brand.js';
+import { BRAND, timeGreeting, row, rule, footer, menuHead, note, ICON } from '../../lib/brand.js';
 
 const getTimeGreeting = () => {
     try { return getGreeting(); } catch {
@@ -211,7 +211,7 @@ Text after "${commandName}" was ignored.
                             product: {
                                 productImage: media.imageMessage,
                                 title: botname || BRAND.name,
-                                description: `v${version()} · ${BRAND.tagline}`,
+                                description: BRAND.tagline,
                                 currencyCode: '',
                                 retailerId: '',
                                 url: HOSTING_URL,

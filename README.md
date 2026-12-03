@@ -9,12 +9,11 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-brightgreen?style=flat-square&logo=node.js)](https://nodejs.org)
 [![Platform](https://img.shields.io/badge/Platform-WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white)](https://www.whatsapp.com)
 [![Multi-Device](https://img.shields.io/badge/Multi--Device-Supported-blue?style=flat-square)]()
-[![Version](https://img.shields.io/badge/Version-1.2.30-blue?style=flat-square)](CHANGELOG.md)
 
 [![Official Pairing Site](https://img.shields.io/badge/%F0%9F%94%97%20OFFICIAL%20PAIRING%20SITE-brian.pairsite.space-25D366?style=for-the-badge)](https://brian.pairsite.space/)
 
 [![Repository](https://img.shields.io/badge/GitHub-brianmalone63%2FMaloneX--black?style=for-the-badge&logo=github)](https://github.com/brianmalone63/MaloneX-)
-[![Changelog](https://img.shields.io/badge/Changelog-1.2.30-blue?style=for-the-badge)](CHANGELOG.md)
+[![Changelog](https://img.shields.io/badge/Changelog-blue?style=for-the-badge)](CHANGELOG.md)
 
 </div>
 

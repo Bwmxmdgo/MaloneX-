@@ -1,7 +1,7 @@
 import { generateWAMessageFromContent } from '@whiskeysockets/baileys';
 import { sendInteractive } from '../../lib/sendInteractive.js';
 import { getSudoUsers, getBannedUsers } from '../../database/config.js';
-import { BRAND, version, rule, section, row, footer, note } from '../../lib/brand.js';
+import { BRAND, rule, section, row, footer, note } from '../../lib/brand.js';
 
 export default {
   name: 'dev',
@@ -59,7 +59,7 @@ export default {
       await client.relayMessage(m.chat, {
         interactiveMessage: {
           header: {
-            title: `${BRAND.name} v${version()}`,
+            title: BRAND.name,
             subtitle: BRAND.tagline,
             hasMediaAttachment: false
           },

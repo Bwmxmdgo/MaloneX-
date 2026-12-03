@@ -1,7 +1,7 @@
 import { getSettings, getSudoUsers, getBannedUsers } from '../../database/config.js';
 import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
-import { BRAND, card, rule, section, row, footer, note, statusText, onOff, version } from '../../lib/brand.js';
+import { BRAND, card, rule, section, row, footer, note, statusText, onOff } from '../../lib/brand.js';
 
 export default {
   name: 'settings',
@@ -31,7 +31,7 @@ export default {
 
       const body = [
         section('Bot Info'),
-        row('Bot', `${BRAND.name} v${version()}`, '🤖'),
+        row('Bot', BRAND.name, '🤖'),
         row('Sudo Users', String(sudoUsers.length), '👤'),
         row('Banned Users', String(bannedUsers.length), '🚫'),
         row('Total Groups', String(groupCount), '👥'),
