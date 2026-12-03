@@ -5,6 +5,7 @@
 // anywhere in the graph (e.g. the pinned Baileys fork shipping an export its
 // Utils doesn't provide) aborts LINKING before any module body could run, so
 // the patches can never live in a statically imported module.
+import { fileURLToPath } from 'url';
 import { runBootPatches } from './lib/bootPatch.js';
 
 // Stray promise rejections must never kill the bot: log them and keep going.
@@ -16,6 +17,10 @@ process.on('unhandledRejection', (reason) => {
   console.log('⚠️ [unhandledRejection]', String(msg).split('\n').slice(0, 6).join('\n'));
 });
 
+// Optional .env support for panel hosts that have no environment-variable UI.
+// Read from the folder this file lives in (not the process cwd). Real environment
+// variables always win; the file only fills in what is missing. A missing .env is fine.
+try { process.loadEnvFile(fileURLToPath(new URL('./.env', import.meta.url))); } catch {}
 await runBootPatches();
 await import('./bot.js');
 
