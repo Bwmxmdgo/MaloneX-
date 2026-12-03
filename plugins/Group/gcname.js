@@ -3,7 +3,7 @@ import ownerMiddleware from '../../utils/botUtil/Ownermiddleware.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-  const fmt = (msg) => `${legacyCard(`GCNAME`, `\${msg}`)}`;
+  const fmt = (msg) => `${legacyCard(`GCNAME`, `${msg}`)}`;
 
   export default {
     name: 'gcname',

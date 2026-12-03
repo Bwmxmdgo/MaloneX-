@@ -57,7 +57,7 @@ const registerTapListener = (client) => {
                         const errorMessage = error.message.includes('Invalid session')
                             ? 'That session ID is invalid. Create a new email with tempmail first.'
                             : 'Failed to check inbox. The email provider is not responding, try again in a bit.';
-                        await client.sendMessage(chat, { text: `${legacyCard(`ERROR`, `\${errorMessage}`)}` });
+                        await client.sendMessage(chat, { text: `${legacyCard(`ERROR`, `${errorMessage}`)}` });
                     }
                 } catch {}
             }
@@ -84,7 +84,7 @@ export default {
             const bodyText = `${legacyCard(`TEMP MAIL`, `TEMPORARY EMAIL CREATED!
 
 YOUR EMAIL:
-\${email}
+${email}
 
 Tap Check Inbox below to view your mails`)}`;
 
@@ -125,13 +125,13 @@ Tap Check Inbox below to view your mails`)}`;
                 await sendInteractive(client, m, `${legacyCard(`TEMP MAIL`, `TEMPORARY EMAIL CREATED!
 
 YOUR EMAIL:
-\${email}
+${email}
 
 SESSION ID:
-\${sessionId}
+${sessionId}
 
 HOW TO CHECK INBOX:
-\${prefix}tempinbox \${sessionId}`)}`);
+${prefix}tempinbox ${sessionId}`)}`);
             }
 
         } catch (error) {

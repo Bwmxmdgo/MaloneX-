@@ -41,14 +41,14 @@ Example: .wallpaper anime girl, 5`)}`);
 
     if (results.length === 0) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-      return sendInteractive(client, m, `${legacyCard(`WALLPAPER`, `No wallpapers found for "\${query}".`)}`);
+      return sendInteractive(client, m, `${legacyCard(`WALLPAPER`, `No wallpapers found for "${query}".`)}`);
     }
 
     const toSend = results.slice(0, count);
 
     for (let i = 0; i < toSend.length; i++) {
       const wp = toSend[i];
-      const caption = `${legacyCard(`WALLPAPER \${i + 1}/\${toSend.length}`, ``)}` +
+      const caption = `${legacyCard(`WALLPAPER ${i + 1}/${toSend.length}`, ``)}` +
                       `Title: ${wp.title || 'Untitled'}
 ` +
                       `Resolution: ${wp.resolution || 'Unknown'}
@@ -72,7 +72,7 @@ Example: .wallpaper anime girl, 5`)}`);
     console.error('Wallpaper error:', err);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
     sendInteractive(client, m, `${legacyCard(`WALLPAPER ERROR`, `Failed to fetch wallpapers. Site's probably dead.
-\${err.message}`)}`);
+${err.message}`)}`);
   }
 };
 

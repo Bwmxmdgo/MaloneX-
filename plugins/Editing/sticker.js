@@ -80,7 +80,7 @@ short video.`)}`);
                     const sizeMB = Number(mediaMsg.fileLength || 0) / (1024 * 1024);
                     if (sizeMB > 8) {
                         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                        return sendInteractive(client, m, `${legacyCard(`STICKER`, `Video too large (\${sizeMB.toFixed(1)} MB). Max is 8 MB.`)}`);
+                        return sendInteractive(client, m, `${legacyCard(`STICKER`, `Video too large (${sizeMB.toFixed(1)} MB). Max is 8 MB.`)}`);
                     }
                     if (mediaMsg.seconds > 30) {
                         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

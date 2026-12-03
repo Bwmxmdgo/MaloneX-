@@ -7,7 +7,7 @@ export default async (context) => {
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
   const formatStylishReply = (message) => {
-    return `${legacyCard(`SONG`, `\${message}`)}`;
+    return `${legacyCard(`SONG`, `${message}`)}`;
   };
 
   if (!text) {

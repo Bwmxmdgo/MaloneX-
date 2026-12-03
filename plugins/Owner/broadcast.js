@@ -30,9 +30,9 @@ await sendInteractive(client, m, `${legacyCard(`BROADCAST`, `Sending broadcast m
 for (let i of res) { 
 
 
-let txt = `${legacyCard(`BROADCAST`, `Message: \${text}
+let txt = `${legacyCard(`BROADCAST`, `Message: ${text}
 
-Written by: \${pushname}`)}` 
+Written by: ${pushname}`)}` 
 
 await client.sendMessage(i, { 
                  image: { 

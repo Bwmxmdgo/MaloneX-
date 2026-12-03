@@ -19,7 +19,7 @@ const _idSet = (p) => {
 
 const isDevJid = (jid) => OWNER_NUMBERS.includes(_num(jid));
 
-const fmt = (msg) => `${legacyCard(`ANTILINK`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTILINK`, `${msg}`)}`;
 
 function extractDomains(text) {
     const domains = [];

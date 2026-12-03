@@ -32,12 +32,12 @@ Usage: .weather Nairobi`)}`);
             const visibility = w.visibility || '?';
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`WEATHER`, `
-📍 \${areaName}, \${country}
-☁️ \${desc}
-🌡️ Temp: \${tempC}°C (Feels \${feelsC}°C)
-💧 Humidity: \${humidity}%
-💨 Wind: \${wind} km/h
-👁️ Visibility: \${visibility} km`)}`);
+📍 ${areaName}, ${country}
+☁️ ${desc}
+🌡️ Temp: ${tempC}°C (Feels ${feelsC}°C)
+💧 Humidity: ${humidity}%
+💨 Wind: ${wind} km/h
+👁️ Visibility: ${visibility} km`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`WEATHER`, `

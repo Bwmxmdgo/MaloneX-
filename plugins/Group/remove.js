@@ -28,7 +28,7 @@ export default {
 
       if (!rawJid) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        return sendInteractive(client, m, `${legacyCard(`REMOVE`, `Mention or quote a user. \${prefix}kick @user`)}`);
+        return sendInteractive(client, m, `${legacyCard(`REMOVE`, `Mention or quote a user. ${prefix}kick @user`)}`);
       }
 
       const participants = groupParticipants;
@@ -52,7 +52,7 @@ export default {
         await client.groupParticipantsUpdate(m.chat, [targetJid], 'remove');
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         await client.sendMessage(m.chat, {
-          text: `${legacyCard(`KICKED`, `\${picked?.label || '@' + targetJid.split('@')[0]} was removed.`)}`,
+          text: `${legacyCard(`KICKED`, `${picked?.label || '@' + targetJid.split('@')[0]} was removed.`)}`,
           mentions: [targetJid]
         });
       } catch (error) {

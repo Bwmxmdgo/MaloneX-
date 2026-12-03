@@ -104,7 +104,7 @@ export default {
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, `${legacyCard(`STATS ERROR`, `Something broke fetching stats.
-Error: \${e.message}`)}`);
+Error: ${e.message}`)}`);
         }
     }
 };

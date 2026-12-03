@@ -53,7 +53,7 @@ Invalid emoji combination.`)}`);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
     sendInteractive(client, m, `${legacyCard(`ERROR`, `An error occurred while creating
 the emoji mix.
-\${error}`)}`);
+${error}`)}`);
   }
 
 

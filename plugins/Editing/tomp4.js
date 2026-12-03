@@ -177,7 +177,7 @@ cannot read.`)}`);
 The .webp extension is a clue
 you seem to have missed.`)}`);
 
-            const statusMsg = await sendInteractive(client, m, `${legacyCard(`TO VIDEO`, `Forcing your \${videoMsg ? 'video' : 'sticker'} into
+            const statusMsg = await sendInteractive(client, m, `${legacyCard(`TO VIDEO`, `Forcing your ${videoMsg ? 'video' : 'sticker'} into
 an MP4. A pointless endeavor.`)}`);
 
             const quotedDl = typeof quoted.download === 'function' ? () => quoted.download() : null;
@@ -217,7 +217,7 @@ more useful.`)}` });
             let userMessage = 'The conversion failed utterly. What did you expect?';
             if (/timed out|timeout/i.test(err.message)) userMessage = 'The process timed out. Your sticker is likely more complex than your thoughts.';
             if (/ffmpeg/i.test(err.message)) userMessage = 'The converter refused to process this. Try a simpler sticker.';
-            await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${userMessage}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `${userMessage}`)}`);
         }
     }
 };

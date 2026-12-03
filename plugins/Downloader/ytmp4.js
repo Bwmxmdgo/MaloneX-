@@ -10,7 +10,7 @@ export default {
   run: async (context) => {
     const { client, m, text, prefix } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-    const fmt = (msg) => `${legacyCard(`YTMP4`, `\${msg}`)}`;
+    const fmt = (msg) => `${legacyCard(`YTMP4`, `${msg}`)}`;
 
     try {
       const parts = String(text || '').trim().split(/\s+/).filter(Boolean);
@@ -33,9 +33,9 @@ export default {
         video: buf,
         mimetype: 'video/mp4',
         fileName: `${title}.mp4`,
-        caption: `${legacyCard(`YouTube MP4`, `🎬 \${title}
-⏱ \${media.duration || '-'}
-📺 \${quality}p`)}`
+        caption: `${legacyCard(`YouTube MP4`, `🎬 ${title}
+⏱ ${media.duration || '-'}
+📺 ${quality}p`)}`
       }, { quoted: m });
 
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});

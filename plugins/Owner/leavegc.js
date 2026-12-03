@@ -35,8 +35,8 @@ in groups.`)}`);
             const maxMentions = 50;
             const mentions = participants.slice(0, maxMentions).map(a => a.id);
             await client.sendMessage(m.chat, { 
-                text: `${legacyCard(`LEAVING`, `\${botname} is leaving this group.
-Goodbye everyone. \${mentions.length < participants.length ? '(Too many members to mention all.)' : ''}`)}`, 
+                text: `${legacyCard(`LEAVING`, `${botname} is leaving this group.
+Goodbye everyone. ${mentions.length < participants.length ? '(Too many members to mention all.)' : ''}`)}`, 
                 mentions 
             });
             console.log(`[LEAVE-DEBUG] Leaving group ${m.chat}, mentioned ${mentions.length} participants`);
@@ -44,8 +44,8 @@ Goodbye everyone. \${mentions.length < participants.length ? '(Too many members 
         } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             console.error(`[LEAVE-ERROR] Couldn't leave the group: ${error.stack}`);
-            await sendInteractive(client, m, `${legacyCard(`ERROR`, `Couldn't leave the group, @\${m.sender.split('@')[0].split(':')[0]}.
-\${error.message}. Try again later.`)}`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `Couldn't leave the group, @${m.sender.split('@')[0].split(':')[0]}.
+${error.message}. Try again later.`)}`);
         }
     });
 };

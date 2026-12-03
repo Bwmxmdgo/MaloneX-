@@ -85,14 +85,14 @@ export default {
             if (!league || league.sport !== 'soccer') {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, `${legacyCard(`TABLE`, `Unknown league. Try one of these:
-\${leagueHelp()}
+${leagueHelp()}
 Example: .table epl`)}`);
             }
 
             const rows = await getTable(league);
             if (!rows.length) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `${legacyCard(`TABLE`, `No table available for \${league.name} right now.`)}`);
+                return sendInteractive(client, m, `${legacyCard(`TABLE`, `No table available for ${league.name} right now.`)}`);
             }
 
             try {
@@ -107,7 +107,7 @@ Example: .table epl`)}`);
                     body += `${num(r.rank)} ${r.team} — ${num(r.played)} ${num(r.wins)} ${num(r.draws)} ${num(r.losses)} ${num(r.gf)} ${num(r.ga)} ${gdText(r.gd)} ${num(r.points)}
 `;
                 });
-                await sendInteractive(client, m, `${legacyCard(`TABLE`, `\${body}━━━━━━━━━━━━━━━━━━━━`)}`);
+                await sendInteractive(client, m, `${legacyCard(`TABLE`, `${body}━━━━━━━━━━━━━━━━━━━━`)}`);
             }
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
         } catch (err) {

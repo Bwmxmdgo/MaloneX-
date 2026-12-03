@@ -27,7 +27,7 @@ export default {
                 const list = searchData?.objects || [];
                 if (!Array.isArray(list) || list.length === 0) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                    return sendInteractive(client, m, `${legacyCard(`ERROR`, `No packages found in scope *\${query}*`)}`);
+                    return sendInteractive(client, m, `${legacyCard(`ERROR`, `No packages found in scope *${query}*`)}`);
                 }
                 
                 query = list[0]?.name || list[0]?.package?.name || query;
@@ -53,14 +53,14 @@ export default {
                 document: Buffer.from(fileBuffer),
                 fileName: fileName,
                 mimetype: 'application/gzip',
-                caption: `${legacyCard(`NPM`, `\${query} v\${latest}`)}`
+                caption: `${legacyCard(`NPM`, `${query} v${latest}`)}`
             });
 
         } catch (error) {
             console.error('NPM download error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             await sendInteractive(client, m, `${legacyCard(`ERROR`, `Download failed.
-Error: \${error.message}`)}`);
+Error: ${error.message}`)}`);
         }
     }
 };

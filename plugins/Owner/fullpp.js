@@ -5,7 +5,7 @@ import Jimp from 'jimp-legacy';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (title, msg) => `${legacyCard(`\${title}`, `\${msg}`)}`;
+const fmt = (title, msg) => `${legacyCard(`${title}`, `${msg}`)}`;
 
 const streamToBuffer = async (stream) => {
     const chunks = [];

@@ -8,7 +8,7 @@ export default async (context) => {
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, `${legacyCard(`Twitter/X DL`, `Example: \${prefix}twitter https://x.com/user/status/xxxx`)}`);
+    return sendInteractive(client, m, `${legacyCard(`Twitter/X DL`, `Example: ${prefix}twitter https://x.com/user/status/xxxx`)}`);
   }
   if (!text.includes('twitter.com') && !text.includes('x.com') && !text.includes('t.co')) return sendInteractive(client, m, legacyCard(`Twitter/X DL`, `That's not a Twitter/X link.`));
   try {
@@ -17,9 +17,9 @@ export default async (context) => {
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
     await client.sendMessage(m.chat, {
       video: buf, mimetype: 'video/mp4',
-      caption: `${legacyCard(`Twitter/X Video`, `\${(media.title || '').slice(0, 80)}
-Duration: \${media.duration || 'N/A'}
-Quality: \${media.quality || 'HD'}`)}`
+      caption: `${legacyCard(`Twitter/X Video`, `${(media.title || '').slice(0, 80)}
+Duration: ${media.duration || 'N/A'}
+Quality: ${media.quality || 'HD'}`)}`
     });
   } catch (e) {
     console.error('twtdl error:', e);

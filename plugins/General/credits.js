@@ -21,8 +21,8 @@ export default async (context) => {
 
   if (text) {
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-    return client.sendMessage(m.chat, { text: `${legacyCard(`ERROR`, `Extra input detected, @\${m.sender.split('@')[0].split(':')[0]}.
-Usage: \${prefix}credits`)}` }, { mentions: [m.sender] });
+    return client.sendMessage(m.chat, { text: `${legacyCard(`ERROR`, `Extra input detected, @${m.sender.split('@')[0].split(':')[0]}.
+Usage: ${prefix}credits`)}` }, { mentions: [m.sender] });
   }
 
   try {

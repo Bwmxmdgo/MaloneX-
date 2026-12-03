@@ -48,6 +48,6 @@ You are welcome.`)}` });
         if (err.message.includes('Network Error')) userMessage = 'Network error. Are you on dial-up?';
         if (err.message.includes('Upload Refused')) userMessage = "Image upload failed.";
         if (err.message.includes('API vomited')) userMessage = 'The art service rejected this image.';
-        await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${userMessage}`)}`);
+        await sendInteractive(client, m, `${legacyCard(`FAILED`, `${userMessage}`)}`);
     }
 };

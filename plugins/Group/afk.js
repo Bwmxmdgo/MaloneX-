@@ -21,8 +21,8 @@ export default {
 
         setAfk(senderNum, reason);
         return client.sendMessage(m.chat, {
-            text: `${legacyCard(`AFK SET`, `@\${senderNum} went AFK.
-Reason: \${reason}
+            text: `${legacyCard(`AFK SET`, `@${senderNum} went AFK.
+Reason: ${reason}
 Don't bother them. 🚫`)}`,
             mentions: [m.sender]
         });

@@ -36,7 +36,7 @@ Contact the developer.`)}`
             return sendInteractive(client, m, 
                 `${legacyCard(`USAGE`, `Provide a real group invite link
 or reply to one.
-Example: *\${args && args[0] ? args[0] : '.join https://chat.whatsapp.com/abcdef..'}*`)}`
+Example: *${args && args[0] ? args[0] : '.join https://chat.whatsapp.com/abcdef..'}*`)}`
             );
         }
 
@@ -69,9 +69,9 @@ code. Don't waste my time.`)}`
             await client.groupAcceptInvite(inviteCode);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return sendInteractive(client, m, 
-                `${legacyCard(`JOINED`, `Joined: *\${subject}*
+                `${legacyCard(`JOINED`, `Joined: *${subject}*
 Don't spam, or I'll ghost you.
-— \${botname}`)}`
+— ${botname}`)}`
             );
         } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -137,7 +137,7 @@ Try later or check the link.`)}`
             const shortMsg = (error && (error.message || (typeof error === 'string' ? error : 'Unknown error'))) || 'Unknown error';
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, 
-                `${legacyCard(`FAILED`, `Failed to join: \${shortMsg}
+                `${legacyCard(`FAILED`, `Failed to join: ${shortMsg}
 Check the link or try again.`)}`
             );
         }

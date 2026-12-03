@@ -14,7 +14,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `${legacyCard(`DARK GPT`, `Example: \${prefix || '.'}darkgpt your question`)}`);
+            return sendInteractive(client, m, `${legacyCard(`DARK GPT`, `Example: ${prefix || '.'}darkgpt your question`)}`);
         }
         try {
             const { reply } = await groqChat({
@@ -26,11 +26,11 @@ export default {
                 max_tokens: 1500
             });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-            await sendInteractive(client, m, `${legacyCard(`DARK GPT`, `\${reply}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`DARK GPT`, `${reply}`)}`);
         } catch (error) {
             console.error('DarkGPT error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            await sendInteractive(client, m, `${legacyCard(`DARK GPT`, `\${error.message || error}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`DARK GPT`, `${error.message || error}`)}`);
         }
     }
 };

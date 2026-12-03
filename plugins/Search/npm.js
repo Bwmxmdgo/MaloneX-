@@ -60,7 +60,7 @@ Your search skills are as bad as your life choices.
         } catch (error) {
             console.error('NPM search error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `${legacyCard(`NPM ERROR`, `NPM search failed. \${error.message}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`NPM ERROR`, `NPM search failed. ${error.message}`)}`);
         }
     }
 };

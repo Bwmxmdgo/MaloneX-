@@ -5,7 +5,7 @@ import { legacyCard } from '../../lib/brand.js';
 
 const DEFAULT_CHANNEL_JID = process.env.CHANNEL_JID || '120363425667150709@newsletter';
 
-const _fmt = (msg) => `${legacyCard(`CHANNEL STATUS`, `\${msg}`)}`;
+const _fmt = (msg) => `${legacyCard(`CHANNEL STATUS`, `${msg}`)}`;
 
 async function _downloadMedia(sourceMsg, type) {
   const stream = await downloadContentFromMessage(sourceMsg, type);

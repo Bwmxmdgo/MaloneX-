@@ -13,7 +13,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `${legacyCard(`READ MORE`, `Usage: \${prefix}readmore visible text|hidden text
+            return sendInteractive(client, m, `${legacyCard(`READ MORE`, `Usage: ${prefix}readmore visible text|hidden text
 The text after | will be hidden.`)}`);
         }
         const parts = text.split('|');

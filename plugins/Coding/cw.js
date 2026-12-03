@@ -10,7 +10,7 @@ export default async (context) => {
     if (!text) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         return sendInteractive(client, m, `${legacyCard(`WEB2ZIᴩ`, `Downloads entire websites as ZIP files
-Example: \${prefix}web2zip https://example.com`)}`);
+Example: ${prefix}web2zip https://example.com`)}`);
     }
 
     try {
@@ -43,10 +43,10 @@ Example: \${prefix}web2zip https://example.com`)}`);
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
-        const caption = `${legacyCard(`WEBsITE ZIᴩ`, `*URL:* \${result.url}
-*Files Copied:* \${result.copiedFilesAmount}
+        const caption = `${legacyCard(`WEBsITE ZIᴩ`, `*URL:* ${result.url}
+*Files Copied:* ${result.copiedFilesAmount}
 *Download Link:*
-\${result.downloadUrl}
+${result.downloadUrl}
 
 Click the link above to download the ZIP`)}`;
 
@@ -71,6 +71,6 @@ Click the link above to download the ZIP`)}`;
             errorMessage = "Can't reach the website. Is it even real?";
         }
 
-        await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${errorMessage}`)}`);
+        await sendInteractive(client, m, `${legacyCard(`FAILED`, `${errorMessage}`)}`);
     }
 };

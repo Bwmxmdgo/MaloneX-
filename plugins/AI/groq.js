@@ -49,10 +49,10 @@ import { legacyCard } from '../../lib/brand.js';
           const content = data.choices?.[0]?.message?.content?.trim();
           if (!content) throw new Error('No response received.');
           await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`GROQ REsPONsE`, `\${content}`)}`);
+          await sendInteractive(client, m, `${legacyCard(`GROQ REsPONsE`, `${content}`)}`);
       } catch (error) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-          m.reply(`${legacyCard(`ERROR`, `\${error.message}`)}`);
+          m.reply(`${legacyCard(`ERROR`, `${error.message}`)}`);
       }
   };
   

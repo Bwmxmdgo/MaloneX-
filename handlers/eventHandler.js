@@ -139,11 +139,11 @@ Auto-promoted to admin.`)}`,
 
             const customCaption = buildWelcomeCaption(customWelcome, userName, participantJid, metadata.subject, desc);
             const caption = customCaption ||
-`${legacyCard(`WELCOME`, `😈 *Yo, @\${userName}, welcome to the chaos!*
+`${legacyCard(`WELCOME`, `😈 *Yo, @${userName}, welcome to the chaos!*
 
 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-🦁 *Group*: \${metadata.subject}
-📜 *Desc*: \${desc}
+🦁 *Group*: ${metadata.subject}
+📜 *Desc*: ${desc}
 
 😼 *Try not to get roasted too hard, newbie!*`)}`;
 
@@ -184,10 +184,10 @@ Auto-promoted to admin.`)}`,
 
             const customCaption = buildGoodbyeCaption(customGoodbye, userName, participantJid, metadata.subject);
             const caption = customCaption ||
-`${legacyCard(`GOODBYE`, `😎 *Later, @\${userName}! Couldn't handle the heat?*
+`${legacyCard(`GOODBYE`, `😎 *Later, @${userName}! Couldn't handle the heat?*
 
 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-🦁 *Group*: \${metadata.subject}
+🦁 *Group*: ${metadata.subject}
 
 😜 *Don't cry, we'll survive without ya!*`)}`;
             try {
@@ -223,11 +223,11 @@ Auto-promoted to admin.`)}`,
                 try { await client.groupParticipantsUpdate(event.id, [nParticipant], "promote"); } catch {}
                 await client.sendMessage(event.id, {
                     text:
-`${legacyCard(`ANTIDEMOTE`, `🛡️ *@\${participantDisplay} cannot be demoted.*
+`${legacyCard(`ANTIDEMOTE`, `🛡️ *@${participantDisplay} cannot be demoted.*
 Protected user — re-promoted automatically.
 
 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-🦁 *Group*: \${metadata.subject}`)}`,
+🦁 *Group*: ${metadata.subject}`)}`,
                     mentions: [nParticipant].filter(Boolean)
                 });
                 return;
@@ -239,10 +239,10 @@ Protected user — re-promoted automatically.
             await client.groupParticipantsUpdate(event.id, [nParticipant], "promote").catch(() => {});
             await client.sendMessage(event.id, {
                 text:
-`${legacyCard(`ANTIDEMOTE`, `😏 *Nice try, @\${authorDisplay}! Demoted for messing with @\${participantDisplay}!*
+`${legacyCard(`ANTIDEMOTE`, `😏 *Nice try, @${authorDisplay}! Demoted for messing with @${participantDisplay}!*
 
 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-🦁 *Group*: \${metadata.subject}
+🦁 *Group*: ${metadata.subject}
 📜 *Rule*: Antidemote is on. Only the big dogs can demote!`)}`,
                 mentions: [nAuthor, nParticipant].filter(Boolean)
             });
@@ -268,10 +268,10 @@ Protected user — re-promoted automatically.
             if (isProtected(participantObj)) {
                 await client.sendMessage(event.id, {
                     text:
-`${legacyCard(`PROMOTION`, `😎 *Big dog @\${participantDisplay} just leveled up!*
+`${legacyCard(`PROMOTION`, `😎 *Big dog @${participantDisplay} just leveled up!*
 
 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-🦁 *Group*: \${metadata.subject}`)}`,
+🦁 *Group*: ${metadata.subject}`)}`,
                     mentions: [nParticipant].filter(Boolean)
                 });
                 return;
@@ -282,10 +282,10 @@ Protected user — re-promoted automatically.
             await client.groupParticipantsUpdate(event.id, toDemote, "demote").catch(() => {});
             await client.sendMessage(event.id, {
                 text:
-`${legacyCard(`ANTIPROMOTE`, `😆 *Oof, @\${authorDisplay}! Demoted for trying to boost @\${participantDisplay}!*
+`${legacyCard(`ANTIPROMOTE`, `😆 *Oof, @${authorDisplay}! Demoted for trying to boost @${participantDisplay}!*
 
 🤖 *Bot*: 𝐌𝐚𝐥𝐨𝐧𝐞𝐗
-🦁 *Group*: \${metadata.subject}
+🦁 *Group*: ${metadata.subject}
 📜 *Rule*: Antipromote is on. Only the elite can promote!`)}`,
                 mentions: [nAuthor, nParticipant].filter(Boolean)
             });

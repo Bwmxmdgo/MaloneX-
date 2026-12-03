@@ -26,7 +26,7 @@ const durationLabel = (secs) => {
     return `${secs}s`;
 };
 
-const fmt = (msg) => `${legacyCard(`PIN MESSAGE`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`PIN MESSAGE`, `${msg}`)}`;
 
 async function sendPinButtons(client, m, prefix) {
     const p = prefix || '.';

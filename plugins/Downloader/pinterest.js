@@ -10,7 +10,7 @@ function isPinterestUrl(t) {
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `${legacyCard(`PINTEREST`, `\${msg}`)}`;
+  const fmt = (msg) => `${legacyCard(`PINTEREST`, `${msg}`)}`;
 
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

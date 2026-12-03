@@ -41,7 +41,7 @@ Nice try though.`)}`);
             await sendInteractive(client, m, output);
         } catch (err) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `${legacyCard(`EVAL ERROR`, `\${String(err)}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`EVAL ERROR`, `${String(err)}`)}`);
         }
     });
 };

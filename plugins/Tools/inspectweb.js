@@ -49,13 +49,13 @@ Bot will crawl HTML, CSS, JS, and media.`)}`);
             }
         });
 
-        await sendInteractive(client, m, `${legacyCard(`HTML CONTENT`, `\${html}`)}`);
+        await sendInteractive(client, m, `${legacyCard(`HTML CONTENT`, `${html}`)}`);
 
         if (cssFiles.length > 0) {
             for (const cssFile of cssFiles) {
                 const cssResponse = await fetch(new URL(cssFile, text));
                 const cssContent = await cssResponse.text();
-                await sendInteractive(client, m, `${legacyCard(`CSS FILE`, `\${cssContent}`)}`);
+                await sendInteractive(client, m, `${legacyCard(`CSS FILE`, `${cssContent}`)}`);
             }
         } else {
             await sendInteractive(client, m, `${legacyCard(`INSPECTWEB`, `No external CSS files found.`)}`);
@@ -65,14 +65,14 @@ Bot will crawl HTML, CSS, JS, and media.`)}`);
             for (const jsFile of jsFiles) {
                 const jsResponse = await fetch(new URL(jsFile, text));
                 const jsContent = await jsResponse.text();
-                await sendInteractive(client, m, `${legacyCard(`JS FILE`, `\${jsContent}`)}`);
+                await sendInteractive(client, m, `${legacyCard(`JS FILE`, `${jsContent}`)}`);
             }
         } else {
             await sendInteractive(client, m, `${legacyCard(`INSPECTWEB`, `No external JavaScript files found.`)}`);
         }
 
         if (mediaFiles.length > 0) {
-            await sendInteractive(client, m, `${legacyCard(`MEDIA FILES`, `\${mediaFiles.map(f => \`│ \${f}\`).join('\\n')}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`MEDIA FILES`, `${mediaFiles.map(f => `│ ${f}`).join('\n')}`)}`);
         } else {
             await sendInteractive(client, m, `${legacyCard(`INSPECTWEB`, `No media files found. Empty site, empty soul.`)}`);
         }

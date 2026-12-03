@@ -64,6 +64,6 @@ Spaces, +, dashes are auto-cleaned.`)}`);
         await removeSudoUser(numberToRemove);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
-        await sendInteractive(client, m, `${legacyCard(`DELSUDO`, `\${numberToRemove} removed from Sudo Users.`)}`);
+        await sendInteractive(client, m, `${legacyCard(`DELSUDO`, `${numberToRemove} removed from Sudo Users.`)}`);
     });
 };

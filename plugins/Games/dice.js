@@ -16,8 +16,8 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         return sendInteractive(client, m, `${legacyCard(`DICE ROLL`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
 
-🎲 \${diceDisplay}
-🔢 Rolls: [\${rolls.join(', ')}]
-➕ Total: \${total}`)}`);
+🎲 ${diceDisplay}
+🔢 Rolls: [${rolls.join(', ')}]
+➕ Total: ${total}`)}`);
     }
 };

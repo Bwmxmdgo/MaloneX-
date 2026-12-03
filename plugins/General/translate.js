@@ -15,9 +15,9 @@ export default {
 
         if (!fullText && !m.quoted?.text) {
             return sendInteractive(client, m, `${legacyCard(`TRANsLATE`, `Usage:
-\${prefix}tr ja Hello
-\${prefix}tr es How are you?
-Or reply to msg: \${prefix}tr en
+${prefix}tr ja Hello
+${prefix}tr es How are you?
+Or reply to msg: ${prefix}tr en
 
 Codes: ja es fr de zh ar hi sw ko ru`)}`);
         }
@@ -42,14 +42,14 @@ Codes: ja es fr de zh ar hi sw ko ru`)}`);
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             const result = await translate(text, { to: lang });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            await sendInteractive(client, m, `${legacyCard(`TRANsLATION`, `\${result.text}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`TRANsLATION`, `${result.text}`)}`);
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             let errorMessage = 'Translation failed. Try again.';
             if (error.message && error.message.includes('Invalid target language')) {
                 errorMessage = `Invalid language code "${lang}". Use: ja, es, fr, de, zh, ar, hi, ko, ru, etc.`;
             }
-            return sendInteractive(client, m, `${legacyCard(`ERROR`, `\${errorMessage}`)}`);
+            return sendInteractive(client, m, `${legacyCard(`ERROR`, `${errorMessage}`)}`);
         }
     }
 };

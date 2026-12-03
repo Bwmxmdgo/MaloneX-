@@ -17,8 +17,8 @@ export default {
 
       const fmt = (title, lines) => {
         const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
-        return `${legacyCard(`\${title}`, `
-\${body}`)}`;
+        return `${legacyCard(`${title}`, `
+${body}`)}`;
       };
 
       try {
@@ -45,11 +45,11 @@ export default {
         const isOn = settings.autoai === true || settings.autoai === 'true';
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`AUTOAI`, `Status: \${settings.autoai ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`AUTOAI`, `Status: ${settings.autoai ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}autoai on
-\${prefix}autoai off`)}`);
+${prefix}autoai on
+${prefix}autoai off`)}`);
 
       } catch {
         client.sendMessage(m.chat, { text: fmt('AUTO AI', 'something broke. try again.') });

@@ -33,11 +33,11 @@ Your audio is as indecipherable as your life choices.`)}`);
 
         const { title, artists, album, genres, release_date } = metadata.music[0];
         let txt = `${legacyCard(`SHAZAM`, ``)}`;
-        txt += `${legacyCard(`SHAZAM`, `Title: \${title}`)}`;
-        if (artists) txt += `${legacyCard(`SHAZAM`, `Artists: \${artists.map(v => v.name).join(', ')}`)}`;
-        if (album) txt += `${legacyCard(`SHAZAM`, `Album: \${album.name}`)}`;
-        if (genres) txt += `${legacyCard(`SHAZAM`, `Genres: \${genres.map(v => v.name).join(', ')}`)}`;
-        if (release_date) txt += `${legacyCard(`SHAZAM`, `Release: \${release_date}`)}`;
+        txt += `${legacyCard(`SHAZAM`, `Title: ${title}`)}`;
+        if (artists) txt += `${legacyCard(`SHAZAM`, `Artists: ${artists.map(v => v.name).join(', ')}`)}`;
+        if (album) txt += `${legacyCard(`SHAZAM`, `Album: ${album.name}`)}`;
+        if (genres) txt += `${legacyCard(`SHAZAM`, `Genres: ${genres.map(v => v.name).join(', ')}`)}`;
+        if (release_date) txt += `${legacyCard(`SHAZAM`, `Release: ${release_date}`)}`;
         txt += `${legacyCard(`SHAZAM`, ``)}`;
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
@@ -47,6 +47,6 @@ Your audio is as indecipherable as your life choices.`)}`);
         console.error('Music recognition error:', error);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         await sendInteractive(client, m, `${legacyCard(`SHAZAM ERROR`, `Music recognition failed.
-\${error.message}`)}`);
+${error.message}`)}`);
     }
 };

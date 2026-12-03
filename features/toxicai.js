@@ -69,8 +69,8 @@ function boxWrap(text, title) {
         }
     }
     const body = processed.join('\n');
-    return `${legacyCard(`\${title}`, `
-\${body}`)}`;
+    return `${legacyCard(`${title}`, `
+${body}`)}`;
 }
 
 function isClearIntent(text) {
@@ -569,7 +569,7 @@ ${_ghM[0]}`;
         if (imageUploadedUrl) {
             await client.sendMessage(m.chat, {
                 text: `${legacyCard(`IMAGE UPLOADED`, `
-🔗 \${imageUploadedUrl}`)}`
+🔗 ${imageUploadedUrl}`)}`
             });
         }
         try { await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }); } catch {}

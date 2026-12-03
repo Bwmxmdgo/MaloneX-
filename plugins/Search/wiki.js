@@ -17,12 +17,12 @@ await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 Example: What is JavaScript`)}`)
             }
             const con = await wiki.summary(text);
-            const texa = `${legacyCard(`WIKIPEDIA`, `Title: \${con.title}
-Desc: \${con.description}
+            const texa = `${legacyCard(`WIKIPEDIA`, `Title: ${con.title}
+Desc: ${con.description}
 
-Summary: \${con.extract}
+Summary: ${con.extract}
 
-URL: \${con.content_urls.mobile.page}`)}`
+URL: ${con.content_urls.mobile.page}`)}`
             sendInteractive(client, m, texa)
         } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

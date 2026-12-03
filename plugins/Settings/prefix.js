@@ -29,18 +29,18 @@ Commands now run without a prefix.`)}`
       if (settings.prefix === newPrefix) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         return await sendInteractive(client, m, 
-          `${legacyCard(`PREFIX`, `Prefix is already \${newPrefix}.`)}`
+          `${legacyCard(`PREFIX`, `Prefix is already ${newPrefix}.`)}`
         );
       }
       await updateSetting('prefix', newPrefix);
       await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
       await sendInteractive(client, m, 
-        `${legacyCard(`PREFIX`, `New prefix set to \${newPrefix}.`)}`
+        `${legacyCard(`PREFIX`, `New prefix set to ${newPrefix}.`)}`
       );
     } else {
       await sendInteractive(client, m, 
-        `${legacyCard(`PREFIX`, `Current Prefix: \${settings.prefix || 'none'}
-Use "\${settings.prefix || '.'}prefix null" to go prefixless or "\${settings.prefix || '.'}prefix <symbol>" to set one.`)}`
+        `${legacyCard(`PREFIX`, `Current Prefix: ${settings.prefix || 'none'}
+Use "${settings.prefix || '.'}prefix null" to go prefixless or "${settings.prefix || '.'}prefix <symbol>" to set one.`)}`
       );
     }
   });

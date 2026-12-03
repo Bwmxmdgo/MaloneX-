@@ -12,7 +12,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         return sendInteractive(client, m, `${legacyCard(`COIN FLIP`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
 
-\${result}
+${result}
 
 There. Decision made.`)}`);
     }

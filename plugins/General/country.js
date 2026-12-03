@@ -31,13 +31,13 @@ Usage: .country Kenya`)}`);
             const flag = c.flag || '';
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`COUNTRY INғO`, `
-\${flag} \${name}
-📋 Official: \${official}
-🏙️ Capital: \${capital}
-🌍 Region: \${region}\${sub ? ' / ' + sub : ''}
-👥 Population: \${pop}
-💰 Currency: \${currencies}
-🗣️ Language(s): \${langs}`)}`);
+${flag} ${name}
+📋 Official: ${official}
+🏙️ Capital: ${capital}
+🌍 Region: ${region}${sub ? ' / ' + sub : ''}
+👥 Population: ${pop}
+💰 Currency: ${currencies}
+🗣️ Language(s): ${langs}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`COUNTRY INғO`, `

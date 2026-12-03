@@ -6,7 +6,7 @@ import { legacyCard } from '../../lib/brand.js';
 export default async (context) => {
   const { client, m, text } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `${legacyCard(`VIDEO`, `\${msg}`)}`;
+  const fmt = (msg) => `${legacyCard(`VIDEO`, `${msg}`)}`;
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, fmt('Type a title or YouTube link.\nExample: .video PIXY LEGACY'));

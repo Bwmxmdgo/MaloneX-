@@ -22,7 +22,7 @@ export default {
 `);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`TECH NEWs`, `
-\${headlines}`)}`);
+${headlines}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`TECH NEWs`, `

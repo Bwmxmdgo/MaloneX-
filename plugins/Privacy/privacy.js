@@ -20,14 +20,14 @@ const Myself = await client.decodeJid(client.user.id);
                 calladd
         } = await client.fetchPrivacySettings(true);
         
-        const fnn = `${legacyCard(`PRIVACY SETTINGS`, `Name: \${client.user.name}
-Online: \${online}
-Profile Picture: \${profile}
-Last Seen: \${last}
-Read Receipt: \${readreceipts}
-Group Add: \${groupadd}
-Status: \${status}
-Call Add: \${calladd}`)}`;
+        const fnn = `${legacyCard(`PRIVACY SETTINGS`, `Name: ${client.user.name}
+Online: ${online}
+Profile Picture: ${profile}
+Last Seen: ${last}
+Read Receipt: ${readreceipts}
+Group Add: ${groupadd}
+Status: ${status}
+Call Add: ${calladd}`)}`;
 
 
 const avatar = await client.profilePictureUrl(Myself, 'image').catch(_ => 'https://telegra.ph/file/b34645ca1e3a34f1b3978.jpg');

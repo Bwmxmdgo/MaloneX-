@@ -8,7 +8,7 @@ export default async (context) => {
         const { client, m, body } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `${legacyCard(`SET WARN LIMIT`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`SET WARN LIMIT`, `${msg}`)}`;
 
         const current = await getWarnLimit(m.chat);
 

@@ -16,8 +16,8 @@ export default async (context) => {
             }
             const list = blocked.map((jid, i) => `${i + 1}. +${jid.split('@')[0]}`).join('\n');
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return sendInteractive(client, m, `${legacyCard(`BLOCK LIST`, `Blocked (\${blocked.length}):
-\${list}`)}`);
+            return sendInteractive(client, m, `${legacyCard(`BLOCK LIST`, `Blocked (${blocked.length}):
+${list}`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `Failed to fetch blocklist: ${e.message?.slice(0, 60)}

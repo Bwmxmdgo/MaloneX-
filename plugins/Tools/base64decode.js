@@ -41,11 +41,11 @@ Learn what Base64 is first.`)}`);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
         const resultText = `${legacyCard(`BAsE64 DECODE`, `📥 Input (Base64):
-\${input.slice(0, 60)}\${input.length > 60 ? '...' : ''}
+${input.slice(0, 60)}${input.length > 60 ? '...' : ''}
 
 📤 Decoded:
 
-\${decoded}`)}`;
+${decoded}`)}`;
 
         try {
             const msg = await generateWAMessageFromContent(m.chat, proto.Message.fromObject({

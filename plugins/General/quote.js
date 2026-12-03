@@ -16,9 +16,9 @@ export default {
             if (!q) throw new Error('empty');
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`QUOTE`, `
-❝ \${q.q} ❞
+❝ ${q.q} ❞
 
-— \${q.a}`)}`);
+— ${q.a}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `${legacyCard(`QUOTE`, `

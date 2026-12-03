@@ -15,7 +15,7 @@ export default {
 
         if (!prompt) {
             return sendInteractive(client, m, `${legacyCard(`SORA AI`, `Describe a scene to generate.
-Example: \${prefix}sora a dragon flying over Tokyo`)}`);
+Example: ${prefix}sora a dragon flying over Tokyo`)}`);
         }
 
         try {
@@ -32,7 +32,7 @@ Example: \${prefix}sora a dragon flying over Tokyo`)}`);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             await client.sendMessage(m.chat, {
                 image: buffer,
-                caption: `${legacyCard(`SORA AI SCENE`, `Prompt: \${prompt}
+                caption: `${legacyCard(`SORA AI SCENE`, `Prompt: ${prompt}
 Resolution: 1280×720`)}`
             });
 

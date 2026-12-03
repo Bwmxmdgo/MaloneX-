@@ -80,7 +80,7 @@ export default {
             }
 
             await sendInteractive(client, m, `${legacyCard(`FAILED`, `Brat video generation failed.
-\${errorMessage}`)}`);
+${errorMessage}`)}`);
         }
     }
 };

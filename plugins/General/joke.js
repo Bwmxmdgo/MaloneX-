@@ -18,9 +18,9 @@ export default {
             if (!setup) throw new Error('no joke');
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`JOKE`, `
-😐 \${setup}
+😐 ${setup}
 
-😂 \${delivery}`)}`);
+😂 ${delivery}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `${legacyCard(`JOKE`, `

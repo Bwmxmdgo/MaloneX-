@@ -18,7 +18,7 @@ export default {
         const effectivePrefix = prefix || '.';
 
         const fmt = (title, body) =>
-            `${legacyCard(`\${title}`, `\${body}`)}`;
+            `${legacyCard(`${title}`, `${body}`)}`;
 
         if (!args || args.length === 0) {
             const pluginsDir = path.join(__dirname, '..');

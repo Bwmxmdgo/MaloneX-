@@ -3,7 +3,7 @@ import { resolveYoutubeVideo, resolveYoutubeAudio, extractYtId, dlFetchJson, pic
 
 import { legacyCard } from '../../lib/brand.js';
 
-const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
+const box = (title, body) => `${legacyCard(`${title}`, `${body}`)}`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function faaAio(url) {

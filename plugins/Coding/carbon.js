@@ -7,7 +7,7 @@ export default async (context) => {
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
 
-  let cap = `${legacyCard(`CARBON`, `Converted By \${botname}`)}`;
+  let cap = `${legacyCard(`CARBON`, `Converted By ${botname}`)}`;
 
   if (m.quoted && m.quoted.text) {
     const forq = m.quoted.text;
@@ -33,7 +33,7 @@ Try again later, genius.`)}`)
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       sendInteractive(client, m, `${legacyCard(`ERROR`, `An error occurred:
-\${error}`)}`)
+${error}`)}`)
     }
   } else {
     sendInteractive(client, m, `${legacyCard(`CARBON`, `Quote a code message.`)}`);

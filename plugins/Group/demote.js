@@ -31,7 +31,7 @@ export default {
 
             if (!rawJid) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return sendInteractive(client, m, `${legacyCard(`DEMOTE`, `Mention or quote a user. \${prefix}demote @user`)}`);
+                return sendInteractive(client, m, `${legacyCard(`DEMOTE`, `Mention or quote a user. ${prefix}demote @user`)}`);
             }
 
             const target = picked?.jid || resolveTargetJid(rawJid, participants) || pickActionableJid(rawJid, participants);
@@ -52,13 +52,13 @@ export default {
                 await client.groupParticipantsUpdate(m.chat, [target], 'demote');
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                 await client.sendMessage(m.chat, {
-                    text: `${legacyCard(`DEMOTED`, `\${picked?.label || '@' + target.split('@')[0]} got stripped of admin.
+                    text: `${legacyCard(`DEMOTED`, `${picked?.label || '@' + target.split('@')[0]} got stripped of admin.
 Back to being a nobody.`)}`,
                     mentions: [target]
                 });
             } catch (error) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                await sendInteractive(client, m, `${legacyCard(`DEMOTE`, `Demote failed: \${error.message?.slice(0, 60)}`)}`);
+                await sendInteractive(client, m, `${legacyCard(`DEMOTE`, `Demote failed: ${error.message?.slice(0, 60)}`)}`);
             }
         });
     } };

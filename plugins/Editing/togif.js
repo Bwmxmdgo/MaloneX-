@@ -40,13 +40,13 @@ Example: .togif 😂`)}`);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         await client.sendMessage(m.chat, {
             image: buffer,
-            caption: `${legacyCard(`EMOJI ART`, `\${emoji}`)}`
+            caption: `${legacyCard(`EMOJI ART`, `${emoji}`)}`
         });
 
     } catch (error) {
         console.error("togif command error:", error);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         await sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed to fetch emoji art:
-\${error.message}`)}`);
+${error.message}`)}`);
     }
 };

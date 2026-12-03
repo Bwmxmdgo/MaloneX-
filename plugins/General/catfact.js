@@ -15,7 +15,7 @@ export default {
             const f = res.data?.fact || 'Cats are superior. That\'s the only fact.';
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`CAT FACT`, `
-🐱 \${f}`)}`);
+🐱 ${f}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `${legacyCard(`CAT FACT`, `

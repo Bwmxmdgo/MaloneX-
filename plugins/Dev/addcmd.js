@@ -57,7 +57,7 @@ export default async (context) => {
         const { client, m, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `${legacyCard(`ADDCMD`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`ADDCMD`, `${msg}`)}`;
 
         const trimmed = (text || '').trim();
         const firstSpace = trimmed.search(/\s/);

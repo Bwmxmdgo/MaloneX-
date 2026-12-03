@@ -29,8 +29,8 @@ const afkMap = new Map();
           afkMap.delete(senderNum);
           try {
               await client.sendMessage(m.chat, {
-                  text: `${legacyCard(`BACK ONLINE`, `@\${senderNum} is back online.
-Was AFK for \${mins} min\${mins !== 1 ? 's' : ''}.`)}`,
+                  text: `${legacyCard(`BACK ONLINE`, `@${senderNum} is back online.
+Was AFK for ${mins} min${mins !== 1 ? 's' : ''}.`)}`,
                   mentions: [m.sender]
               });
           } catch {}
@@ -50,9 +50,9 @@ Was AFK for \${mins} min\${mins !== 1 ? 's' : ''}.`)}`,
               alerted.add(num);
               try {
                   await client.sendMessage(m.chat, {
-                      text: `${legacyCard(`AFK ALERT`, `@\${num} is currently AFK.
-Reason: \${reason || 'not provided'}
-Since: \${mins} min\${mins !== 1 ? 's' : ''} ago`)}`,
+                      text: `${legacyCard(`AFK ALERT`, `@${num} is currently AFK.
+Reason: ${reason || 'not provided'}
+Since: ${mins} min${mins !== 1 ? 's' : ''} ago`)}`,
                       mentions: [jid, m.sender]
                   });
               } catch {}

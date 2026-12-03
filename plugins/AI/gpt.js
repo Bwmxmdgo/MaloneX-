@@ -12,7 +12,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `${legacyCard(`GPT`, `Example: \${prefix || '.'}gpt hello`)}`);
+            return sendInteractive(client, m, `${legacyCard(`GPT`, `Example: ${prefix || '.'}gpt hello`)}`);
         }
         try {
             const { reply } = await groqChat({
@@ -24,11 +24,11 @@ export default {
                 max_tokens: 1024
             });
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-            await sendInteractive(client, m, `${legacyCard(`GPT`, `\${reply}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`GPT`, `${reply}`)}`);
         } catch (error) {
             console.error('GPT error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            await sendInteractive(client, m, `${legacyCard(`GPT`, `\${error.message || error}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`GPT`, `${error.message || error}`)}`);
         }
     }
 };

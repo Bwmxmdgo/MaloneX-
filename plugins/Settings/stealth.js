@@ -11,7 +11,7 @@ export default async (context) => {
         const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `${legacyCard(`STEALTH`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`STEALTH`, `${msg}`)}`;
 
         try {
             const settings = await getSettings();
@@ -44,11 +44,11 @@ export default async (context) => {
             }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`STEALTH`, `Status: \${settings.stealth ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`STEALTH`, `Status: ${settings.stealth ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}stealth on
-\${prefix}stealth off`)}`);
+${prefix}stealth on
+${prefix}stealth off`)}`);
 
         } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

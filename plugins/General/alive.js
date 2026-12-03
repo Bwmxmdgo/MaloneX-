@@ -66,10 +66,10 @@ export default {
       const name = m.pushName || m.name || 'there';
       const tag = stillLid ? null : (String(displayJid).split('@')[0].split(':')[0].replace(/\D/g, '') || null);
       const who = stillLid ? name : ('@' + tag);
-      const caption = `${legacyCard(`I'M ALIVE`, `\${greeting}, \${who}!
+      const caption = `${legacyCard(`I'M ALIVE`, `${greeting}, ${who}!
 I'm up and running.
-Been alive for \${uptimeStr}.
-Type *\${prefix}menu* if you need
+Been alive for ${uptimeStr}.
+Type *${prefix}menu* if you need
 help, which you probably do.`)}`;
       const mentionList = stillLid ? [] : [displayJid];
 
@@ -106,7 +106,7 @@ help, which you probably do.`)}`;
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       await sendInteractive(client, m, `${legacyCard(`CRAsHED`, `Something broke.
-Error: \${error.message}
+Error: ${error.message}
 Try again in a moment.`)}`);
     }
   }

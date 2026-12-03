@@ -26,12 +26,12 @@ export default async (context) => {
         const status = data.status || 'Unknown';
         const score = data.averageScore ? `${data.averageScore}%` : 'Unknown';
 
-        const message = `${legacyCard(`RANDOM ANIME`, `Title: \${title}
-Episodes: \${episodes}
-Status: \${status}
-Score: \${score}
-Synopsis: \${synopsis}
-URL: \${data.siteUrl}`)}`;
+        const message = `${legacyCard(`RANDOM ANIME`, `Title: ${title}
+Episodes: ${episodes}
+Status: ${status}
+Score: ${score}
+Synopsis: ${synopsis}
+URL: ${data.siteUrl}`)}`;
 
         if (imageUrl) {
             await client.sendMessage(m.chat, { image: { url: imageUrl }, caption: message });

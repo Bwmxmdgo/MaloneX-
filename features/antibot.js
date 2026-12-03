@@ -12,7 +12,7 @@ const _pNum = (p) => {
     return _num(p.lid || base);
 };
 
-const fmt = (msg) => `${legacyCard(`ANTIBOT`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTIBOT`, `${msg}`)}`;
 
 const BURST_WINDOW_MS = 3000;
 const BURST_THRESHOLD = 10;

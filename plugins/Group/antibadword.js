@@ -3,7 +3,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (msg) => `${legacyCard(`ANTIBADWORD`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTIBADWORD`, `${msg}`)}`;
 
 const validModes = ['off', 'warn', 'kick', 'delete'];
 

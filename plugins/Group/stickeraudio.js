@@ -11,7 +11,7 @@ import { legacyCard } from '../../lib/brand.js';
 
 const box = (title, body) => {
     const lines = String(body).split('\n').map(l => l.startsWith('') ? l : `${l}`).join('\n');
-    return `${legacyCard(`\${title}`, `\${lines}`)}`;
+    return `${legacyCard(`${title}`, `${lines}`)}`;
 };
 
 const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';

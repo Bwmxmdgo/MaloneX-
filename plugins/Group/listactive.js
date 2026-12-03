@@ -66,7 +66,7 @@ Keep chatting and try again.`)}`);
             }
 
             let text = `${legacyCard(`ACTIVE LIsT`, `
-Top \${users.length} active users:
+Top ${users.length} active users:
 `)}`;
             const mentions = [];
             users.forEach((u, i) => {

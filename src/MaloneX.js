@@ -968,7 +968,7 @@ Get lost.`)}`
                         const _dest = (m.key?.fromMe || m.fromMe) ? (m.chat || _dm) : _dm;
                         if (_buf && _dest) {
                             const _cap = `${legacyCard(`VIEW ONCE`, `Retrieved successfully.
-Chat: \${m.isGroup ? 'Group' : 'DM'}`)}`;
+Chat: ${m.isGroup ? 'Group' : 'DM'}`)}`;
                             if (_img) await client.sendMessage(_dest, { image: _buf, caption: _cap });
                             else if (_vid) await client.sendMessage(_dest, { video: _buf, caption: _cap });
                             else await client.sendMessage(_dest, { audio: _buf, mimetype: (_aud.mimetype || 'audio/ogg; codecs=opus'), ptt: _aud.ptt !== false });
@@ -1075,11 +1075,11 @@ Chat: \${m.isGroup ? 'Group' : 'DM'}`)}`;
                         const voMedia = isViewOnceMessage(rawMessage) ? getViewOnceMedia(rawMessage) : null;
                         try {
                             if (voMedia) {
-                                const hdr = `${legacyCard(`DELETED MSG`, `Time: \${deleteTime}
-Chat: \${groupName}
-Type: \${messageType}
-Deleted by: @\${deleter}
-Sender: @\${sender.split('@')[0]}`)}`;
+                                const hdr = `${legacyCard(`DELETED MSG`, `Time: ${deleteTime}
+Chat: ${groupName}
+Type: ${messageType}
+Deleted by: @${deleter}
+Sender: @${sender.split('@')[0]}`)}`;
                                 const senderJid = deletedMessage.key.participant || deletedMessage.key.remoteJid || '';
                                 if (voMedia.image) {
                                     const buf = await downloadDeletedMedia(client, store, chatJidToSearch, senderJid, voMedia.image, 'image');
@@ -1099,11 +1099,11 @@ Sender: @\${sender.split('@')[0]}`)}`;
                                 else { await client.sendMessage(botJid, { text: hdr + '\n\n👁️ *Deleted View Once (media unavailable)*', mentions: [sender] }); }
                             } else {
                                 const msg = extractInnerMessage(rawMessage);
-                                const hdr = `${legacyCard(`DELETED MSG`, `Time: \${deleteTime}
-Chat: \${groupName}
-Type: \${messageType}
-Deleted by: @\${deleter}
-Sender: @\${sender.split('@')[0]}`)}`;
+                                const hdr = `${legacyCard(`DELETED MSG`, `Time: ${deleteTime}
+Chat: ${groupName}
+Type: ${messageType}
+Deleted by: @${deleter}
+Sender: @${sender.split('@')[0]}`)}`;
                                 if (msg.conversation) { await client.sendMessage(botJid, { text: hdr + `
 
 
@@ -1218,9 +1218,9 @@ ${gi.inviteCode ? 'Code: ' + gi.inviteCode : ''}`, mentions: [sender] }); }
                                 const newInner = extractInnerMessage(newMessage);
                                 const newText = newInner.conversation || newInner.extendedTextMessage?.text || newInner.imageMessage?.caption || newInner.videoMessage?.caption || '';
                                 if (newText) {
-                                    let fullMsg = `${legacyCard(`EDITED MSG`, `Time: \${editTime}
-Chat: \${groupName}
-Edited by: @\${editor}`)}`;
+                                    let fullMsg = `${legacyCard(`EDITED MSG`, `Time: ${editTime}
+Chat: ${groupName}
+Edited by: @${editor}`)}`;
                                     if (originalText) fullMsg += `
 
 Original:

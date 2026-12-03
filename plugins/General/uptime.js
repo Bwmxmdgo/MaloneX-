@@ -7,7 +7,7 @@ export default async (context) => {
 
   if (text) {
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-    return sendInteractive(client, m, `${legacyCard(`ERROR`, `Extra input detected, @\${m.sender.split('@')[0].split(':')[0]}.
+    return sendInteractive(client, m, `${legacyCard(`ERROR`, `Extra input detected, @${m.sender.split('@')[0].split(':')[0]}.
 Usage: uptime`)}`);
   }
 
@@ -25,9 +25,9 @@ Usage: uptime`)}`);
     };
 
     const uptimeText = formatUptime(process.uptime());
-    const replyText = `${legacyCard(`UPTIME`, `*\${botname || 'MaloneX'} Uptime*
+    const replyText = `${legacyCard(`UPTIME`, `*${botname || 'MaloneX'} Uptime*
 
-Running for: *\${uptimeText}*.`)}`;
+Running for: *${uptimeText}*.`)}`;
     await sendInteractive(client, m, replyText);
   } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

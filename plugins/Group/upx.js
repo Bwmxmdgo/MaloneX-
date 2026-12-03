@@ -9,8 +9,8 @@ const GH_ASSET_DIR = 'assets/reactions';
 
 const BOX = (title, lines) => {
     const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
-    return `${legacyCard(`\${title}`, `
-\${body}`)}`;
+    return `${legacyCard(`${title}`, `
+${body}`)}`;
 };
 
 async function ghApiPut(token, path, body) {

@@ -18,7 +18,7 @@ async function scrapeMediaFire(url) {
 export default async (context) => {
   const { client, m, text, botname } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `${legacyCard(`MEDIAFIRE`, `\${msg}`)}`;
+  const fmt = (msg) => `${legacyCard(`MEDIAFIRE`, `${msg}`)}`;
 
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -39,8 +39,8 @@ export default async (context) => {
       document: { url: file.link },
       fileName: file.name,
       mimetype: 'application/octet-stream',
-      caption: `${legacyCard(`MEDIAFIRE DL`, `File: \${file.name}\${file.size ? \`\\n│ Size: \${file.size}\` : ''}
-Downloaded by \${botname || 'MaloneX'}`)}`
+      caption: `${legacyCard(`MEDIAFIRE DL`, `File: ${file.name}${file.size ? `\n│ Size: ${file.size}` : ''}
+Downloaded by ${botname || 'MaloneX'}`)}`
     });
   } catch (error) {
     console.error('mediafire error:', error);

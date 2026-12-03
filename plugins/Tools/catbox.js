@@ -2,7 +2,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (msg) => `${legacyCard(`CATBOX`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`CATBOX`, `${msg}`)}`;
 
 function fmtSize(bytes) {
     if (!bytes) return '0 B';

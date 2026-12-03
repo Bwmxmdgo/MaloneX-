@@ -5,8 +5,8 @@ import { legacyCard } from '../../lib/brand.js';
 
 const BOX = (title, lines) => {
     const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
-    return `${legacyCard(`\${title}`, `
-\${body}`)}`;
+    return `${legacyCard(`${title}`, `
+${body}`)}`;
 };
 
 const resolveP = (p, participants) => {

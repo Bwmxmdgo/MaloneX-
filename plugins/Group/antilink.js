@@ -6,7 +6,7 @@ export default async (context) => {
     const { client, m, args, isAdmin, isBotAdmin, prefix } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-    const fmt = (msg) => `${legacyCard(`ANTILINK`, `\${msg}`)}`;
+    const fmt = (msg) => `${legacyCard(`ANTILINK`, `${msg}`)}`;
 
     if (!m.isGroup) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

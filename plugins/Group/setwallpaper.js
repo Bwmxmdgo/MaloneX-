@@ -6,7 +6,7 @@ import { legacyCard } from '../../lib/brand.js';
 
 const formatStylishReply = (message) => {
     return `${legacyCard(`SETWALLPAPER`, `
-\${message}`)}`;
+${message}`)}`;
 };
 
 async function fitWallpaper(buffer) {

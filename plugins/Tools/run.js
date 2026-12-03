@@ -25,7 +25,7 @@ export default async (context) => {
         const sock = client, conn = client, bot = client, xh = client, clint = client, wa = client;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `${legacyCard(`RUN`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`RUN`, `${msg}`)}`;
 
         if (!m.quoted) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

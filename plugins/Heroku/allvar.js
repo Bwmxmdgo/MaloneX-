@@ -53,7 +53,7 @@ Use this command from DM only.`));
         } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, `${legacyCard(`HEROKU VARS`, `Failed to fetch config vars.
-\${error.response?.data || error.message}`)}`);
+${error.response?.data || error.message}`)}`);
         }
     });
 };

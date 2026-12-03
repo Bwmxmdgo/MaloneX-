@@ -3,7 +3,7 @@ import { resolveTargetJid } from '../lib/lidResolver.js';
 
 import { legacyCard } from '../lib/brand.js';
 
-const fmt = (msg) => `${legacyCard(`ANTISTATUSMENTION`, ` \${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTISTATUSMENTION`, ` ${msg}`)}`;
 
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 

@@ -52,7 +52,7 @@ Try again.`)}`);
       const checkingMsg = await client.sendMessage(
         m.chat,
         {
-          text: `${legacyCard(`SCANNING`, `Scanning @\${targetNumber}...
+          text: `${legacyCard(`SCANNING`, `Scanning @${targetNumber}...
 Results incoming shortly!`)}`,
           mentions: [targetUser] }
       );
@@ -253,10 +253,10 @@ Results incoming shortly!`)}`,
         insult = quips[Math.floor(Math.random() * quips.length)];
       }
 
-      const resultMsg = `${legacyCard(`GAY METER`, `*TARGET:* @\${targetNumber}
-*GAY PERCENTAGE:* \${percentage}% \${emoji}
+      const resultMsg = `${legacyCard(`GAY METER`, `*TARGET:* @${targetNumber}
+*GAY PERCENTAGE:* ${percentage}% ${emoji}
 
-*VERDICT:* \${roast}\${insult}
+*VERDICT:* ${roast}${insult}
 
 *DISCLAIMER:* Completely accurate
 and 100% scientific, of course.`)}`;

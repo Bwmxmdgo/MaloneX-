@@ -29,12 +29,12 @@ This command is restricted to the bot owner.`)}`);
     if (!text) {
         let files = [];
         try { const entries = await fs.readdir(FEATURES_DIR); files = entries.filter(f => f.endsWith('.js')); } catch {}
-        const fileList = files.map(f => `${legacyCard(`GETFUNC`, `• \${f.replace('.js', '')}`)}`).join('\n');
+        const fileList = files.map(f => `${legacyCard(`GETFUNC`, `• ${f.replace('.js', '')}`)}`).join('\n');
         return await sendInteractive(client, m, `${legacyCard(`GETFUNC`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-Usage: \${prefix}getfunc <name>
+Usage: ${prefix}getfunc <name>
 
 Available features:
-\${fileList || '│ (none found)'}`)}`);
+${fileList || '│ (none found)'}`)}`);
     }
 
     const funcName = text.trim().endsWith('.js') ? text.trim().slice(0, -3) : text.trim();
@@ -44,34 +44,34 @@ Available features:
         const data = await fs.readFile(filePath, 'utf8');
         const fileBuffer = Buffer.from(data, 'utf8');
 
-        await sendInteractive(client, m, `${legacyCard(`FEATURE FILE`, `File: \${funcName}.js
-Size: \${data.length} chars
+        await sendInteractive(client, m, `${legacyCard(`FEATURE FILE`, `File: ${funcName}.js
+Size: ${data.length} chars
 
 \\\`\\\`\\\`javascript
-\${data}
+${data}
 \\\`\\\`\\\``)}`);
 
         await client.sendMessage(m.chat, {
             document: fileBuffer,
             fileName: `${funcName}.js`,
             mimetype: 'application/javascript',
-            caption: `${legacyCard(`GETFUNC`, `📄 \${funcName}.js
+            caption: `${legacyCard(`GETFUNC`, `📄 ${funcName}.js
 Folder: features/
-Size: \${data.length} chars`)}`
+Size: ${data.length} chars`)}`
         });
 
     } catch (err) {
         if (err.code === 'ENOENT') {
             let files = [];
             try { const entries = await fs.readdir(FEATURES_DIR); files = entries.filter(f => f.endsWith('.js')); } catch {}
-            const fileList = files.map(f => `${legacyCard(`GETFUNC`, `• \${f.replace('.js', '')}`)}`).join('\n');
+            const fileList = files.map(f => `${legacyCard(`GETFUNC`, `• ${f.replace('.js', '')}`)}`).join('\n');
             return await sendInteractive(client, m, `${legacyCard(`NOT FOUND`, `            await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-"\${funcName}" not found in features/.
+"${funcName}" not found in features/.
 
 Available:
-\${fileList || '│ (none found)'}`)}`);
+${fileList || '│ (none found)'}`)}`);
         }
         return await sendInteractive(client, m, `${legacyCard(`ERROR`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-Error reading file: \${err.message}`)}`);
+Error reading file: ${err.message}`)}`);
     }
 };

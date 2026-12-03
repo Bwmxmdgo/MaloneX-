@@ -19,8 +19,8 @@ export default {
 
             const fmt = (title, lines) => {
                 const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
-                return `${legacyCard(`\${title}`, `
-\${body}`)}`;
+                return `${legacyCard(`${title}`, `
+${body}`)}`;
             };
 
             try {

@@ -103,7 +103,7 @@ Here's what I found:
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             console.error('tesq error:', err?.message);
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-            await sendInteractive(client, m, `${legacyCard(`MALONE AI`, `\${msgText}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`MALONE AI`, `${msgText}`)}`);
         }
     }
 };

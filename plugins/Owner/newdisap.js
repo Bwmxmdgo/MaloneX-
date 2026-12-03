@@ -111,7 +111,7 @@ export default {
           await sendInteractive(
             client,
             m,
-            `${legacyCard(`NEWDISAP`, `Group disappearing messages set to *\${labelSeconds(expiration)}*.
+            `${legacyCard(`NEWDISAP`, `Group disappearing messages set to *${labelSeconds(expiration)}*.
 Allowed: 60s, 5m, 1h, 12h, 24h, 7d, 90d, off`)}`
           );
           return;
@@ -132,8 +132,8 @@ Allowed: 60s, 5m, 1h, 12h, 24h, 7d, 90d, off`)}`
         await sendInteractive(
           client,
           m,
-          `${legacyCard(`NEWDISAP`, `Private after-read duration set to *\${secs}s*.
-Messages auto-clear \${secs}s after being read.`)}`
+          `${legacyCard(`NEWDISAP`, `Private after-read duration set to *${secs}s*.
+Messages auto-clear ${secs}s after being read.`)}`
         );
       } catch (e) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -141,7 +141,7 @@ Messages auto-clear \${secs}s after being read.`)}`
           client,
           m,
           `${legacyCard(`NEWDISAP`, `Failed.
-\${String(e?.message || e).slice(0, 180)}`)}`
+${String(e?.message || e).slice(0, 180)}`)}`
         );
       }
     });

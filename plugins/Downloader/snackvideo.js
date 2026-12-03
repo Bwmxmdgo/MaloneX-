@@ -6,7 +6,7 @@ import { legacyCard } from '../../lib/brand.js';
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `${legacyCard(`SNACKVIDEO`, `\${msg}`)}`;
+  const fmt = (msg) => `${legacyCard(`SNACKVIDEO`, `${msg}`)}`;
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, fmt(`Example: ${prefix}snackvideo https://sck.io/xxxxx`));

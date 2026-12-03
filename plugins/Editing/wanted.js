@@ -7,7 +7,7 @@ export default async (context) => {
         const { client, m, Tag, botname } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-let cap = `${legacyCard(`WANTED`, `Converted By \${botname}`)}`;
+let cap = `${legacyCard(`WANTED`, `Converted By ${botname}`)}`;
 
 await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 

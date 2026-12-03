@@ -61,15 +61,15 @@ Update Baileys then try again.`)}`
                 }
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m,
-`${legacyCard(`XREPORT`, `Number *\${number}* was reported for spam!!
-JID: \${targetJid}
-Status: success ✅\${reportId ? \`\\n│ Report ID: \${reportId}\` : ''}`)}`
+`${legacyCard(`XREPORT`, `Number *${number}* was reported for spam!!
+JID: ${targetJid}
+Status: success ✅${reportId ? `\n│ Report ID: ${reportId}` : ''}`)}`
                 );
             } catch (error) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m,
-`${legacyCard(`XREPORT`, `Failed to report *\${number}*
-Error: \${error?.message || error}`)}`
+`${legacyCard(`XREPORT`, `Failed to report *${number}*
+Error: ${error?.message || error}`)}`
                 );
             }
         });

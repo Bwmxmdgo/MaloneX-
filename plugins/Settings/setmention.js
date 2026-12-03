@@ -37,7 +37,7 @@ export default async (context) => {
         const { client, m, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `${legacyCard(`SETMENTION`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`SETMENTION`, `${msg}`)}`;
 
         const botNum = (client.user?.id || '').split('@')[0].split(':')[0];
         if (!botNum) {

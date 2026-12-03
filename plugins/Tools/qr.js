@@ -12,7 +12,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `${legacyCard(`QR CODE`, `Usage: \${prefix}qr <text or link>`)}`);
+            return sendInteractive(client, m, `${legacyCard(`QR CODE`, `Usage: ${prefix}qr <text or link>`)}`);
         }
         try {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });

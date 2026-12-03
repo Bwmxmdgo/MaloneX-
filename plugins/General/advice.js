@@ -15,7 +15,7 @@ export default {
             const advice = res.data?.slip?.advice || 'Stop asking for advice and figure it out.';
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`ADVICE`, `
-💡 \${advice}`)}`);
+💡 ${advice}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `${legacyCard(`ADVICE`, `

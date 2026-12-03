@@ -17,7 +17,7 @@ export default {
     run: async (context) => {
         const { client, m, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-        const fmt = (msg) => `${legacyCard(`OCR`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`OCR`, `${msg}`)}`;
 
         try {
             let imageUrl = null;

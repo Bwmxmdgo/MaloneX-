@@ -12,7 +12,7 @@ import { legacyCard } from '../../lib/brand.js';
       if (!text) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
           return sendInteractive(client, m, `${legacyCard(`ERROR`, `Provide a language and prompt.
-Usage: \${prefix}aicode <language> <prompt>`)}`);
+Usage: ${prefix}aicode <language> <prompt>`)}`);
       }
 
       const [language, ...promptArr] = text.split(' ');
@@ -21,7 +21,7 @@ Usage: \${prefix}aicode <language> <prompt>`)}`);
       if (!language || !prompt) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
           return sendInteractive(client, m, `${legacyCard(`ERROR`, `Missing language or prompt.
-Example: \${prefix}aicode python hello world`)}`);
+Example: ${prefix}aicode python hello world`)}`);
       }
       let _km = {};
       try { _km = await import('../../keys.js'); } catch {}
@@ -59,13 +59,13 @@ Example: \${prefix}aicode python hello world`)}`);
           const code = data.choices?.[0]?.message?.content?.trim();
           if (!code) throw new Error('No code generated.');
           await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-          sendInteractive(client, m, `${legacyCard(`AI CODE`, `Language: \${language}
+          sendInteractive(client, m, `${legacyCard(`AI CODE`, `Language: ${language}
 
-\${code}`)}`);
+${code}`)}`);
       } catch (error) {
           console.error('aicode error:', error);
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-          sendInteractive(client, m, `${legacyCard(`ERROR`, `Code generation failed. \${error.message}`)}`);
+          sendInteractive(client, m, `${legacyCard(`ERROR`, `Code generation failed. ${error.message}`)}`);
       }
   };
   

@@ -7,7 +7,7 @@ import { legacyCard } from '../../lib/brand.js';
 
 const THUMB = 'https://img2.pixhost.to/images/9055/745533062_rafaofficial.jpg';
 const API_BASE = 'https://api.synoxcloud.xyz';
-const fmt = (msg) => `${legacyCard(`VIRTUAL NUMBER`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`VIRTUAL NUMBER`, `${msg}`)}`;
 
 const sendGachaResult = async (client, m, nomor, negara, bendera, prefix) => {
     const title =

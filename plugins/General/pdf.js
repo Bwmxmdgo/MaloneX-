@@ -19,7 +19,7 @@ import { legacyCard } from '../../lib/brand.js';
 
           if (!query) {
               return sendInteractive(client, m, `${legacyCard(`ERROR`, `Give me some text to convert.
-Example: \${prefix}pdf Hello world this is my document`)}`);
+Example: ${prefix}pdf Hello world this is my document`)}`);
           }
 
           await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });

@@ -27,17 +27,17 @@ Usage: .npm express`)}`);
             const weekly = d.downloads?.weekly || '?';
             const created = d.time?.created ? new Date(d.time.created).toLocaleDateString() : '?';
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return sendInteractive(client, m, `${legacyCard(`NPM: \${d.name}`, `
-📦 Version: \${latest}
-📝 Desc: \${desc}
-👤 Author: \${author}
-📄 License: \${license}
-📅 Created: \${created}
-🔗 \${homepage}`)}`);
+            return sendInteractive(client, m, `${legacyCard(`NPM: ${d.name}`, `
+📦 Version: ${latest}
+📝 Desc: ${desc}
+👤 Author: ${author}
+📄 License: ${license}
+📅 Created: ${created}
+🔗 ${homepage}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`NPM`, `
-Package "\${pkg}" not found. Made it up?`)}`);
+Package "${pkg}" not found. Made it up?`)}`);
         }
     }
 };

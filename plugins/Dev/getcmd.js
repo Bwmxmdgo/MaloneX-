@@ -35,11 +35,11 @@ export default async (context) => {
     }
 
     if (!text) {
-        const categoryList = CATEGORIES.map(c => `${legacyCard(`GETCMD`, `• \${c}`)}`).join('\n');
-        return await sendInteractive(client, m, `${legacyCard(`GETCMD`, `Usage: \${prefix}getcmd <name>
+        const categoryList = CATEGORIES.map(c => `${legacyCard(`GETCMD`, `• ${c}`)}`).join('\n');
+        return await sendInteractive(client, m, `${legacyCard(`GETCMD`, `Usage: ${prefix}getcmd <name>
 
 Categories:
-\${categoryList}`)}`);
+${categoryList}`)}`);
     }
 
     const rawInput = text.trim().endsWith('.js') ? text.trim().slice(0, -3) : text.trim();
@@ -51,13 +51,13 @@ Categories:
         try {
             const data = await fs.readFile(filePath, 'utf8');
             const fileBuffer = Buffer.from(data, 'utf8');
-            const aliasNote = commandName !== rawInput ? `${legacyCard(`GETCMD`, `Alias: \${rawInput} → \${commandName}`)}` : '';
+            const aliasNote = commandName !== rawInput ? `${legacyCard(`GETCMD`, `Alias: ${rawInput} → ${commandName}`)}` : '';
 
             const responseId = Math.random().toString(36).substring(2);
-            const introText = `${legacyCard(`COMMAND FILE`, `File: \${commandName}.js
-Category: \${category}
-Size: \${data.length} chars
-\${aliasNote}│ `)}`;
+            const introText = `${legacyCard(`COMMAND FILE`, `File: ${commandName}.js
+Category: ${category}
+Size: ${data.length} chars
+${aliasNote}│ `)}`;
             
             const encodedData = Buffer.from(JSON.stringify({
                 "response_id": responseId,
@@ -149,10 +149,10 @@ Size: \${data.length} chars
                 document: fileBuffer,
                 fileName: `${commandName}.js`,
                 mimetype: 'application/javascript',
-                caption: `${legacyCard(`GETCMD`, `📄 \${commandName}.js
-Category: \${category}
-Size: \${data.length} chars
-\${aliasNote}━━━━━━━━━━━━━━━━━━━━`)}`
+                caption: `${legacyCard(`GETCMD`, `📄 ${commandName}.js
+Category: ${category}
+Size: ${data.length} chars
+${aliasNote}━━━━━━━━━━━━━━━━━━━━`)}`
             });
             
             fileFound = true;
@@ -160,16 +160,16 @@ Size: \${data.length} chars
         } catch (err) {
             if (err.code !== 'ENOENT') {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                return await sendInteractive(client, m, `${legacyCard(`ERROR`, `Error reading file: \${err.message}`)}`);
+                return await sendInteractive(client, m, `${legacyCard(`ERROR`, `Error reading file: ${err.message}`)}`);
             }
         }
     }
 
     if (!fileFound) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-        await sendInteractive(client, m, `${legacyCard(`NOT FOUND`, `"\${rawInput}" not found in any category.
+        await sendInteractive(client, m, `${legacyCard(`NOT FOUND`, `"${rawInput}" not found in any category.
 
-Tip: use \${prefix}getcmd with no args
+Tip: use ${prefix}getcmd with no args
 to see all categories.`)}`);
     }
 };

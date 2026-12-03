@@ -14,7 +14,7 @@ const _pNum = (p) => {
     return _num(p.lid || base);
 };
 const isDevJid = (jid) => OWNER_NUMBERS.includes(_num(jid));
-const fmt = (msg) => `${legacyCard(`ANTILINKGC`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTILINKGC`, `${msg}`)}`;
 
 const WA_LINK_RE = /(?:https?:\/\/)?(?:www\.)?(?:chat\.whatsapp\.com\/[A-Za-z0-9]+|whatsapp\.com\/channel\/[A-Za-z0-9_-]+)/i;
 

@@ -4,7 +4,7 @@ import { computeBotScore } from '../../lib/botSignature.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (msg) => `${legacyCard(`ANTIBOT`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTIBOT`, `${msg}`)}`;
 
 const _CHECK = new Set(['check', 'debug', 'test', 'scan']);
 const _MARK = new Set(['markbot', 'mark']);

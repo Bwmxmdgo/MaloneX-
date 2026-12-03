@@ -85,7 +85,7 @@ Make sure it contains clear speech.`)}`);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             await sendInteractive(client, m, `${legacyCard(`STT`, `👂 *Transcription:*
 
-\${transcribed}
+${transcribed}
 
 _You're welcome. Now learn to type
 next time._`)}`);
@@ -97,7 +97,7 @@ next time._`)}`);
 listen and gave up — honestly can't
 blame it.
 
-Error: \${error.message}`)}`);
+Error: ${error.message}`)}`);
         } finally {
             fsPromises.unlink(tmpFile).catch(() => {});
         }

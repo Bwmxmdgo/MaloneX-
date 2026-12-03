@@ -12,7 +12,7 @@ export default async (context) => {
         const jid = m.chat;
 
         const fmt = (msg) =>
-            `${legacyCard(`GOODBYE`, `\${msg}`)}`;
+            `${legacyCard(`GOODBYE`, `${msg}`)}`;
 
         try {
             if (!jid.endsWith('@g.us')) {

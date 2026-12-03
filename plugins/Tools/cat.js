@@ -29,7 +29,7 @@ import { legacyCard } from '../../lib/brand.js';
       return false;
   }
 
-  const fmtErr = (msg) => `${legacyCard(`CAT`, `\${msg}`)}`;
+  const fmtErr = (msg) => `${legacyCard(`CAT`, `${msg}`)}`;
 
   export default {
       name: 'cat',

@@ -38,9 +38,9 @@ Example: .poll Best bot? | MaloneX | Other bots`)}`);
             });
         } catch {
             const nums = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟','⓫','⓬'];
-            const optText = options.map((o,i) => `${legacyCard(`POLL`, `\${nums[i]||'•'} \${o}`)}`).join('\n');
-            await sendInteractive(client, m, `${legacyCard(`POLL`, `❓ \${question}
-\${optText}`)}`);
+            const optText = options.map((o,i) => `${legacyCard(`POLL`, `${nums[i]||'•'} ${o}`)}`).join('\n');
+            await sendInteractive(client, m, `${legacyCard(`POLL`, `❓ ${question}
+${optText}`)}`);
         }
     }
 };

@@ -37,10 +37,10 @@ export default async (client, m) => {
                     const ts = new Date().toLocaleString('en-KE', { timeZone: 'Africa/Nairobi' });
                     const extra = (result.caption || '').trim();
                     const mentions = result.sender ? [result.sender] : [];
-                    const caption = `${legacyCard(`VIEW ONCE RETRIEVED`, `Sender: @\${senderNum}
-Chat: \${chatType}
-Time: \${ts}
-\${extra ? '│ Caption: ' + extra + '\\n' : ''}│ 
+                    const caption = `${legacyCard(`VIEW ONCE RETRIEVED`, `Sender: @${senderNum}
+Chat: ${chatType}
+Time: ${ts}
+${extra ? '│ Caption: ' + extra + '\n' : ''}│ 
 Retrieved automatically.`)}`;
 
                     if (result.type === 'image') {

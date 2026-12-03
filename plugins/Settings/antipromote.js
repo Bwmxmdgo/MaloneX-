@@ -14,7 +14,7 @@ export default async (context) => {
     const jid = m.chat;
 
     const formatStylishReply = (title, message) => {
-      return `${legacyCard(`\${title}`, `\${message}`)}`;
+      return `${legacyCard(`${title}`, `${message}`)}`;
     };
 
     if (!jid.endsWith('@g.us')) {
@@ -48,11 +48,11 @@ Promotions are under my control, king!
     }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`ANTIPROMOTE`, `Status: \${settings.antipromote ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`ANTIPROMOTE`, `Status: ${settings.antipromote ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}antipromote on
-\${prefix}antipromote off`)}`);
+${prefix}antipromote on
+${prefix}antipromote off`)}`);
 
   });
 };

@@ -37,7 +37,7 @@ export default async (context) => {
         const { client, m, store } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `${legacyCard(`CRM-CMD`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`CRM-CMD`, `${msg}`)}`;
 
         if (!m.quoted) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

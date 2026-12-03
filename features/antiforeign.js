@@ -61,7 +61,7 @@ export default async (client, event) => {
                 try {
                     await client.groupParticipantsUpdate(event.id, [resolvedJid], 'remove');
                     await client.sendMessage(event.id, {
-                        text: `${legacyCard(`ANTIFOREIGN`, `🚫 @\${pNum} was removed.
+                        text: `${legacyCard(`ANTIFOREIGN`, `🚫 @${pNum} was removed.
 Foreign numbers not allowed here!`)}`,
                         mentions: [resolvedJid]
                     });

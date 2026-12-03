@@ -21,7 +21,7 @@ Group is now open.`)}`);
                 } catch {}
             });
             await client.sendMessage(m.chat, { react: { text: '⏰', key: m.reactKey } });
-            return m.reply(`${legacyCard(`TIMER SET`, `⏰ Group will open in *\${label}*.
+            return m.reply(`${legacyCard(`TIMER SET`, `⏰ Group will open in *${label}*.
 Use .open to cancel & open now.`)}`);
         }
 

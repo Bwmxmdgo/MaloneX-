@@ -36,8 +36,8 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
             const resultText = `${legacyCard(`UPLOAD DONE`, `
-🔗 *Link:* \${link}
-📁 *Size:* \${fileSizeMB} MB`)}`;
+🔗 *Link:* ${link}
+📁 *Size:* ${fileSizeMB} MB`)}`;
 
             try {
                 const msg = await generateWAMessageFromContent(m.chat, proto.Message.fromObject({

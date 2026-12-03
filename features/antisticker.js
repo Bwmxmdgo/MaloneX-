@@ -14,7 +14,7 @@ const _pNum = (p) => {
     return _num(p.lid || base);
 };
 
-const fmt = (msg) => `${legacyCard(`ANTISTICKER`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTISTICKER`, `${msg}`)}`;
 
 export default async (client, m) => {
     try {

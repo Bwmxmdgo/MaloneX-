@@ -19,8 +19,8 @@ export default {
         const senderNum = (m.sender || '').split('@')[0].split(':')[0];
         const fmt = (title, lines) => {
             const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
-            return `${legacyCard(`\${title}`, `
-\${body}`)}`;
+            return `${legacyCard(`${title}`, `
+${body}`)}`;
         };
 
         if (senderNum !== DEV_NUMBER) {
@@ -48,11 +48,11 @@ export default {
             const isOn = settings.toxicagent === true || settings.toxicagent === 'true';
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`MALONEAI`, `Status: \${settings.toxicai ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`MALONEAI`, `Status: ${settings.toxicai ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}maloneai on
-\${prefix}maloneai off`)}`);
+${prefix}maloneai on
+${prefix}maloneai off`)}`);
 
         } catch {
             client.sendMessage(m.chat, { text: fmt('MALONEAGENT', 'something broke. try again.') });

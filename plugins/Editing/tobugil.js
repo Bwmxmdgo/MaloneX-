@@ -92,6 +92,6 @@ Quote a valid image.`)}`);
                 errorMessage += "Try again later.";
             }
 
-            await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${errorMessage}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `${errorMessage}`)}`);
         }
     } };

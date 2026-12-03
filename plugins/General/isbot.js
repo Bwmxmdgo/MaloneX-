@@ -171,7 +171,7 @@ export default {
             return sendInteractive(client, m, report);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `${legacyCard(`ISBOT ERROR`, `\${e?.message || e}`)}`);
+            return sendInteractive(client, m, `${legacyCard(`ISBOT ERROR`, `${e?.message || e}`)}`);
         }
     }
 };

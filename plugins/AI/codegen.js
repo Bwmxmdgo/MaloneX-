@@ -39,7 +39,7 @@ Example: .codegen Check for prime number|JavaScript`)}`);
         }
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        sendInteractive(client, m, `${legacyCard(`CODEGEN (\${language})`, ``)}` + "```" + language.toLowerCase() + "\n" + data.trim() + "\n```" + `
+        sendInteractive(client, m, `${legacyCard(`CODEGEN (${language})`, ``)}` + "```" + language.toLowerCase() + "\n" + data.trim() + "\n```" + `
 ━━━━━━━━━━━━━━━━━━━━
 > 👑 *MaloneX*`);
 

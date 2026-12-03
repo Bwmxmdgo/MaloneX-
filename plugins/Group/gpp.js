@@ -6,7 +6,7 @@ import { legacyCard } from '../../lib/brand.js';
 
 const formatStylishReply = (message) => {
     return `${legacyCard(`GPP`, `
-\${message}`)}`;
+${message}`)}`;
 };
 
 export default async (context) => {

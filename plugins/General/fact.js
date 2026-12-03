@@ -15,7 +15,7 @@ export default {
             const factText = res.data?.text || 'No fact available.';
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`RANDOM FACT`, `
-🧠 \${factText}`)}`);
+🧠 ${factText}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`ERROR`, `

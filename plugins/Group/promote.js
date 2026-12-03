@@ -32,7 +32,7 @@ export default {
             if (!rawJid) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, `${legacyCard(`USAGE`, `Mention or quote a user.
-Example: \${prefix}promote @user`)}`);
+Example: ${prefix}promote @user`)}`);
             }
 
             const target = picked?.jid || resolveTargetJid(rawJid, participants) || pickActionableJid(rawJid, participants);
@@ -53,14 +53,14 @@ Example: \${prefix}promote @user`)}`);
                 await client.groupParticipantsUpdate(m.chat, [target], 'promote');
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                 await client.sendMessage(m.chat, {
-                    text: `${legacyCard(`PROMOTED`, `\${picked?.label || '@' + target.split('@')[0]} is now an admin.
+                    text: `${legacyCard(`PROMOTED`, `${picked?.label || '@' + target.split('@')[0]} is now an admin.
 Don't let the power go to
 your empty head.`)}`,
                     mentions: [target]
                 });
             } catch (error) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                await sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed to promote: \${error.message?.slice(0, 60)}`)}`);
+                await sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed to promote: ${error.message?.slice(0, 60)}`)}`);
             }
         });
     }

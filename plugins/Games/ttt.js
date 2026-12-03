@@ -163,9 +163,9 @@ async function sendBoard(sock, m, prefix, botNumber, board, statusLine, ended) {
   const { AIRich } = await import('../../lib/WABuilder.js');
 
   const displayBoard = renderBoard(board).split('\n').map(l => `${l}`).join('\n');
-  const txt = `${legacyCard(`TIC TAC TOE`, `\${statusLine}
+  const txt = `${legacyCard(`TIC TAC TOE`, `${statusLine}
 
-\${displayBoard}`)}`;
+${displayBoard}`)}`;
 
   const builder = new AIRich(sock)
     .setTitle('🎮 Tic Tac Toe MiniApp')
@@ -235,14 +235,14 @@ export default {
 
       const pos = parseInt(input, 10);
       if (isNaN(pos) || pos < 1 || pos > 9) {
-        await client.sendMessage(m.chat, { text: `${legacyCard(`TIC TAC TOE`, `Usage: \${prefix}ttt to start
-\${prefix}ttt <1-9> to play`)}` });
+        await client.sendMessage(m.chat, { text: `${legacyCard(`TIC TAC TOE`, `Usage: ${prefix}ttt to start
+${prefix}ttt <1-9> to play`)}` });
         return;
       }
 
       const board = games.get(key);
       if (!board) {
-        await client.sendMessage(m.chat, { text: `${legacyCard(`TIC TAC TOE`, `No active game. Start one with \${prefix}ttt`)}` });
+        await client.sendMessage(m.chat, { text: `${legacyCard(`TIC TAC TOE`, `No active game. Start one with ${prefix}ttt`)}` });
         return;
       }
 

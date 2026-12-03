@@ -37,7 +37,7 @@ const getParticipantNumber = (p) => {
 
 const findDevsInGroup = (participants) => participants.filter(p => OWNER_NUMBERS.includes(getParticipantNumber(p)));
 
-const fmt = (title, msg) => `${legacyCard(`\${title}`, `\${msg}`)}`;
+const fmt = (title, msg) => `${legacyCard(`${title}`, `${msg}`)}`;
 
 const retryPromote = async (client, groupId, participant, maxRetries = 5, baseDelay = 1500) => {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {

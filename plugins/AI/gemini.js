@@ -12,7 +12,7 @@ import { legacyCard } from '../../lib/brand.js';
       if (!text) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
           return sendInteractive(client, m, `${legacyCard(`ERROR`, `Give me something to work with.
-Example: \${prefix}gemini What is AI?`)}`);
+Example: ${prefix}gemini What is AI?`)}`);
       }
       let _km = {};
       try { _km = await import('../../keys.js'); } catch {}
@@ -45,11 +45,11 @@ Example: \${prefix}gemini What is AI?`)}`);
           await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
           const { reply } = await groqChat({ messages, temperature: 0.7, max_tokens: 1024 });
           await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`GEMINI REsPONsE`, `\${reply}`)}`);
+          await sendInteractive(client, m, `${legacyCard(`GEMINI REsPONsE`, `${reply}`)}`);
       } catch (error) {
           console.error('Gemini command error:', error);
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-          return sendInteractive(client, m, `${legacyCard(`ERROR`, `Gemini crashed. \${error.message}`)}`);
+          return sendInteractive(client, m, `${legacyCard(`ERROR`, `Gemini crashed. ${error.message}`)}`);
       }
   };
   

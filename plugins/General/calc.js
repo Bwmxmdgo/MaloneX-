@@ -24,8 +24,8 @@ Only numbers and operators please. No tricks.`)}`);
             const result = Function('"use strict"; return (' + expr + ')')();
             if (result === undefined || result === null || !isFinite(result)) throw new Error('invalid result');
             return sendInteractive(client, m, `${legacyCard(`CALCULATOR`, `
-🔢 \${expr}
-= \${result}`)}`);
+🔢 ${expr}
+= ${result}`)}`);
         } catch (e) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `${legacyCard(`CALCULATOR`, `

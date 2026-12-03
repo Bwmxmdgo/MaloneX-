@@ -67,7 +67,7 @@ Example: .stickersearch patrick`)}`);
     if (!packs.length) {
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       return sendInteractive(client, m, `${legacyCard(`STICKERSEARCH`, `
-No sticker packs found for "\${text}".
+No sticker packs found for "${text}".
 Try a different search term.`)}`);
     }
 

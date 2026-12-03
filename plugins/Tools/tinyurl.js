@@ -11,7 +11,7 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
         const formatStylishReply = (message) => {
-            return `${legacyCard(`TINYURL`, `\${message}`)}`;
+            return `${legacyCard(`TINYURL`, `${message}`)}`;
         };
 
         if (!text) {

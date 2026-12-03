@@ -105,7 +105,7 @@ Look at this weeb result.`)}`,
                 ? `API Error: ${err.response.status}`
                 : err.message.includes('timeout') ? 'API timed out.' : 'Failed. Try again later.';
 
-            await sendInteractive(client, m, `${legacyCard(`ERROR`, `\${errorMsg}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `${errorMsg}`)}`);
         }
     }
 };

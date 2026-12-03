@@ -8,7 +8,7 @@ export default async (context) => {
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    return sendInteractive(client, m, `${legacyCard(`YT`, `Example: \${prefix}yt https://youtu.be/xxxx [mp3/mp4]`)}`);
+    return sendInteractive(client, m, `${legacyCard(`YT`, `Example: ${prefix}yt https://youtu.be/xxxx [mp3/mp4]`)}`);
   }
   const parts = text.trim().split(/\s+/);
   const ytUrl = parts[0];
@@ -26,7 +26,7 @@ export default async (context) => {
       const buf = await mediaBuffer(media);
       await client.sendMessage(m.chat, {
         video: buf, mimetype: 'video/mp4',
-        caption: `${legacyCard(`YT`, `🎬 \${(media.title || 'YouTube Video').slice(0, 80)}`)}`
+        caption: `${legacyCard(`YT`, `🎬 ${(media.title || 'YouTube Video').slice(0, 80)}`)}`
       });
     } else {
       const media = await resolveYoutubeAudio(fullUrl);
@@ -40,6 +40,6 @@ export default async (context) => {
   } catch (e) {
     console.error('yt error:', e);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed: \${e.message}`)}`);
+    sendInteractive(client, m, `${legacyCard(`ERROR`, `Failed: ${e.message}`)}`);
   }
 };

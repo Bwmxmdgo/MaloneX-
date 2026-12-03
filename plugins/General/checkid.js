@@ -20,7 +20,7 @@ export default {
                     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
                     const groupId = m.chat;
                     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                    const bodyText = `${legacyCard(`GROUP JID`, `*Group ID:* \\\`\${groupId}\\\``)}`;
+                    const bodyText = `${legacyCard(`GROUP JID`, `*Group ID:* \\\`${groupId}\\\``)}`;
                     try {
                         const msg = generateWAMessageFromContent(
                             m.chat,

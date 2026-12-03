@@ -62,7 +62,7 @@ export default {
                 try { await client.groupParticipantsUpdate(m.chat, [target], 'remove'); } catch {}
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                 return client.sendMessage(m.chat, {
-                    text: `${legacyCard(`KICKED`, `@\${userNum} hit \\\`\${count}/\${warnLimit}\\\` warns.
+                    text: `${legacyCard(`KICKED`, `@${userNum} hit \\\`${count}/${warnLimit}\\\` warns.
 Bye bye rat 👋`)}`,
                     mentions: [target]
                 });
@@ -70,14 +70,14 @@ Bye bye rat 👋`)}`,
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return client.sendMessage(m.chat, {
-                text: `${legacyCard(`WARNED`, `@\${userNum}
-Warns: \\\`\${count}/\${warnLimit}\\\`
+                text: `${legacyCard(`WARNED`, `@${userNum}
+Warns: \\\`${count}/${warnLimit}\\\`
 One more and it's the door.`)}`,
                 mentions: [target]
             });
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return sendInteractive(client, m, `${legacyCard(`WARN`, `Failed to warn: \${error.message?.slice(0, 60)}`)}`);
+            return sendInteractive(client, m, `${legacyCard(`WARN`, `Failed to warn: ${error.message?.slice(0, 60)}`)}`);
         }
     }
 };

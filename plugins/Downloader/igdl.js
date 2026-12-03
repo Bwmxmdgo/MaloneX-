@@ -17,9 +17,9 @@ export default async (context) => {
     for (const item of media.slice(0, 5)) {
       try {
         const buf = await dlDownload(item.url, { headers: { Referer: 'https://www.instagram.com/' }, minBytes: 1000 });
-        const cap = `${legacyCard(`Instagram DL`, `\${(title || 'Instagram Post').slice(0, 100)}
-👤 @\${username || 'unknown'}
-❤️ \${likes ? Number(likes).toLocaleString() : 'N/A'} likes | 💬 \${comment ? Number(comment).toLocaleString() : 'N/A'} comments`)}`;
+        const cap = `${legacyCard(`Instagram DL`, `${(title || 'Instagram Post').slice(0, 100)}
+👤 @${username || 'unknown'}
+❤️ ${likes ? Number(likes).toLocaleString() : 'N/A'} likes | 💬 ${comment ? Number(comment).toLocaleString() : 'N/A'} comments`)}`;
         if (item.type === 'mp4') {
           await client.sendMessage(m.chat, { video: buf, caption: cap, mimetype: 'video/mp4' });
         } else {
@@ -30,6 +30,6 @@ export default async (context) => {
   } catch (e) {
     console.error('igdl error:', e);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, `${legacyCard(`IGDL`, `Failed: \${e.message}`)}`);
+    sendInteractive(client, m, `${legacyCard(`IGDL`, `Failed: ${e.message}`)}`);
   }
 };

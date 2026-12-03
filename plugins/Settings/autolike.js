@@ -12,7 +12,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const fmtMsg = (msg) =>
-      `${legacyCard(`AUTOLIKE`, `\${msg}`)}`;
+      `${legacyCard(`AUTOLIKE`, `${msg}`)}`;
 
     try {
       const settings = await getSettings();
@@ -46,11 +46,11 @@ export default async (context) => {
         : 'OFF';
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`AUTOLIKE`, `Status: \${settings.autolike ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`AUTOLIKE`, `Status: ${settings.autolike ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}autolike on
-\${prefix}autolike off`)}`);
+${prefix}autolike on
+${prefix}autolike off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

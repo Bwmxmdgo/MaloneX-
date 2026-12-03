@@ -31,11 +31,11 @@ Usage: .base64 Hello World
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
 
         const resultText = `${legacyCard(`BAsE64 ENCODE`, `📥 Input:
-\${input.slice(0, 80)}\${input.length > 80 ? '...' : ''}
+${input.slice(0, 80)}${input.length > 80 ? '...' : ''}
 
 📤 Encoded:
 
-\${encoded}`)}`;
+${encoded}`)}`;
 
         try {
             const msg = await generateWAMessageFromContent(m.chat, proto.Message.fromObject({

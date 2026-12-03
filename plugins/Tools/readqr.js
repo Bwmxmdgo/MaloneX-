@@ -3,7 +3,7 @@ import { uploadToUrl } from '../../lib/toUrl.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
+const box = (title, body) => `${legacyCard(`${title}`, `${body}`)}`;
 
 export default {
   name: 'readqr',

@@ -34,7 +34,7 @@ export default async (context) => {
     }
 
     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-    return sendInteractive(client, m, `${legacyCard(`TRANsCRIPTION`, `\${result.text}`)}`);
+    return sendInteractive(client, m, `${legacyCard(`TRANsCRIPTION`, `${result.text}`)}`);
   } catch (error) {
     console.error(error);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

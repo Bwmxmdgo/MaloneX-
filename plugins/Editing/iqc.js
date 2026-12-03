@@ -49,8 +49,8 @@ export default {
 Now you can pretend someone actually
 talks to you.
 
-Text: "\${text}"
-Time: \${currentTime}
+Text: "${text}"
+Time: ${currentTime}
 
 _Don't use this to catfish people,
 you weirdo._`)}`
@@ -74,7 +74,7 @@ you weirdo._`)}`
             }
 
             await sendInteractive(client, m, `${legacyCard(`FAILED`, `iPhone chat generation failed.
-\${errorMessage}`)}`);
+${errorMessage}`)}`);
         }
     }
 };

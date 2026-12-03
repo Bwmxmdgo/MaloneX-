@@ -2,7 +2,7 @@ import { downloadContentFromMessage } from '@whiskeysockets/baileys';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const _fmt = (msg) => `${legacyCard(`GROUP STATUS`, `\${msg}`)}`;
+const _fmt = (msg) => `${legacyCard(`GROUP STATUS`, `${msg}`)}`;
 
 function _cleanCaption(cap, bodyStr) {
   const c = (cap || '').trim();
@@ -205,8 +205,8 @@ export default {
 
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         let report = `${legacyCard(`GSTATUS REPORT`, `
-✅ Success: \${results.success.length}/\${groupJids.length}
-❌ Failed: \${results.failed.length}/\${groupJids.length}`)}`;
+✅ Success: ${results.success.length}/${groupJids.length}
+❌ Failed: ${results.failed.length}/${groupJids.length}`)}`;
         if (results.failed.length) {
           report += '\n\n📋 Failed:';
           for (const f of results.failed) report += `
@@ -229,10 +229,10 @@ export default {
           return client.sendMessage(m.chat, {
             text: `${legacyCard(`GROUP STATUS`, `Reply to media and provide a group link or JID.
 Example:
-\${prefix}gstatus https://chat.whatsapp.com/xxxxx
-\${prefix}gstatus 120363@g.us
-\${prefix}gstatus 3 120363@g.us <text/link> — post 3 times
-\${prefix}gstatus all Caption — send to ALL groups`)}`
+${prefix}gstatus https://chat.whatsapp.com/xxxxx
+${prefix}gstatus 120363@g.us
+${prefix}gstatus 3 120363@g.us <text/link> — post 3 times
+${prefix}gstatus all Caption — send to ALL groups`)}`
           });
         }
         const p = parts;

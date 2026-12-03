@@ -112,7 +112,7 @@ Example: .jpm Hello everyone`)}`);
         } catch (e2) {
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
           await sendInteractive(client, m, `${legacyCard(`JPM`, `Failed.
-\${String(e2?.message || e2).slice(0, 180)}`)}`);
+${String(e2?.message || e2).slice(0, 180)}`)}`);
         }
       }
     });

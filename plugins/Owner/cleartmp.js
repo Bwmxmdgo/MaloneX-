@@ -33,8 +33,8 @@ export default {
             }
 
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            return sendInteractive(client, m, `${legacyCard(`TMP CLEANED`, `✅ Deleted: \${deleted} file(s)
-⏩ Skipped: \${skipped} item(s)`)}`);
+            return sendInteractive(client, m, `${legacyCard(`TMP CLEANED`, `✅ Deleted: ${deleted} file(s)
+⏩ Skipped: ${skipped} item(s)`)}`);
         });
     }
 };

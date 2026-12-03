@@ -14,9 +14,9 @@ import { legacyCard } from '../../lib/brand.js';
           let pass = '';
           for (let i = 0; i < len; i++) pass += chars[Math.floor(Math.random() * chars.length)];
           const resultText = `${legacyCard(`PAssWORD GEN`, `
-🔐 Length: \${len} chars
+🔐 Length: ${len} chars
 
-\${pass}
+${pass}
 
 Save it. I won't regenerate it for you.`)}`;
           try {

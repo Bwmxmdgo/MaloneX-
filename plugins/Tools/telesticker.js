@@ -15,7 +15,7 @@ export default async (context) => {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `Give me a Telegram sticker pack name or link!
 
-Example: \${prefix}ts itzel39`)}`);
+Example: ${prefix}ts itzel39`)}`);
         }
 
         let packName = text.trim();
@@ -42,7 +42,7 @@ Example: \${prefix}ts itzel39`)}`);
             return sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `That sticker pack doesn't exist or
 your internet is worse than your face.
 
-Pack: \${packName}`)}`);
+Pack: ${packName}`)}`);
         }
 
         const stickers = data.result.sticker;
@@ -51,8 +51,8 @@ Pack: \${packName}`)}`);
         const stickerAuthor = author || '𝐌𝐚𝐥𝐨𝐧𝐞𝐗';
 
         await client.sendMessage(m.chat, { react: { text: '🔃', key: m.reactKey } });
-        await sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `Pack: \${packTitle}
-Total: \${stickers.length} stickers
+        await sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `Pack: ${packTitle}
+Total: ${stickers.length} stickers
 Converting to WhatsApp stickers...`)}`);
 
         let sentCount = 0;
@@ -100,9 +100,9 @@ Converting to WhatsApp stickers...`)}`);
 
         const extraNote = tgsSkipped > 0 ? `
 Skipped ${tgsSkipped} .tgs (Lottie, unsupported)` : '';
-        await sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `Success: \${sentCount} stickers
-Failed: \${failedCount} stickers\${extraNote}
-Pack: \${packTitle}`)}`);
+        await sendInteractive(client, m, `${legacyCard(`TELEGRAM STICKER`, `Success: ${sentCount} stickers
+Failed: ${failedCount} stickers${extraNote}
+Pack: ${packTitle}`)}`);
 
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

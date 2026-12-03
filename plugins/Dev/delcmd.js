@@ -25,7 +25,7 @@ export default async (context) => {
         const { client, m, text } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `${legacyCard(`DELCMD`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`DELCMD`, `${msg}`)}`;
 
         const rawInput = sanitizeName((text || '').trim());
         if (!rawInput) {

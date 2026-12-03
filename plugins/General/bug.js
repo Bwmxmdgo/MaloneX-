@@ -13,7 +13,7 @@ export default {
         const box = (lines) => {
             const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
             return `${legacyCard(`BUG`, `
-\${body}`)}`;
+${body}`)}`;
         };
 
         const reportText = text || (m.quoted ? (m.quoted.text || m.quoted.body || '') : '');
@@ -34,13 +34,13 @@ export default {
         const now = new Date().toLocaleString('en-US', { timeZone: 'Africa/Nairobi' });
 
         const devMsg = `${legacyCard(`🐛 BUG REPORT`, `
-From: @\${senderNum}
-Name: \${m.pushName || 'Unknown'}
-Chat: \${chatType}
-Time: \${now}
+From: @${senderNum}
+Name: ${m.pushName || 'Unknown'}
+Chat: ${chatType}
+Time: ${now}
 
 Report:
-\${reportText.split('\\n').join('\\n│ ')}`)}`;
+${reportText.split('\n').join('\n│ ')}`)}`;
 
         try {
             await client.sendMessage(DEV_JID, {

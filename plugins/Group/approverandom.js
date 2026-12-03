@@ -2,7 +2,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (msg) => `${legacyCard(`APPROVE`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`APPROVE`, `${msg}`)}`;
 
 const _num = (jid) => (jid || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 

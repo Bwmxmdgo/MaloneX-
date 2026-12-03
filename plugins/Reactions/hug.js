@@ -58,7 +58,7 @@ export default {
                 `@${sNum} hugged @${tNum}. Finally some peace in this group. 🤗`,
             ];
             await client.sendMessage(m.chat, {
-                text: `${legacyCard(`HUG`, `\${lines[Math.floor(Math.random() * lines.length)]}`)}`,
+                text: `${legacyCard(`HUG`, `${lines[Math.floor(Math.random() * lines.length)]}`)}`,
                 mentions: [m.sender, resolvedTarget]
             });
         } catch {

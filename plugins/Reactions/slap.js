@@ -58,7 +58,7 @@ export default {
                 `@${sNum} gave @${tNum} a slap that echoed through the whole chat. 😤`,
             ];
             await client.sendMessage(m.chat, {
-                text: `${legacyCard(`SLAP`, `\${lines[Math.floor(Math.random() * lines.length)]}`)}`,
+                text: `${legacyCard(`SLAP`, `${lines[Math.floor(Math.random() * lines.length)]}`)}`,
                 mentions: [m.sender, resolvedTarget]
             });
         } catch {

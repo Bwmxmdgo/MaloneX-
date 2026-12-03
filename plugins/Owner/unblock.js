@@ -50,12 +50,12 @@ Couldn't resolve that user's JID. 😤`)}`);
         try {
             await client.updateBlockStatus(users, 'unblock');
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-            await sendInteractive(client, m, `${legacyCard(`UNBLOCKED`, `\${parts} is unblocked. Don't make
+            await sendInteractive(client, m, `${legacyCard(`UNBLOCKED`, `${parts} is unblocked. Don't make
 me regret this.`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, `${legacyCard(`UNBLOCK`, `
-Failed to unblock \${parts}. 😒`)}`);
+Failed to unblock ${parts}. 😒`)}`);
         }
     });
 };

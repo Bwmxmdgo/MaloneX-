@@ -50,7 +50,7 @@ Try again later.`)}`);
     for (const logo of data.data.logoList) {
       await client.sendMessage(m.chat, {
         image: { url: logo.logo_thumb },
-        caption: `${legacyCard(`LOGO`, `Generated Logo for "\${title}"`)}`
+        caption: `${legacyCard(`LOGO`, `Generated Logo for "${title}"`)}`
       });
     }
   } catch (err) {

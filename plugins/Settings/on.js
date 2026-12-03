@@ -3,7 +3,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (msg) => `${legacyCard(`ENABLE`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ENABLE`, `${msg}`)}`;
 
 const BOT = {
     autolike: 'Auto Status Like',

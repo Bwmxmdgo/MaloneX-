@@ -4,7 +4,7 @@ import { getGroupSettings, updateGroupSetting } from '../../database/config.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-  const fmt = (message) => `${legacyCard(`GCPRESENCE`, `\${message}`)}`;
+  const fmt = (message) => `${legacyCard(`GCPRESENCE`, `${message}`)}`;
 
   const ON_VALUES  = new Set(['on', 'enable', 'enabled', 'true', '1', 'start']);
   const OFF_VALUES = new Set(['off', 'disable', 'disabled', 'false', '0', 'stop']);

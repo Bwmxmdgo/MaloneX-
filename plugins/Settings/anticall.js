@@ -12,7 +12,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const formatStylishReply = (title, message) => {
-      return `${legacyCard(`\${title}`, `\${message}`)}`;
+      return `${legacyCard(`${title}`, `${message}`)}`;
     };
 
     try {
@@ -49,11 +49,11 @@ export default async (context) => {
       }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`ANTICALL`, `Status: \${settings.anticall ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`ANTICALL`, `Status: ${settings.anticall ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}anticall on
-\${prefix}anticall off`)}`);
+${prefix}anticall on
+${prefix}anticall off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

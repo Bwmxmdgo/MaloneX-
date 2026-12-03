@@ -29,17 +29,17 @@ export default async (context) => {
             } else {
                 if (settings.packname === newStickerWM) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                    return await sendInteractive(client, m, `${legacyCard(`STICKER WM`, `Watermark already set to: \${newStickerWM}`)}`);
+                    return await sendInteractive(client, m, `${legacyCard(`STICKER WM`, `Watermark already set to: ${newStickerWM}`)}`);
                 }
                 await updateSetting('packname', newStickerWM);
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-                await sendInteractive(client, m, `${legacyCard(`STICKER WM`, `Watermark updated to: \${newStickerWM}`)}`);
+                await sendInteractive(client, m, `${legacyCard(`STICKER WM`, `Watermark updated to: ${newStickerWM}`)}`);
             }
         } else {
-            await sendInteractive(client, m, `${legacyCard(`STICKER WM`, `Current watermark: \${settings.packname || 'None set'}
+            await sendInteractive(client, m, `${legacyCard(`STICKER WM`, `Current watermark: ${settings.packname || 'None set'}
 
-Use '\${settings.prefix}stickerwm null' to remove
-Use '\${settings.prefix}stickerwm <text>' to set`)}`);
+Use '${settings.prefix}stickerwm null' to remove
+Use '${settings.prefix}stickerwm <text>' to set`)}`);
         }
     });
 };

@@ -50,14 +50,14 @@ export default {
         document: buf,
         mimetype: 'audio/mpeg',
         fileName: `${filename.replace(/[<>:"/\\|?*]/g, '_')}.mp3`,
-        caption: `${legacyCard(`SPOTIFY`, `\${filename} - \${artist}`)}`
+        caption: `${legacyCard(`SPOTIFY`, `${filename} - ${artist}`)}`
       });
 
     } catch (error) {
       console.error('Spotify error:', error);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       await sendInteractive(client, m, `${legacyCard(`SPOTIFY ERROR`, `Download failed.
-\${error.message}`)}`);
+${error.message}`)}`);
     }
   }
 };

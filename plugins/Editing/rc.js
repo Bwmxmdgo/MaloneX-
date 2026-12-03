@@ -22,12 +22,12 @@ import { legacyCard } from '../../lib/brand.js';
 
           if (!quoted || !/image/.test(mime)) {
               return sendInteractive(client, m, `${legacyCard(`ERROR`, `Reply to an image with a prompt.
-Example: \${prefix}rc make it look like night`)}`);
+Example: ${prefix}rc make it look like night`)}`);
           }
 
           if (!prompt) {
               return sendInteractive(client, m, `${legacyCard(`ERROR`, `Tell me what to do with the image.
-Example: \${prefix}rc make it look like night`)}`);
+Example: ${prefix}rc make it look like night`)}`);
           }
 
           await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -40,7 +40,7 @@ Example: \${prefix}rc make it look like night`)}`);
               await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
               await client.sendMessage(m.chat, {
                   image: { url: resultUrl },
-                  caption: `${legacyCard(`RC EDIT`, `Prompt: \${prompt}`)}`
+                  caption: `${legacyCard(`RC EDIT`, `Prompt: ${prompt}`)}`
               });
           } catch {
               await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

@@ -44,7 +44,7 @@ Promote me and retry.`)}`);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         console.error('Error rejecting participant:', error);
         return sendInteractive(client, m, `${legacyCard(`ERROR`, `Couldn't reject
-@\${participant.jid.split('@')[0]}.
+@${participant.jid.split('@')[0]}.
 Try again later.`)}`, { mentions: [participant.jid] });
       }
     }

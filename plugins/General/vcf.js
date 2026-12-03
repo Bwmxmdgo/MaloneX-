@@ -28,7 +28,7 @@ END:VCARD`;
         const cont = './contacts.vcf';
 
         await sendInteractive(client, m, `${legacyCard(`VCF`, `A moment, MaloneX is compiling
-\${gcdata.participants.length} contacts into a VCF...`)}`);
+${gcdata.participants.length} contacts into a VCF...`)}`);
 
         await fs.promises.writeFile(cont, vcard);
         await sendInteractive(client, m, `${legacyCard(`VCF`, `Import this VCF in a separate
@@ -41,8 +41,8 @@ with your contacts...`)}`);
                 document: fs.readFileSync(cont),
                 mimetype: 'text/vcard',
                 fileName: 'Group contacts.vcf',
-                caption: `${legacyCard(`VCF`, `VCF for \${gcdata.subject}
-\${gcdata.participants.length} contacts`)}`
+                caption: `${legacyCard(`VCF`, `VCF for ${gcdata.subject}
+${gcdata.participants.length} contacts`)}`
             },
             { ephemeralExpiration: 86400 }
         );

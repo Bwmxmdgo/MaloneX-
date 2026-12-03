@@ -78,7 +78,7 @@ Example: .afr 2m Read me then I go`)}`
           client,
           m,
           `${legacyCard(`AFTERREAD`, `Failed.
-\${String(e?.message || e).slice(0, 180)}`)}`
+${String(e?.message || e).slice(0, 180)}`)}`
         );
       }
     });

@@ -49,7 +49,7 @@ for (const eff of EFFECTS) {
                 if (!text) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                     return sendInteractive(client, m, 
-                        `${legacyCard(`\${effect.label}`, `Usage: \${prefix}\${effect.name} YourText`)}`
+                        `${legacyCard(`${effect.label}`, `Usage: ${prefix}${effect.name} YourText`)}`
                     );
                 }
                 if (text.length > 50) {
@@ -62,11 +62,11 @@ for (const eff of EFFECTS) {
                     await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                     await client.sendMessage(m.chat, {
                         image: imgBuffer,
-                        caption: `${legacyCard(`\${effect.label}`, ``)}`
+                        caption: `${legacyCard(`${effect.label}`, ``)}`
                     });
                 } catch (err) {
                     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-                    await sendInteractive(client, m, `${legacyCard(`\${effect.label}`, `Failed: \${err.message}`)}`);
+                    await sendInteractive(client, m, `${legacyCard(`${effect.label}`, `Failed: ${err.message}`)}`);
                 }
             };
         })(eff)

@@ -40,7 +40,7 @@ export default async (context) => {
     const { client, m, text } = context;
 
     const formatStylishReply = (message) => {
-        return `${legacyCard(`HENTAI`, `\${message}`)}`;
+        return `${legacyCard(`HENTAI`, `${message}`)}`;
     };
 
     if (!text) {

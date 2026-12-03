@@ -50,7 +50,7 @@ export default async (context) => {
 
         await client.sendMessage(m.chat, { react: { text: '⚠️', key: m.reactKey } });
         await sendInteractive(client, m, `${legacyCard(`TERMINATION`, `GROUP TERMINATION INITIATED
-Removing \${usersToKick.length} participants.
+Removing ${usersToKick.length} participants.
 The group will be renamed.
 THIS PROCESS CANNOT BE STOPPED.`)}`);
 

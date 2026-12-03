@@ -58,7 +58,7 @@ export default {
                 `@${sNum} told @${tNum} exactly what they think. No filter whatsoever. 💀`,
             ];
             await client.sendMessage(m.chat, {
-                text: `${legacyCard(`FUCK`, `\${lines[Math.floor(Math.random() * lines.length)]}`)}`,
+                text: `${legacyCard(`FUCK`, `${lines[Math.floor(Math.random() * lines.length)]}`)}`,
                 mentions: [m.sender, resolvedTarget]
             });
         } catch {

@@ -24,10 +24,10 @@ Provide a valid shell command.`)}`);
             const { stdout, stderr } = await execAsync(cmd, { timeout: 30000 });
             const output = stdout || stderr || '(no output)';
             await client.sendMessage(m.chat, { react: { text: stderr && !stdout ? '❌' : '✅', key: m.reactKey } });
-            await sendInteractive(client, m, `${legacyCard(`SHELL OUTPUT`, `\${output.split('\\n').map(l => \`│ \${l}\`).join('\\n')}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`SHELL OUTPUT`, `${output.split('\n').map(l => `│ ${l}`).join('\n')}`)}`);
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-            await sendInteractive(client, m, `${legacyCard(`SHELL ERROR`, `\${error.message}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`SHELL ERROR`, `${error.message}`)}`);
         }
     });
 };

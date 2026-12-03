@@ -18,13 +18,13 @@ export default async (context) => {
                 await sendInteractive(client, m, `${legacyCard(`REVOKED`, `Group link revoked!
 New link sent to your DM.`)}`);
                 await client.sendMessage(dmJid, {
-                    text: `${legacyCard(`NEW LINK`, `\${newLink}
+                    text: `${legacyCard(`NEW LINK`, `${newLink}
 
-New group link for \${groupMetadata?.subject || m.chat}`)}`
+New group link for ${groupMetadata?.subject || m.chat}`)}`
                 });
             } else {
                 await sendInteractive(client, m, `${legacyCard(`REVOKED`, `Group link revoked!
-New link: \${newLink}`)}`);
+New link: ${newLink}`)}`);
             }
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

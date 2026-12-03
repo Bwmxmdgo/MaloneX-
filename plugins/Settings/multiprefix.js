@@ -11,7 +11,7 @@ export default async (context) => {
         const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `${legacyCard(`MULTIPREFIX`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`MULTIPREFIX`, `${msg}`)}`;
 
         try {
             const settings = await getSettings();
@@ -41,11 +41,11 @@ export default async (context) => {
             }
 
                 await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-                await sendInteractive(client, m, `${legacyCard(`MULTIPREFIX`, `Status: \${isEnabled ? 'ON ✅' : 'OFF ❌'}
+                await sendInteractive(client, m, `${legacyCard(`MULTIPREFIX`, `Status: ${isEnabled ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}multiprefix on
-\${prefix}multiprefix off`)}`);
+${prefix}multiprefix on
+${prefix}multiprefix off`)}`);
 
         } catch (err) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

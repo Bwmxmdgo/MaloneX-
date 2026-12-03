@@ -3,7 +3,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (msg) => `${legacyCard(`ANTISPAM`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTISPAM`, `${msg}`)}`;
 
 const _ON   = new Set(['on','enable','enabled','activate','activated','true','1','yes','start','warn']);
 const _OFF  = new Set(['off','disable','disabled','deactivate','deactivated','false','0','no','stop']);

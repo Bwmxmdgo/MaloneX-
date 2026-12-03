@@ -19,7 +19,7 @@ const _idsOf = (p) => {
 
 const isDevJid = (jid) => OWNER_NUMBERS.includes(_num(jid));
 
-const fmt = (msg) => `${legacyCard(`ANTIGROUPSTATUS`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTIGROUPSTATUS`, `${msg}`)}`;
 
 const WRAPPERS = ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension', 'deviceSentMessage', 'documentWithCaptionMessage'];
 const CONTENT_KEYS = ['extendedTextMessage', 'imageMessage', 'videoMessage', 'documentMessage', 'audioMessage', 'stickerMessage'];

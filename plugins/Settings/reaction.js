@@ -43,13 +43,13 @@ export default async (context) => {
       const currentText = currentEmoji === 'random' ? 'Random emojis' : `${currentEmoji} emoji`;
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`REACTION`, `Status: \${settings.reaction ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`REACTION`, `Status: ${settings.reaction ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}reaction random
-\${prefix}reaction ❤️
-\${prefix}reaction 🔥
-\${prefix}reaction 😂`)}`);
+${prefix}reaction random
+${prefix}reaction ❤️
+${prefix}reaction 🔥
+${prefix}reaction 😂`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

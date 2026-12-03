@@ -12,7 +12,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
     const formatStylishReply = (message) => {
-      return `${legacyCard(`STARTMESSAGE`, `\${message}`)}`;
+      return `${legacyCard(`STARTMESSAGE`, `${message}`)}`;
     };
 
     try {
@@ -42,11 +42,11 @@ export default async (context) => {
       }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`STARTMESSAGE`, `Status: \${settings.startmessage ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`STARTMESSAGE`, `Status: ${settings.startmessage ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}startmessage on
-\${prefix}startmessage off`)}`);
+${prefix}startmessage on
+${prefix}startmessage off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

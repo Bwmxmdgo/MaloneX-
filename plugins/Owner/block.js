@@ -57,7 +57,7 @@ export default async (context) => {
             await client.updateBlockStatus(blockJid, 'block');
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             const parts = blockJid.split('@')[0];
-            return sendInteractive(client, m, `${legacyCard(`BLOCKED`, `+\${parts} is blocked.`)}`);
+            return sendInteractive(client, m, `${legacyCard(`BLOCKED`, `+${parts} is blocked.`)}`);
         } catch (e) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `${legacyCard(`BLOCK FAILED`, `Couldn't block that user. They may already be blocked.`)}`);

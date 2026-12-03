@@ -6,7 +6,7 @@ import { legacyCard } from '../../lib/brand.js';
 export default async (context) => {
   const { client, m, text, prefix } = context;
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-  const fmt = (msg) => `${legacyCard(`APPLE MUSIC`, `\${msg}`)}`;
+  const fmt = (msg) => `${legacyCard(`APPLE MUSIC`, `${msg}`)}`;
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     return sendInteractive(client, m, fmt(`Example: ${prefix}applemusic https://music.apple.com/us/song/...`));

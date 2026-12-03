@@ -30,14 +30,14 @@ import { legacyCard } from '../../lib/brand.js';
           const usageMsg = `${legacyCard(`CANVAs CARD`, `Reply to an image to use this.
 
 *Usage:*
-\${prefix}canvas Title | type | text | watermark
+${prefix}canvas Title | type | text | watermark
 
 *Example:*
-\${prefix}canvas Blinding Lights | spotify | The Weeknd | MALONEX
-\${prefix}canvas My Video | youtube | Subscribe Now | BOT
+${prefix}canvas Blinding Lights | spotify | The Weeknd | MALONEX
+${prefix}canvas My Video | youtube | Subscribe Now | BOT
 
-*Available Types (\${CANVAS_TYPES.length}):*
-\${typesList}`)}`;
+*Available Types (${CANVAS_TYPES.length}):*
+${typesList}`)}`;
 
           if (!quoted || !/image/.test(mime)) {
               await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -52,10 +52,10 @@ import { legacyCard } from '../../lib/brand.js';
           const watermark = parts[3] || 'MALONEX';
 
           if (parts[1] && !CANVAS_TYPES.includes(rawType)) {
-              return sendInteractive(client, m, `${legacyCard(`ERROR`, `Invalid type: *\${parts[1]}*
+              return sendInteractive(client, m, `${legacyCard(`ERROR`, `Invalid type: *${parts[1]}*
 
 Valid types:
-\${typesList}`)}`);
+${typesList}`)}`);
           }
 
           await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -68,8 +68,8 @@ Valid types:
               await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
               await client.sendMessage(m.chat, {
                   image: cardBuf,
-                  caption: `${legacyCard(`CANVAs CARD`, `*Type:* \${type}
-*Title:* \${title}`)}`
+                  caption: `${legacyCard(`CANVAs CARD`, `*Type:* ${type}
+*Title:* ${title}`)}`
               });
           } catch {
               await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

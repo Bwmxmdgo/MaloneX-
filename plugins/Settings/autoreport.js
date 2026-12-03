@@ -9,7 +9,7 @@ const _lastReportTimes = new Map();
 
 const REPORT_INTERVAL = 24 * 60 * 60 * 1000;
 
-const fmt = (msg) => `${legacyCard(`AUTOREPORT`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`AUTOREPORT`, `${msg}`)}`;
 
 async function runReport(client, jid) {
     const result = await generateAndSendReport(client, jid);

@@ -24,7 +24,7 @@ export default async (context) => {
         });
 
         console.log("Successfully encrypted the code");
-        sendInteractive(client, m, `${legacyCard(`ENCRYPTED`, `\${obfuscationResult.getObfuscatedCode()}`)}`);
+        sendInteractive(client, m, `${legacyCard(`ENCRYPTED`, `${obfuscationResult.getObfuscatedCode()}`)}`);
     } else {
         sendInteractive(client, m, `${legacyCard(`ENCRYPT`, `Quote a valid JavaScript code message.`)}`);
     }

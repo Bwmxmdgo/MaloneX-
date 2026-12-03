@@ -35,23 +35,23 @@ export default async (context) => {
     const adminsCount = info.participants.filter(p => p.admin).length;
     const owner = info.owner || info.participants.find(p => p.admin === 'superadmin')?.id;
 
-    const caption = `${legacyCard(`GROUP INFO`, `Name : *\${info.subject}*
-ID : *\${info.id}*
-Owner : \${owner ? '@' + owner.split('@')[0] : 'Unknown'}
+    const caption = `${legacyCard(`GROUP INFO`, `Name : *${info.subject}*
+ID : *${info.id}*
+Owner : ${owner ? '@' + owner.split('@')[0] : 'Unknown'}
 
 Created :
-\${ts.day}, \${ts.date} \${ts.month} \${ts.year}
-\${ts.time} UTC
+${ts.day}, ${ts.date} ${ts.month} ${ts.year}
+${ts.time} UTC
 
 Participants :
-Total : *\${info.size}*
-Members : *\${membersCount}*
-Admins : *\${adminsCount}*
+Total : *${info.size}*
+Members : *${membersCount}*
+Admins : *${adminsCount}*
 
 Settings :
-Messages : \${info.announce ? 'Admins Only' : 'Everyone'}
-Edit Info : \${info.restrict ? 'Admins Only' : 'Everyone'}
-Add Members : \${info.memberAddMode ? 'Everyone' : 'Admins Only'}`)}`;
+Messages : ${info.announce ? 'Admins Only' : 'Everyone'}
+Edit Info : ${info.restrict ? 'Admins Only' : 'Everyone'}
+Add Members : ${info.memberAddMode ? 'Everyone' : 'Admins Only'}`)}`;
 
     await client.sendMessage(m.chat, { 
         image: { url: pp }, 

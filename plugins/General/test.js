@@ -17,7 +17,7 @@ export default {
 
     if (text) {
       await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-      return client.sendMessage(m.chat, { text: `${legacyCard(`ERROR`, `@\${m.sender.split('@')[0].split(':')[0]}, extra input detected.
+      return client.sendMessage(m.chat, { text: `${legacyCard(`ERROR`, `@${m.sender.split('@')[0].split(':')[0]}, extra input detected.
 Just use .test.`)}` }, { mentions: [m.sender] });
     }
 

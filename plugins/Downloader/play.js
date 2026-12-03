@@ -11,7 +11,7 @@ export default {
   run: async (context) => {
     const { client, m, text } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
-    const fmt = (msg) => `${legacyCard(`PLAY`, `\${msg}`)}`;
+    const fmt = (msg) => `${legacyCard(`PLAY`, `${msg}`)}`;
 
     try {
       const query = (text || '').trim();
@@ -24,7 +24,7 @@ export default {
       const buf = await mediaBuffer(media);
       const title = (media.title || query || 'audio').slice(0, 80);
       const meta = [media.channel, media.duration].filter(Boolean).join(' · ');
-      const caption = `${legacyCard(`PLAY`, `🎵 \${title}\${meta ? \`\\n│ \${meta}\` : ''}`)}`;
+      const caption = `${legacyCard(`PLAY`, `🎵 ${title}${meta ? `\n│ ${meta}` : ''}`)}`;
 
       await sendAudioSafe(client, m.chat, buf, {
         title,

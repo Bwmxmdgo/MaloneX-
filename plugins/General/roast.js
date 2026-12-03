@@ -42,9 +42,9 @@ export default {
         await client.sendMessage(m.chat, { react: { text: '🔥', key: m.reactKey } });
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
         await client.sendMessage(m.chat, {
-            text: `${legacyCard(`ROAsT`, `🎯 Target: \${target}
+            text: `${legacyCard(`ROAsT`, `🎯 Target: ${target}
 
-\${roast}`)}`,
+${roast}`)}`,
             mentions: [mentioned]
         });
     }

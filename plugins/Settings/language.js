@@ -13,7 +13,7 @@ export default {
             const { client, m, text, prefix } = context;
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-            const fmt = (msg) => `${legacyCard(`LANGUAGE`, `\${msg}`)}`;
+            const fmt = (msg) => `${legacyCard(`LANGUAGE`, `${msg}`)}`;
             const langs = getSupportedLanguages();
 
             if (!text || !text.trim()) {

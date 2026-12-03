@@ -3,8 +3,8 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (title, msg) => `${legacyCard(`\${title}`, `
-\${msg}`)}`;
+const fmt = (title, msg) => `${legacyCard(`${title}`, `
+${msg}`)}`;
 
 export default async (context) => {
     await ownerMiddleware(context, async () => {

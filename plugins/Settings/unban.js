@@ -38,7 +38,7 @@ export default async (context) => {
 
         await unbanUser(numberToUnban);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        await sendInteractive(client, m, `${legacyCard(`UNBAN`, `\${numberToUnban} has been unbanned.
+        await sendInteractive(client, m, `${legacyCard(`UNBAN`, `${numberToUnban} has been unbanned.
 They better not mess up again.`)}`);
     });
 };

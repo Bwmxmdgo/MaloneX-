@@ -14,7 +14,7 @@ const _pNum = (p) => {
     return _num(p.lid || base);
 };
 
-const fmt = (msg) => `${legacyCard(`ANTISPAM`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTISPAM`, `${msg}`)}`;
 
 // Flood: too many messages in a short window (not aggressive)
 const FLOOD_THRESHOLD = 8;

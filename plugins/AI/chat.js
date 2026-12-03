@@ -15,7 +15,7 @@ import { legacyCard } from '../../lib/brand.js';
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
           return sendInteractive(client, m, `${legacyCard(`ERROR`, `Give me something to work with.
 Chats are stored for context.
-To clear history: \${prefix}chat --reset`)}`);
+To clear history: ${prefix}chat --reset`)}`);
       }
 
       if (text.toLowerCase().includes('--reset')) {
@@ -67,11 +67,11 @@ To clear history: \${prefix}chat --reset`)}`);
           await addConversationMessage(num, 'assistant', reply);
 
           await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`CHAT`, `\${reply}`)}`);
+          await sendInteractive(client, m, `${legacyCard(`CHAT`, `${reply}`)}`);
       } catch (error) {
           console.error('chat error:', error);
           await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
-          sendInteractive(client, m, `${legacyCard(`ERROR`, `\${error.message}`)}`);
+          sendInteractive(client, m, `${legacyCard(`ERROR`, `${error.message}`)}`);
       }
   };
   

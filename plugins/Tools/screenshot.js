@@ -9,7 +9,7 @@ await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
 
 try {
-let cap = `${legacyCard(`SCREENSHOT`, `Screenshot by \${botname}`)}`
+let cap = `${legacyCard(`SCREENSHOT`, `Screenshot by ${botname}`)}`
 
 if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

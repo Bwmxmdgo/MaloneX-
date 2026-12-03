@@ -89,7 +89,7 @@ This only works in groups, genius.`)}`);
                 : 'Nobody seems online right now.\nWhatsApp only reports presence for subscribed contacts.';
             return client.sendMessage(m.chat, {
                 text: `${legacyCard(`ONLINE MEMBERs`, `
-\${body}`)}`,
+${body}`)}`,
                 mentions: onlineList
             });
         } catch {

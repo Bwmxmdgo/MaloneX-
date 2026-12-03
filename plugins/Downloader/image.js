@@ -15,7 +15,7 @@ export default {
         if (!query) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `${legacyCard(`IMAGE`, `Give me something to search!
-Example: \${prefix}img cats`)}`);
+Example: ${prefix}img cats`)}`);
         }
 
         try {
@@ -28,7 +28,7 @@ Example: \${prefix}img cats`)}`);
                 try {
                     await client.sendMessage(m.chat, {
                         image: { url: item.image },
-                        caption: `${legacyCard(`IMAGE \${i + 1}/\${items.length}`, `\${(item.title || query).slice(0, 80)}`)}`
+                        caption: `${legacyCard(`IMAGE ${i + 1}/${items.length}`, `${(item.title || query).slice(0, 80)}`)}`
                     });
                     if (i < items.length - 1) await new Promise(r => setTimeout(r, 1200));
                 } catch (imgErr) {

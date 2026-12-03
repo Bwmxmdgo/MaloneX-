@@ -14,7 +14,7 @@ export default async (context) => {
     const jid = m.chat;
 
     const formatStylishReply = (title, message) => {
-      return `${legacyCard(`\${title}`, `\${message}`)}`;
+      return `${legacyCard(`${title}`, `${message}`)}`;
     };
 
     if (!jid.endsWith('@g.us')) {
@@ -48,11 +48,11 @@ Demotions are under my watch, king!
     }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`ANTIDEMOTE`, `Status: \${settings.antidemote ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`ANTIDEMOTE`, `Status: ${settings.antidemote ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}antidemote on
-\${prefix}antidemote off`)}`);
+${prefix}antidemote on
+${prefix}antidemote off`)}`);
 
   });
 };

@@ -49,7 +49,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
         const fmt = (title, msg) =>
-            `${legacyCard(`\${title}`, `\${msg}`)}`;
+            `${legacyCard(`${title}`, `${msg}`)}`;
 
         try {
             const settings = await getSettings();
@@ -71,12 +71,12 @@ export default async (context) => {
             }
 
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-            await sendInteractive(client, m, `${legacyCard(`AUTOREACT`, `Status: \${statusLine(currentMode(settings))}
+            await sendInteractive(client, m, `${legacyCard(`AUTOREACT`, `Status: ${statusLine(currentMode(settings))}
 
-React everywhere:  \${prefix}autoreact on
-React in DMs only:   \${prefix}autoreact dm
-React in groups only: \${prefix}autoreact gc
-Turn OFF: \${prefix}autoreact off`)}`);
+React everywhere:  ${prefix}autoreact on
+React in DMs only:   ${prefix}autoreact dm
+React in groups only: ${prefix}autoreact gc
+Turn OFF: ${prefix}autoreact off`)}`);
 
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

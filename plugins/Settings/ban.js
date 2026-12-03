@@ -96,6 +96,6 @@ Ask them to send a message first so the bot can map them.`)}`;
 
         await banUser(numberToBan);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
-        await sendInteractive(client, m, `${legacyCard(`BAN`, `\${numberToBan} has been banned.`)}`);
+        await sendInteractive(client, m, `${legacyCard(`BAN`, `${numberToBan} has been banned.`)}`);
     });
 };

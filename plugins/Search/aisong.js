@@ -19,7 +19,7 @@ export default {
 
         if (!prompt) {
             return sendInteractive(client, m, `${legacyCard(`ERRoR`, `Give me something to work with.
-Example: \${prefix}aisong a sad love song about rain`)}`);
+Example: ${prefix}aisong a sad love song about rain`)}`);
         }
 
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
@@ -38,13 +38,13 @@ Example: \${prefix}aisong a sad love song about rain`)}`);
                     ptt: false,
                     fileName: 'song.mp3'
                 });
-                await sendInteractive(client, m, `${legacyCard(`AI SONG`, `Prompt: \${prompt}
+                await sendInteractive(client, m, `${legacyCard(`AI SONG`, `Prompt: ${prompt}
 Generated successfully.`)}`);
             } else {
                 const display = typeof result === 'string' ? result : JSON.stringify(result);
-                await sendInteractive(client, m, `${legacyCard(`AI SONG`, `Prompt: \${prompt}
+                await sendInteractive(client, m, `${legacyCard(`AI SONG`, `Prompt: ${prompt}
 
-\${display}`)}`);
+${display}`)}`);
             }
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });

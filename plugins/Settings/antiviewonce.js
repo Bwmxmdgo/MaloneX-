@@ -12,7 +12,7 @@ export default async (context) => {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
         const fmt = (title, msg) =>
-            `${legacyCard(`\${title}`, `\${msg}`)}`;
+            `${legacyCard(`${title}`, `${msg}`)}`;
 
         try {
             const settings = await getSettings();
@@ -38,10 +38,10 @@ export default async (context) => {
             }
 
             await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-            await sendInteractive(client, m, `${legacyCard(`ANTIVIEWONCE`, `Status: \${settings.antiviewonce ? 'ON ✅' : 'OFF ❌'}
+            await sendInteractive(client, m, `${legacyCard(`ANTIVIEWONCE`, `Status: ${settings.antiviewonce ? 'ON ✅' : 'OFF ❌'}
 
-To turn ON:  \${prefix}antiviewonce on
-To turn OFF: \${prefix}antiviewonce off`)}`);
+To turn ON:  ${prefix}antiviewonce on
+To turn OFF: ${prefix}antiviewonce off`)}`);
 
         } catch (error) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

@@ -17,8 +17,8 @@ export default {
         if (!sessionId) {
             return sendInteractive(client, m, `${legacyCard(`TEMP INBOx`, `Yo, where's the session ID?
 You created the temp mail, right?
-Usage: \${prefix}tempinbox YOUR_SESSION_ID
-Create one first with \${prefix}tempmail`)}`);
+Usage: ${prefix}tempinbox YOUR_SESSION_ID
+Create one first with ${prefix}tempmail`)}`);
         }
 
         try {
@@ -54,6 +54,6 @@ Total Emails: 0`)}`);
                 ? 'That session ID is invalid. Create a new email with tempmail first.'
                 : 'Failed to check inbox. The email provider is not responding, try again in a bit.';
 
-            await sendInteractive(client, m, `${legacyCard(`ERROR`, `\${errorMessage}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`ERROR`, `${errorMessage}`)}`);
         }
     } };

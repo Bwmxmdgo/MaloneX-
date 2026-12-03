@@ -17,8 +17,8 @@ export default {
       }
       const buttonName = args[0];
       const command = args[1];
-      await sendInteractive(client, m, `${legacyCard(`BUTTON ADDED`, `Added button "\${buttonName}"
-for command "\${command}"`)}`);
+      await sendInteractive(client, m, `${legacyCard(`BUTTON ADDED`, `Added button "${buttonName}"
+for command "${command}"`)}`);
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
       console.error(`AddButton error: ${error.stack}`);

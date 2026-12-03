@@ -25,7 +25,7 @@ export default {
             await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
             const fmt = (msg) =>
-                `${legacyCard(`DEVICE MODE`, `\${msg}`)}`;
+                `${legacyCard(`DEVICE MODE`, `${msg}`)}`;
 
             const value = (args[0] || '').toLowerCase().trim();
 

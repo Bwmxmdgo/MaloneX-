@@ -14,12 +14,12 @@ async function runCode() {
   try {
     let result = await c.runSource(code);
     console.log(result);
-    sendInteractive(client, m, `${legacyCard(`C OUTPUT`, `\${result.stdout || 'No output'}
-\${result.stderr ? '│ stderr: ' + result.stderr + '\\n' : ''}━━━━━━━━━━━━━━━━━━━━`)}`);
+    sendInteractive(client, m, `${legacyCard(`C OUTPUT`, `${result.stdout || 'No output'}
+${result.stderr ? '│ stderr: ' + result.stderr + '\n' : ''}━━━━━━━━━━━━━━━━━━━━`)}`);
   } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     console.log(err);
-    sendInteractive(client, m, `${legacyCard(`C ERROR`, `\${err.stderr || err.message}`)}`);
+    sendInteractive(client, m, `${legacyCard(`C ERROR`, `${err.stderr || err.message}`)}`);
   }
 }
 

@@ -16,7 +16,7 @@ export default {
         if (!prompt) {
             return client.sendMessage(m.chat, {
                 text: `${legacyCard(`ERROR`, `Forgot the prompt? Typical.
-Example: \${prefix}imagine a cat playing football`)}`,
+Example: ${prefix}imagine a cat playing football`)}`,
                 mentions: [m.sender]
             });
         }
@@ -37,8 +37,8 @@ Example: \${prefix}imagine a cat playing football`)}`,
                 m.chat,
                 {
                     image: buffer,
-                    caption: `${legacyCard(`AI IMAGE`, `Prompt: \${prompt}
-Powered by \${botname}`)}`
+                    caption: `${legacyCard(`AI IMAGE`, `Prompt: ${prompt}
+Powered by ${botname}`)}`
                 }
             );
 
@@ -46,7 +46,7 @@ Powered by \${botname}`)}`
             console.error('Imagine command error:', error);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             await sendInteractive(client, m, `${legacyCard(`FAILED`, `Image generation failed.
-\${error.message}`)}`);
+${error.message}`)}`);
         }
     }
 };

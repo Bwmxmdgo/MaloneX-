@@ -4,7 +4,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const box = (title, body) => `${legacyCard(`\${title}`, `\${body}`)}`;
+const box = (title, body) => `${legacyCard(`${title}`, `${body}`)}`;
 
 export default async (context) => {
   const { client, m, text } = context;

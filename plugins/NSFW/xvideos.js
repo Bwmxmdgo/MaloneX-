@@ -36,7 +36,7 @@ export default async (context) => {
         if (!firstHref) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`XVIDEOS`, `
-No results for "\${text}".
+No results for "${text}".
 Try different keywords.`)}`);
         }
 
@@ -68,7 +68,7 @@ Try a different search, genius.`)}`);
             video: { url: mp4Url },
             mimetype: 'video/mp4',
             fileName: `${cleanTitle}.mp4`,
-            caption: `${legacyCard(`XVIDEOS`, `*\${videoTitle.slice(0, 80)}*
+            caption: `${legacyCard(`XVIDEOS`, `*${videoTitle.slice(0, 80)}*
 
 NSFW result.`)}`,
             contextInfo: {
@@ -83,6 +83,6 @@ NSFW result.`)}`,
     } catch (error) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         sendInteractive(client, m, `${legacyCard(`ERROR`, `Something went wrong.
-\${error.message?.slice(0, 60)}`)}`);
+${error.message?.slice(0, 60)}`)}`);
     }
 };

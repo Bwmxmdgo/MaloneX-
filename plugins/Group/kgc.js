@@ -9,8 +9,8 @@ const BATCH_DELAY = 600;
 
 const BOX = (title, lines) => {
     const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
-    return `${legacyCard(`\${title}`, `
-\${body}`)}`;
+    return `${legacyCard(`${title}`, `
+${body}`)}`;
 };
 
 const digits = (value) => String(value || '').split('@')[0].split(':')[0].replace(/\D/g, '');

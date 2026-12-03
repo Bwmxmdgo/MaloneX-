@@ -40,7 +40,7 @@ const COLOR_PRESETS = {
 
 const formatStylishReply = (message) => {
     return `${legacyCard(`SETTHEME`, `
-\${message}`)}`;
+${message}`)}`;
 };
 
 const normalize = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');

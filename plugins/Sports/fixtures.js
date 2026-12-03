@@ -15,14 +15,14 @@ export default {
             if (!league) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 return sendInteractive(client, m, `${legacyCard(`FIXTURES`, `Unknown league. Try one of these:
-\${leagueHelp()}
+${leagueHelp()}
 Example: .fixtures kpl`)}`);
             }
 
             const matches = await getFixtures(league);
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
             if (!matches.length) {
-                return sendInteractive(client, m, `${legacyCard(`FIXTURES`, `No upcoming \${league.name} fixtures found.`)}`);
+                return sendInteractive(client, m, `${legacyCard(`FIXTURES`, `No upcoming ${league.name} fixtures found.`)}`);
             }
 
             let body = `${league.name}
@@ -30,7 +30,7 @@ Example: .fixtures kpl`)}`);
 `;
             matches.slice(0, 12).forEach(mt => { body += `${formatMatch(mt)}
 `; });
-            return sendInteractive(client, m, `${legacyCard(`FIXTURES`, `\${body}━━━━━━━━━━━━━━━━━━━━`)}`);
+            return sendInteractive(client, m, `${legacyCard(`FIXTURES`, `${body}━━━━━━━━━━━━━━━━━━━━`)}`);
         } catch (err) {
             console.error('Fixtures error:', err.message);
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

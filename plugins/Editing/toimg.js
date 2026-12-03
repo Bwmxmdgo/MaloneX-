@@ -78,8 +78,8 @@ A miraculous achievement.`)}`
             if (err.message.includes('timeout')) userMessage = 'Took too long. Your sticker is probably as bloated as your ego.';
             if (err.message.includes('Network Error')) userMessage = 'Network error. Is your router powered by hopes and dreams?';
             
-            await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${userMessage}
-Error: \${err.message}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `${userMessage}
+Error: ${err.message}`)}`);
             
             try {
                 if (mediaPath) fs.unlinkSync(mediaPath);

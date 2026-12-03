@@ -32,9 +32,9 @@ export default {
 to pair with. You think I can
 read your mind?
 
-Usage: *\${prefix}pair <number>*
-Example: *\${prefix}pair 254712345678*
-Example: *\${prefix}pair +1 234 567 8901*
+Usage: *${prefix}pair <number>*
+Example: *${prefix}pair 254712345678*
+Example: *${prefix}pair +1 234 567 8901*
 
 Spaces, dashes, plus signs..
 I'll clean that mess up for you.`)}`);
@@ -44,18 +44,18 @@ I'll clean that mess up for you.`)}`);
 
             if (number.length < 6 || number.length > 15) {
                 return await sendInteractive(client, m, `${legacyCard(`INVALID NUMBER`, `Invalid number.
-Cleaned: \${number}
+Cleaned: ${number}
 Needs 6-15 digits with country code.
 Try again.`)}`);
             }
 
             if (isPairingActive(number)) {
-                return await sendInteractive(client, m, `${legacyCard(`PAIRING`, `A pairing for \${number}
+                return await sendInteractive(client, m, `${legacyCard(`PAIRING`, `A pairing for ${number}
 is already running.
 Wait for it to finish first.`)}`);
             }
 
-            await sendInteractive(client, m, `${legacyCard(`PAIRING`, `Generating code for: \${number}
+            await sendInteractive(client, m, `${legacyCard(`PAIRING`, `Generating code for: ${number}
 Hold on, this takes a sec..
 This takes a moment.`)}`);
 
@@ -67,8 +67,8 @@ This takes a moment.`)}`);
                         const ctaMsg = generateWAMessageFromContent(m.chat, {
                             interactiveMessage: {
                                 body: {
-                                    text: `${legacyCard(`PAIRING CODE`, `Number: \${number}
-Code: *\${formattedCode}*
+                                    text: `${legacyCard(`PAIRING CODE`, `Number: ${number}
+Code: *${formattedCode}*
 
 Copy the code and paste it
 in your WhatsApp linked
@@ -100,8 +100,8 @@ move your slow ass.`)}`
                     } catch (btnErr) {
                         console.error('[pair] code button failed:', btnErr?.message || btnErr);
                         await client.sendMessage(m.chat, { react: { text: '', key: m.reactKey } }).catch(() => {});
-                        await sendInteractive(client, m, `${legacyCard(`PAIRING CODE`, `Number: \${number}
-Code: *\${formattedCode}*
+                        await sendInteractive(client, m, `${legacyCard(`PAIRING CODE`, `Number: ${number}
+Code: *${formattedCode}*
 
 Copy the code above and paste
 it in your WhatsApp linked
@@ -146,7 +146,7 @@ Official pairing: https://brian.pairsite.space/`)}`
                         }, quotedMsg ? { quoted: quotedMsg } : {});
                     } catch {}
 
-                    await sendInteractive(client, m, `${legacyCard(`PAIRING`, `\${number} paired successfully ✅️
+                    await sendInteractive(client, m, `${legacyCard(`PAIRING`, `${number} paired successfully ✅️
 Session ID sent to that
 number's DM.`)}`);
                 },
@@ -154,7 +154,7 @@ number's DM.`)}`);
                     console.error("Error in pair command:", error);
                     await client.sendMessage(m.chat, { react: { text: '', key: m.reactKey } }).catch(() => {});
                     await sendInteractive(client, m, `${legacyCard(`PAIRING FAILED`, `Couldn't generate the code.
-\${error.message || 'Unknown error'}
+${error.message || 'Unknown error'}
 
 Make sure the number is valid
 and actually on WhatsApp.
@@ -167,7 +167,7 @@ manage that.`)}`);
             console.error("Error in pair command:", error);
             await client.sendMessage(m.chat, { react: { text: '', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, `${legacyCard(`PAIRING FAILED`, `Couldn't generate the code.
-\${error.message || 'Unknown error'}
+${error.message || 'Unknown error'}
 
 Make sure the number is valid
 and actually on WhatsApp.

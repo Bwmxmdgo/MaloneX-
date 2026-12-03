@@ -70,10 +70,10 @@ export default {
     if (!text) {
       const example = 'MaloneX';
       let preview = `${legacyCard(`FANCY TExT`, `
-Usage: \${prefix}fancy <number> <text>
-Example: \${prefix}fancy 1 MaloneX
+Usage: ${prefix}fancy <number> <text>
+Example: ${prefix}fancy 1 MaloneX
 
-Available styles (1-\${totalStyles}):`)}`;
+Available styles (1-${totalStyles}):`)}`;
       for (let i = 0; i < totalStyles; i++) {
         const styled = applyStyle(example, i);
         if (styled) preview += `${i + 1}. ${styled}
@@ -90,15 +90,15 @@ Available styles (1-\${totalStyles}):`)}`;
     if (isNaN(styleNum) || styleNum < 1 || styleNum > totalStyles) {
       return sendInteractive(client, m, `${legacyCard(`ERROR`, `
 Invalid style number!
-Use 1-\${totalStyles}
-Example: \${prefix}fancy 1 MaloneX`)}`);
+Use 1-${totalStyles}
+Example: ${prefix}fancy 1 MaloneX`)}`);
     }
 
     const inputText = args.slice(1).join(' ');
     if (!inputText) {
       return sendInteractive(client, m, `${legacyCard(`ERROR`, `
 No text provided!
-\${prefix}fancy \${styleNum} Your Text Here`)}`);
+${prefix}fancy ${styleNum} Your Text Here`)}`);
     }
 
     try {

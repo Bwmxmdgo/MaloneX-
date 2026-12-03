@@ -21,9 +21,9 @@ import { legacyCard } from '../../lib/brand.js';
                   await client.sendMessage(m.chat, {
                       image: { url: ppUrl },
                       caption: `${legacyCard(`GROUP PIC`, `
-*\${meta.subject}*
+*${meta.subject}*
 
-\${desc}`)}`
+${desc}`)}`
                   });
                   await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
                   return;
@@ -63,7 +63,7 @@ import { legacyCard } from '../../lib/brand.js';
               await client.sendMessage(m.chat, {
                   image: { url: ppUrl },
                   caption: `${legacyCard(`PROғILE`, `
-\${displayName}`)}`,
+${displayName}`)}`,
                   mentions: targetUser !== m.sender ? [targetUser] : []
               });
               await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });

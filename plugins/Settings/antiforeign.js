@@ -14,7 +14,7 @@ export default async (context) => {
     const jid = m.chat;
 
     const formatStylishReply = (title, message) => {
-      return `${legacyCard(`\${title}`, `\${message}`)}`;
+      return `${legacyCard(`${title}`, `${message}`)}`;
     };
 
     if (!jid.endsWith('@g.us')) {
@@ -68,11 +68,11 @@ export default async (context) => {
       }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`ANTIFOREIGN`, `Status: \${settings.antiforeign ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`ANTIFOREIGN`, `Status: ${settings.antiforeign ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}antiforeign on
-\${prefix}antiforeign off`)}`);
+${prefix}antiforeign on
+${prefix}antiforeign off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

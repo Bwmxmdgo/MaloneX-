@@ -57,12 +57,12 @@ Spaces, + and dashes are auto-cleaned.`)}`);
         if (sudoUsers.includes(numberToAdd)) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             return sendInteractive(client, m, `${legacyCard(`ADD SUDO`, `Already a sudo user.
-\${numberToAdd} is already in the list.`)}`);
+${numberToAdd} is already in the list.`)}`);
         }
 
         await addSudoUser(numberToAdd);
         await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
         return sendInteractive(client, m, `${legacyCard(`ADD SUDO`, `Bow down!
-\${numberToAdd} is now a Sudo King!`)}`);
+${numberToAdd} is now a Sudo King!`)}`);
     });
 };

@@ -10,7 +10,7 @@ export default async (context) => {
         const { client, m, args, prefix } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `${legacyCard(`GROUP ADD`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`GROUP ADD`, `${msg}`)}`;
         const options = ['all', 'contacts', 'contact_blacklist', 'none'];
         const value = (args[0] || '').toLowerCase();
 

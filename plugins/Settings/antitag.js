@@ -14,7 +14,7 @@ export default async (context) => {
         const jid = m.chat;
 
         const formatStylishReply = (title, message) => {
-            return `${legacyCard(`\${title}`, `\${message}`)}`;
+            return `${legacyCard(`${title}`, `${message}`)}`;
         };
 
         if (!jid.endsWith('@g.us')) {
@@ -56,11 +56,11 @@ export default async (context) => {
         }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`ANTITAG`, `Status: \${settings.antitag ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`ANTITAG`, `Status: ${settings.antitag ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}antitag on
-\${prefix}antitag off`)}`);
+${prefix}antitag on
+${prefix}antitag off`)}`);
 
     });
 };

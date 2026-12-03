@@ -26,12 +26,12 @@ Example: .runjs console.log("hello")`)}`);
         let error = result.stderr ? `stderr: ${result.stderr}
 ` : '';
         
-        sendInteractive(client, m, `${legacyCard(`JS OUTPUT`, `\${output}
-\${error}━━━━━━━━━━━━━━━━━━━━`)}`);
+        sendInteractive(client, m, `${legacyCard(`JS OUTPUT`, `${output}
+${error}━━━━━━━━━━━━━━━━━━━━`)}`);
         
     } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
         console.log(err);
-        sendInteractive(client, m, `${legacyCard(`JS ERROR`, `\${err.stderr || err.message}`)}`);
+        sendInteractive(client, m, `${legacyCard(`JS ERROR`, `${err.stderr || err.message}`)}`);
     }
 };

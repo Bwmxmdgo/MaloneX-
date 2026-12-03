@@ -4,7 +4,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (msg) => `${legacyCard(`PRESENCE`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`PRESENCE`, `${msg}`)}`;
 
 const ALIAS_MAP = {
     'autorecording': 'recording', 'setrecording': 'recording', 'recording': 'recording',

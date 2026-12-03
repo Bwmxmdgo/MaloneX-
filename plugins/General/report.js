@@ -16,7 +16,7 @@ function cleanPhone(input) {
 const box = (lines) => {
     const body = (Array.isArray(lines) ? lines : [lines]).map(l => `${l}`).join('\n');
     return `${legacyCard(`REPORT`, `
-\${body}`)}`;
+${body}`)}`;
 };
 
 async function sendResult(client, m, lines, reportId) {

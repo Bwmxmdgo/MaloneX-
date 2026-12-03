@@ -3,7 +3,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (msg) => `${legacyCard(`TTS`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`TTS`, `${msg}`)}`;
 
 const LANG_MAP = {
     en: 'en', english: 'en',

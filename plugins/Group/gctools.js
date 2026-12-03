@@ -5,7 +5,7 @@ import { ButtonV2 } from '@whiskeysockets/baileys';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const H = (title) => `${legacyCard(`\${title}`, `├`)}`;
+const H = (title) => `${legacyCard(`${title}`, `├`)}`;
 const F = `━━━━━━━━━━━━━━━━━━━━
 > 👑 *MaloneX*`;
 const box = (title, lines) => `${H(title)}

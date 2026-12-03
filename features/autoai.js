@@ -49,7 +49,7 @@ function boxWrap(text) {
     }
     const body = processed.join('\n');
     return `${legacyCard(`MALONEX AI`, `
-\${body}`)}`;
+${body}`)}`;
 }
 
 function extractCmds(text) {

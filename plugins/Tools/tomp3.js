@@ -82,7 +82,7 @@ Try again or resend the video.`)}`);
                 userMessage = 'Failed to download the video. Try sending it again.';
             }
 
-            await sendInteractive(client, m, `${legacyCard(`FAILED`, `\${userMessage}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`FAILED`, `${userMessage}`)}`);
 
         } finally {
             try { if (tempInput) fs.unlinkSync(tempInput); } catch (_) {}

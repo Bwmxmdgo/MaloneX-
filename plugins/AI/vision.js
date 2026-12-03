@@ -82,13 +82,13 @@ export default async (context) => {
         await client.sendMessage(
             m.chat,
             {
-                text: `${legacyCard(`IMAGE ANALYsIs`, `\${result.split('\\n').map(l => \`│ \${l}\`).join('\\n')}`)}` }
+                text: `${legacyCard(`IMAGE ANALYsIs`, `${result.split('\n').map(l => `│ ${l}`).join('\n')}`)}` }
         );
 
     } catch (err) {
         console.error('vision error:', err);
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
         await sendInteractive(client, m, `${legacyCard(`FAILED`, `Vision analysis failed.
-\${err.message}`)}`);
+${err.message}`)}`);
     }
 };

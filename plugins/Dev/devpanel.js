@@ -26,21 +26,21 @@ export default {
                 const role = itsMe ? 'BOT' : (isDev ? 'DEV' : (isSudo ? 'SUDO' : (Owner ? 'OWNER' : 'USER')));
 
                 const body =
-`${legacyCard(`DEVPANEL`, `Role: *\${role}*
-Bot: \${botNumber || client.user?.id || 'n/a'}
-Node: \${process.version}
-Platform: \${os.platform()} \${os.arch()}
-Uptime: \${d}d \${h}h \${min}m \${s}s
-RAM: \${usedMB}MB (heap \${heapMB}MB)
-Prefix: \${settings?.prefix || '(none)'}
-CRM: \${crm.backend || 'json'} · msgs \${crm.messages ?? crm.totalMessages ?? 0}
-Host: \${os.hostname()}`)}`;
+`${legacyCard(`DEVPANEL`, `Role: *${role}*
+Bot: ${botNumber || client.user?.id || 'n/a'}
+Node: ${process.version}
+Platform: ${os.platform()} ${os.arch()}
+Uptime: ${d}d ${h}h ${min}m ${s}s
+RAM: ${usedMB}MB (heap ${heapMB}MB)
+Prefix: ${settings?.prefix || '(none)'}
+CRM: ${crm.backend || 'json'} · msgs ${crm.messages ?? crm.totalMessages ?? 0}
+Host: ${os.hostname()}`)}`;
 
                 await sendInteractive(client, m, body);
                 await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
             } catch (e) {
                 await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-                await sendInteractive(client, m, `${legacyCard(`DEVPANEL`, `Failed: \${e?.message || e}`)}`);
+                await sendInteractive(client, m, `${legacyCard(`DEVPANEL`, `Failed: ${e?.message || e}`)}`);
             }
         });
     }

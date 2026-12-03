@@ -9,7 +9,7 @@ export default async (context) => {
         const { client, m, args } = context;
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-        const fmt = (msg) => `${legacyCard(`WARN COUNT`, `\${msg}`)}`;
+        const fmt = (msg) => `${legacyCard(`WARN COUNT`, `${msg}`)}`;
 
         const groupMetadata = await client.groupMetadata(m.chat);
         const participants = groupMetadata.participants;
@@ -48,10 +48,10 @@ export default async (context) => {
         const remaining = limit - count;
 
         await client.sendMessage(m.chat, {
-            text: `${legacyCard(`WARN COUNT`, `📊 @\${username}
-Warns: *\${count}/\${limit}*
-Remaining: *\${remaining}*
-\${count === 0 ? 'Clean record. For now. 😏' : remaining <= 1 ? "One more and they're OUT. 💀" : 'Walking on thin ice. ⚠️'}`)}`,
+            text: `${legacyCard(`WARN COUNT`, `📊 @${username}
+Warns: *${count}/${limit}*
+Remaining: *${remaining}*
+${count === 0 ? 'Clean record. For now. 😏' : remaining <= 1 ? "One more and they're OUT. 💀" : 'Walking on thin ice. ⚠️'}`)}`,
             mentions: [target]
         });
     });

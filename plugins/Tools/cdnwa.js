@@ -3,7 +3,7 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const fmt = (msg) => `${legacyCard(`CDNWA`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`CDNWA`, `${msg}`)}`;
 
 const MEDIA_TYPES = new Set(['image','video','audio','sticker','document']);
 

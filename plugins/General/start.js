@@ -78,8 +78,8 @@ export default {
         const who = stillLid ? (m.pushName || m.name || 'there') : ('@' + String(displayJid).split('@')[0].split(':')[0].replace(/\D/g, ''));
         const mentionList = stillLid ? [] : [displayJid];
 
-        const bodyText = `${legacyCard(`START`, `Hello \${who}!
-\${botname} is active 24/7 and ready.
+        const bodyText = `${legacyCard(`START`, `Hello ${who}!
+${botname} is active 24/7 and ready.
 Pick something useful below.`)}`;
 
         if (device === 'ios') {

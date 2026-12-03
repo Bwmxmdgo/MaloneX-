@@ -18,7 +18,7 @@ const _pNum = (p) => {
 
 const isDevJid = (jid) => OWNER_NUMBERS.includes(_num(jid));
 
-const fmt = (msg) => `${legacyCard(`ANTIBADWORD`, `\${msg}`)}`;
+const fmt = (msg) => `${legacyCard(`ANTIBADWORD`, `${msg}`)}`;
 
 const DEFAULT_BAD_WORDS = [
     'fuck', 'fucking', 'fucker', 'motherfucker', 'asshole', 'bitch', 'bastard',

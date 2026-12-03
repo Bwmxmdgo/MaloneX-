@@ -8,7 +8,7 @@ export default async (context) => {
   await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } }).catch(() => {});
 
   const fmt = (message) =>
-`${legacyCard(`YTS`, `\${message}`)}`;
+`${legacyCard(`YTS`, `${message}`)}`;
 
   if (!text) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

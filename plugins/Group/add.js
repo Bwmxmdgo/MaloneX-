@@ -60,19 +60,19 @@ or they're already in the group. 🙄`)}`);
 
             let teza;
             if (user.attrs.error === 401) {
-                teza = `${legacyCard(`ADD`, `@\${jid.split('@')[0].split(':')[0]} has blocked the bot.`)}`;
+                teza = `${legacyCard(`ADD`, `@${jid.split('@')[0].split(':')[0]} has blocked the bot.`)}`;
             } else if (user.attrs.error === 403) {
-                teza = `${legacyCard(`ADD`, `@\${jid.split('@')[0].split(':')[0]} has set privacy settings for group adding.`)}`;
+                teza = `${legacyCard(`ADD`, `@${jid.split('@')[0].split(':')[0]} has set privacy settings for group adding.`)}`;
             } else if (user.attrs.error === 408) {
-                teza = `${legacyCard(`ADD`, `@\${jid.split('@')[0].split(':')[0]} recently left the group.`)}`;
+                teza = `${legacyCard(`ADD`, `@${jid.split('@')[0].split(':')[0]} recently left the group.`)}`;
             }
 
             await sendInteractive(client, m, teza);
 
-            let links = `${legacyCard(`GROUP INVITE`, `\${pushname} is trying to add you to
-\${groupMetadata.subject}
+            let links = `${legacyCard(`GROUP INVITE`, `${pushname} is trying to add you to
+${groupMetadata.subject}
 
-https://chat.whatsapp.com/\${respon}`)}`;
+https://chat.whatsapp.com/${respon}`)}`;
 
             await client.sendMessage(jid, { text: links });
         }

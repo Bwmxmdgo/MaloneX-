@@ -30,6 +30,6 @@ export default {
             }
             return char;
         }).join('');
-        await sendInteractive(client, m, `${legacyCard(`ALAY TEXT`, `\${alay}`)}`);
+        await sendInteractive(client, m, `${legacyCard(`ALAY TEXT`, `${alay}`)}`);
     }
 };

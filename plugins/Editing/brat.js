@@ -83,7 +83,7 @@ export default {
             }
 
             await sendInteractive(client, m, `${legacyCard(`FAILED`, `Brat text generation failed.
-\${errorMessage}`)}`);
+${errorMessage}`)}`);
         }
     }
 };

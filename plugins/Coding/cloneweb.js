@@ -41,7 +41,7 @@ export default async (context) => {
     const { client, m, text, prefix } = context;
     await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
-    const fmt = (msg) => `${legacyCard(`CLONEWEB`, `\${msg}`)}`;
+    const fmt = (msg) => `${legacyCard(`CLONEWEB`, `${msg}`)}`;
 
     if (!text) {
         await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
@@ -72,9 +72,9 @@ Example: ${prefix}cloneweb https://example.com`));
         try { host = new URL(url).hostname; } catch {}
 
         const preview = source.length > 12000 ? source.slice(0, 12000) + '\n... [truncated, full source attached below]' : source;
-        const introText = `${legacyCard(`CLONEWEB`, `Source: \${host}
-Status: \${res.status}
-Size: \${source.length} chars`)}`;
+        const introText = `${legacyCard(`CLONEWEB`, `Source: ${host}
+Status: ${res.status}
+Size: ${source.length} chars`)}`;
 
         await sendRichCode(client, m, introText, preview, 'html');
         await client.sendMessage(m.chat, {

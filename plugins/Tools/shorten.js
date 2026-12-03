@@ -22,8 +22,8 @@ Usage: .shorten https://example.com/very/long/url`)}`);
             const short = res.data;
             await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`URL SHORTENER`, `
-🔗 Original: \${url.slice(0,60)}\${url.length>60?'...':''}
-✅ Shortened: \${short}`)}`);
+🔗 Original: ${url.slice(0,60)}${url.length>60?'...':''}
+✅ Shortened: ${short}`)}`);
         } catch {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`URL SHORTENER`, `

@@ -19,8 +19,8 @@ Set HEROKU_APP_NAME and HEROKU_API_KEY first.`));
 
         if (!text) {
             await sendInteractive(client, m, `${legacyCard(`SETVAR`, `Provide a variable and value.
-Format: \${prefix}setvar VAR_NAME=VALUE
-Example: \${prefix}setvar MYCODE=254`)}`);
+Format: ${prefix}setvar VAR_NAME=VALUE
+Example: ${prefix}setvar MYCODE=254`)}`);
             return;
         }
 
@@ -38,7 +38,7 @@ Example: \${prefix}setvar MYCODE=254`)}`);
                 );
 
                 if (response.status === 200) {
-                    await sendInteractive(client, m, `${legacyCard(`SETVAR`, `\${varName} updated to "\${value}"
+                    await sendInteractive(client, m, `${legacyCard(`SETVAR`, `${varName} updated to "${value}"
 Wait 2min for bot to restart, be patient.`)}`);
                 } else {
                     await sendInteractive(client, m, "Failed to update the config variable. Try again.\n━━━━━━━━━━━━━━━━━━━━\n> 👑 *MaloneX*");
@@ -47,7 +47,7 @@ Wait 2min for bot to restart, be patient.`)}`);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
                 const errorMessage = error.response?.data || error.message;
                 await sendInteractive(client, m, `${legacyCard(`HEROKU ERROR`, `Failed to set config var.
-\${errorMessage}`)}`);
+${errorMessage}`)}`);
                 console.error("Error updating config var:", errorMessage);
             }
         }
@@ -55,8 +55,8 @@ Wait 2min for bot to restart, be patient.`)}`);
         const parts = text.split("=");
         if (parts.length !== 2) {
             await sendInteractive(client, m, `${legacyCard(`SETVAR`, `Invalid format.
-Use: \${prefix}setvar VAR_NAME=VALUE
-Example: \${prefix}setvar MYCODE=254`)}`);
+Use: ${prefix}setvar VAR_NAME=VALUE
+Example: ${prefix}setvar MYCODE=254`)}`);
             return;
         }
 

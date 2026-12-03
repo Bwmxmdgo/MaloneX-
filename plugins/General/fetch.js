@@ -100,7 +100,7 @@ export default {
         if (!raw) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
             return sendInteractive(client, m, `${legacyCard(`FETCH`, `You forgot the URL, genius.
-Usage: \${prefix}fetch https://example.com
+Usage: ${prefix}fetch https://example.com
 Or reply to a message containing a URL.`)}`);
         }
 
@@ -169,16 +169,16 @@ Or reply to a message containing a URL.`)}`);
                     video: buffer,
                     mimetype: mimeInfo.mimetype,
                     fileName,
-                    caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
-Size: \${(buffer.length / 1024 / 1024).toFixed(2)} MB`)}`
+                    caption: `${legacyCard(`FETCH RESULT`, `URL: ${targetUrl}
+Size: ${(buffer.length / 1024 / 1024).toFixed(2)} MB`)}`
                 });
 
             } else if (mimeInfo?.type === 'image') {
                 await client.sendMessage(m.chat, {
                     image: buffer,
-                    caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
-Type: \${contentType.split(';')[0]}
-Size: \${(buffer.length / 1024).toFixed(2)} KB`)}`
+                    caption: `${legacyCard(`FETCH RESULT`, `URL: ${targetUrl}
+Type: ${contentType.split(';')[0]}
+Size: ${(buffer.length / 1024).toFixed(2)} KB`)}`
                 });
 
             } else if (mimeInfo?.type === 'document') {
@@ -186,9 +186,9 @@ Size: \${(buffer.length / 1024).toFixed(2)} KB`)}`
                     document: buffer,
                     mimetype: mimeInfo.mimetype,
                     fileName,
-                    caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
-Type: \${contentType.split(';')[0]}
-Size: \${(buffer.length / 1024).toFixed(2)} KB`)}`
+                    caption: `${legacyCard(`FETCH RESULT`, `URL: ${targetUrl}
+Type: ${contentType.split(';')[0]}
+Size: ${(buffer.length / 1024).toFixed(2)} KB`)}`
                 });
 
             } else if (mimeInfo?.type === 'json') {
@@ -199,14 +199,14 @@ Size: \${(buffer.length / 1024).toFixed(2)} KB`)}`
                         document: Buffer.from(pretty),
                         mimetype: 'application/json',
                         fileName: `fetch_${Date.now()}.json`,
-                        caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+                        caption: `${legacyCard(`FETCH RESULT`, `URL: ${targetUrl}
 Type: JSON (too large for text)`)}`
                     });
                 } else {
-                    await sendInteractive(client, m, `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+                    await sendInteractive(client, m, `${legacyCard(`FETCH RESULT`, `URL: ${targetUrl}
 Type: JSON
 
-\${pretty}`)}`);
+${pretty}`)}`);
                 }
 
             } else if (mimeInfo?.type === 'html') {
@@ -214,11 +214,11 @@ Type: JSON
                 const titleMatch = html.match(/<title[^>]*>(.*?)<\/title>/i);
                 const title = titleMatch ? titleMatch[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim() : 'No title';
                 const plain = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 300);
-                await sendInteractive(client, m, `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
-Status: \${response.status}
+                await sendInteractive(client, m, `${legacyCard(`FETCH RESULT`, `URL: ${targetUrl}
+Status: ${response.status}
 Type: HTML
-Title: \${title}
-Preview: \${plain}...`)}`);
+Title: ${title}
+Preview: ${plain}...`)}`);
 
             } else if (mimeInfo?.type === 'text') {
                 const text = buffer.toString();
@@ -227,14 +227,14 @@ Preview: \${plain}...`)}`);
                         document: Buffer.from(text),
                         mimetype: 'text/plain',
                         fileName: `fetch_${Date.now()}.txt`,
-                        caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+                        caption: `${legacyCard(`FETCH RESULT`, `URL: ${targetUrl}
 Type: Plain text (too large, sent as file)`)}`
                     });
                 } else {
-                    await sendInteractive(client, m, `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
+                    await sendInteractive(client, m, `${legacyCard(`FETCH RESULT`, `URL: ${targetUrl}
 Type: Plain Text
 
-\${text}`)}`);
+${text}`)}`);
                 }
 
             } else {
@@ -243,9 +243,9 @@ Type: Plain Text
                     document: buffer,
                     mimetype: contentType.split(';')[0].trim() || 'application/octet-stream',
                     fileName: `fetch_${Date.now()}.${ext}`,
-                    caption: `${legacyCard(`FETCH RESULT`, `URL: \${targetUrl}
-Type: \${contentType.split(';')[0]}
-Size: \${(buffer.length / 1024).toFixed(2)} KB`)}`
+                    caption: `${legacyCard(`FETCH RESULT`, `URL: ${targetUrl}
+Type: ${contentType.split(';')[0]}
+Size: ${(buffer.length / 1024).toFixed(2)} KB`)}`
                 });
             }
 
@@ -258,7 +258,7 @@ Size: \${(buffer.length / 1024).toFixed(2)} KB`)}`
             if (error.name === 'FetchError' && error.type === 'request-timeout') errorMessage = 'Request timed out after 30 seconds.';
             else if (error.code === 'ENOTFOUND') errorMessage = 'Could not resolve the URL. That domain doesn\'t exist.';
             else if (error.code === 'ECONNREFUSED') errorMessage = 'Connection refused. Server is probably dead.';
-            await sendInteractive(client, m, `${legacyCard(`FETCH FAILED`, `\${errorMessage}`)}`);
+            await sendInteractive(client, m, `${legacyCard(`FETCH FAILED`, `${errorMessage}`)}`);
         }
     }
 };

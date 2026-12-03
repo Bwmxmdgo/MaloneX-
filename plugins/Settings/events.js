@@ -13,7 +13,7 @@ export default async (context) => {
     const jid = m.chat;
 
     const formatStylishReply = (message) => {
-      return `${legacyCard(`EVENTS`, `\${message}`)}`;
+      return `${legacyCard(`EVENTS`, `${message}`)}`;
     };
 
     try {
@@ -63,11 +63,11 @@ export default async (context) => {
       }
 
           await client.sendMessage(m.chat, { react: { text: '📋', key: m.reactKey } });
-          await sendInteractive(client, m, `${legacyCard(`EVENTS`, `Status: \${settings.events ? 'ON ✅' : 'OFF ❌'}
+          await sendInteractive(client, m, `${legacyCard(`EVENTS`, `Status: ${settings.events ? 'ON ✅' : 'OFF ❌'}
 
 Options:
-\${prefix}events on
-\${prefix}events off`)}`);
+${prefix}events on
+${prefix}events off`)}`);
 
     } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});

@@ -25,7 +25,7 @@ response.forEach((participant, index) => {
     }
 });
 
- sendInteractive(client, m, `${legacyCard(`PENDING REQUESTS`, `\${jids}
+ sendInteractive(client, m, `${legacyCard(`PENDING REQUESTS`, `${jids}
 
 Use .approve-all or .reject-all
 for everyone, .approve <code>

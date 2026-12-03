@@ -24,7 +24,7 @@ export default async (context) => {
 
         if (!text) {
             await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-            return await sendInteractive(client, m, `${legacyCard(`GETVAR`, `Usage: \${prefix}getvar VAR_NAME`)}`);
+            return await sendInteractive(client, m, `${legacyCard(`GETVAR`, `Usage: ${prefix}getvar VAR_NAME`)}`);
         }
 
         const varName = text.trim().split(" ")[0];
@@ -46,14 +46,14 @@ For your own security.`));
             });
             const varValue = response.data[varName];
             if (varValue !== undefined) {
-                await sendInteractive(client, m, `${legacyCard(`GETVAR`, `\${varName} = \${varValue}`)}`);
+                await sendInteractive(client, m, `${legacyCard(`GETVAR`, `${varName} = ${varValue}`)}`);
             } else {
-                await sendInteractive(client, m, `${legacyCard(`GETVAR`, `Var "\${varName}" doesn't exist.`)}`);
+                await sendInteractive(client, m, `${legacyCard(`GETVAR`, `Var "${varName}" doesn't exist.`)}`);
             }
         } catch (error) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
             await sendInteractive(client, m, `${legacyCard(`GETVAR`, `Failed to fetch var.
-\${error.response?.data || error.message}`)}`);
+${error.response?.data || error.message}`)}`);
         }
     });
 };
