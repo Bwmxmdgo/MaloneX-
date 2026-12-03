@@ -2,7 +2,8 @@ import { getSettings } from '../../database/config.js';
   import { uploadToUrl } from '../../lib/toUrl.js';
   import { makePhotoEdit } from '../../lib/toxicApi.js';
 import { sendInteractive } from '../../lib/sendInteractive.js';
-  
+import { legacyCard, ICON } from '../../lib/brand.js';
+
   export default {
       name: 'imgedit',
       aliases: ['photoedit', 'aiedit'],
@@ -19,57 +20,34 @@ import { sendInteractive } from '../../lib/sendInteractive.js';
           const prompt = (m.text || '').replace(/^\S+\s*/, '').trim();
 
           if (!quoted || !/image/.test(mime)) {
-              await client.sendMessage(m.chat, { react: { text: '\u274c', key: m.reactKey } });
+              await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
               await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-              return sendInteractive(client, m, `\u256d\u2500\u2500\u2500(    MALONEX    )\u2500\u2500\u2500
-\u251c\u2500\u2500\u2500\u226b E\u0280\u0280o\u0280 \u226a\u2500\u2500\u2500
-\u251c 
-\u251c Reply to an image with a prompt.
-\u251c Example: ${prefix}imgedit make it look like night
-\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2609
-> \u00a9\ud835\udcaf\ud835\udcce\ud835\udccc\ud835\udcc2\ud835\udcc3\ud835\udcc1 \ud835\udcb1\ud835\udcb5 \ud835\udcfd\ud835\udcf5_\ud835\udcec\ud835\udcf5\ud835\udcf2\ud835\udcf7\ud835\udcfc\ud835\udcf8\ud835\udcf7`);
+              return sendInteractive(client, m, legacyCard(`ERROR`, `Reply to an image with a prompt.\n> \`${prefix}imgedit make it look like night\``, { icon: ICON.error }));
               await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
           }
 
           if (!prompt) {
-              await client.sendMessage(m.chat, { react: { text: '\u274c', key: m.reactKey } });
-              return sendInteractive(client, m, `\u256d\u2500\u2500\u2500(    MALONEX    )\u2500\u2500\u2500
-\u251c\u2500\u2500\u2500\u226b E\u0280\u0280o\u0280 \u226a\u2500\u2500\u2500
-\u251c 
-\u251c Add a prompt.
-\u251c Example: ${prefix}imgedit make it look like night
-\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2609
-> \u00a9\ud835\udcaf\ud835\udcce\ud835\udccc\ud835\udcc2\ud835\udcc3\ud835\udcc1 \ud835\udcb1\ud835\udcb5 \ud835\udcfd\ud835\udcf5_\ud835\udcec\ud835\udcf5\ud835\udcf2\ud835\udcf7\ud835\udcfc\ud835\udcf8\ud835\udcf7`);
+              await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
+              return sendInteractive(client, m, legacyCard(`ERROR`, `Add a prompt.\n> \`${prefix}imgedit make it look like night\``, { icon: ICON.error }));
               await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
           }
 
-          await client.sendMessage(m.chat, { react: { text: '\u231b', key: m.reactKey } });
+          await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
 
           try {
               const media = await quoted.download();
               const imgUrl = await uploadToUrl(media);
               const resultUrl = await makePhotoEdit(imgUrl, prompt);
 
-              await client.sendMessage(m.chat, { react: { text: '\u2705', key: m.reactKey } });
+              await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } });
               await client.sendMessage(m.chat, {
                   image: { url: resultUrl },
-                  caption: `\u256d\u2500\u2500\u2500(    MALONEX    )\u2500\u2500\u2500
-\u251c\u2500\u2500\u2500\u226b AI E\u1d05ɪ\u1d1b \u226a\u2500\u2500\u2500
-\u251c 
-\u251c Prompt: ${prompt}
-\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2609
-> \u00a9\ud835\udcaf\ud835\udcce\ud835\udccc\ud835\udcc2\ud835\udcc3\ud835\udcc1 \ud835\udcb1\ud835\udcb5 \ud835\udcfd\ud835\udcf5_\ud835\udcec\ud835\udcf5\ud835\udcf2\ud835\udcf7\ud835\udcfc\ud835\udcf8\ud835\udcf7`
+                  caption: legacyCard(`AI EDIT`, `Prompt: ${prompt}`, { icon: '🖼️' })
               });
           } catch {
-              await client.sendMessage(m.chat, { react: { text: '\u274c', key: m.reactKey } });
-              await sendInteractive(client, m, `\u256d\u2500\u2500\u2500(    MALONEX    )\u2500\u2500\u2500
-\u251c\u2500\u2500\u2500\u226b F\u1d00ɪ\u029f\u1d07\u1d05 \u226a\u2500\u2500\u2500
-\u251c 
-\u251c AI edit failed. Try again.
-\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2609
-> \u00a9\ud835\udcaf\ud835\udcce\ud835\udccc\ud835\udcc2\ud835\udcc3\ud835\udcc1 \ud835\udcb1\ud835\udcb5 \ud835\udcfd\ud835\udcf5_\ud835\udcec\ud835\udcf5\ud835\udcf2\ud835\udcf7\ud835\udcfc\ud835\udcf8\ud835\udcf7`);
+              await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } });
+              await sendInteractive(client, m, legacyCard(`FAILED`, `AI edit failed. Try again.`, { icon: ICON.error }));
               await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
           }
       }
   };
-  
