@@ -67,6 +67,7 @@ import { getBannedUsers, banUser, getSudoUsers, mapLidToPhone, getPhoneFromLid }
 import { createAnticall } from './lib/anticall.js';
 import { restoreFromGist, startBackupInterval } from './lib/dbBackup.js';
 import { getCachedSettings, getCachedSettingsSync, invalidateSettings } from './lib/settingsCache.js';
+import { createStatusEngine } from './lib/statusEngine.js';
 import { botname } from './config/settings.js';
 import { DateTime } from 'luxon';
 import { commands, totalCommands, commandsReady } from './handlers/commandHandler.js';
@@ -384,122 +385,19 @@ async function resolveLidForStatus(sock, rawLidJid) {
   return rawLidJid;
 }
 
-// ── Auto Status View/Like: one executor + persistent dedupe ─────────────────
+// ── Auto Status View/Like: shared engine + persistent dedupe ────────────────
 // Statuses arrive through two independent paths (raw CB:status stanzas and
-// messages.upsert). Without shared dedupe both paths view/like the same
-// status, producing duplicate reactions. This executor claims each status id
-// synchronously and persists claims to disk, so likes survive reconnects and
-// restarts (a status lives 24h).
-const STATUS_LIKE_FILE = path.join(sessionName, 'status-likes.json');
-const STATUS_LIKE_TTL = 24 * 60 * 60 * 1000;
-const STATUS_LIKE_MAX = 3000;
-let statusActions = null;
-let statusActionsSaveTimer = null;
-
-function loadStatusActions() {
-  if (statusActions) return statusActions;
-  statusActions = new Map();
-  try {
-    if (fs.existsSync(STATUS_LIKE_FILE)) {
-      const raw = JSON.parse(fs.readFileSync(STATUS_LIKE_FILE, 'utf8'));
-      const now = Date.now();
-      for (const [id, ts] of Object.entries(raw || {})) {
-        if (typeof ts === 'number' && (now - ts) < STATUS_LIKE_TTL) statusActions.set(id, ts);
-      }
-    }
-  } catch {}
-  return statusActions;
-}
-
-function flushStatusActionsNow() {
-  try {
-    if (!statusActions) return;
-    const now = Date.now();
-    const out = {};
-    for (const [id, ts] of statusActions) {
-      if ((now - ts) < STATUS_LIKE_TTL) out[id] = ts;
-    }
-    fs.writeFileSync(STATUS_LIKE_FILE, JSON.stringify(out));
-  } catch {}
-}
-
-function saveStatusActionsSoon() {
-  if (statusActionsSaveTimer) return;
-  statusActionsSaveTimer = setTimeout(() => {
-    statusActionsSaveTimer = null;
-    flushStatusActionsNow();
-  }, 5000);
-}
-
-function pruneStatusActions() {
-  const now = Date.now();
-  for (const [id, ts] of statusActions) {
-    if ((now - ts) >= STATUS_LIKE_TTL) statusActions.delete(id);
-  }
-  while (statusActions.size > STATUS_LIKE_MAX) {
-    statusActions.delete(statusActions.keys().next().value);
-  }
-}
-
-async function processStatusUpdate(client, statusId, rawParticipant, keyExtras = {}) {
-  try {
-    if (!statusId || !rawParticipant) return;
-    if (String(rawParticipant).endsWith('@g.us')) return;
-    const st = getCachedSettingsSync() || {};
-    const autoviewOn = st.autoview === true || st.autoview === 'true' || st.autoview === 1;
-    const autolikeOn = st.autolike === true || st.autolike === 'true' || st.autolike === 1;
-    if (!autoviewOn && !autolikeOn) return;
-
-    const seen = loadStatusActions();
-    if (seen.has(statusId)) return;
-    seen.set(statusId, Date.now());
-    pruneStatusActions();
-    saveStatusActionsSoon();
-
-    let posterJid = rawParticipant;
-    if (String(rawParticipant).endsWith('@lid')) {
-      const lidNum = rawParticipant.split('@')[0].split(':')[0];
-      const cached = lidPhoneCache?.get(lidNum);
-      if (cached) {
-        const n = String(cached).replace(/\D/g, '');
-        if (n && n !== lidNum) posterJid = n + '@s.whatsapp.net';
-      } else {
-        posterJid = await resolveLidForStatus(client, rawParticipant).catch(() => rawParticipant);
-      }
-    }
-    if (!posterJid) posterJid = rawParticipant;
-
-    const botJid = client.decodeJid?.(client.user?.id) || client.user?.id || '';
-    if (posterJid && posterJid === botJid) return;
-
-    const doView = (jid) => {
-      if (!autoviewOn) return;
-      client.readMessages([{ ...keyExtras, remoteJid: 'status@broadcast', id: statusId, participant: jid }]).catch(() => {});
-    };
-    const doLike = (jid) => {
-      if (!autolikeOn) return;
-      try {
-        let emoji = st.autolikeemoji;
-        if (!emoji || emoji === 'random') {
-          const E = ['❤️', '🩶', '🔥', '🤍', '♦️', '🎉', '💚', '💯', '✨', '☢️', '😍', '🎊'];
-          emoji = E[Math.floor(Math.random() * E.length)];
-        }
-        client.sendMessage('status@broadcast',
-          { react: { text: emoji, key: { ...keyExtras, remoteJid: 'status@broadcast', id: statusId, participant: jid } } },
-          { statusJidList: [jid, botJid].filter(Boolean) }
-        ).catch(() => {});
-      } catch {}
-    };
-
-    doView(posterJid);
-    doLike(posterJid);
-    if (String(posterJid).endsWith('@lid')) {
-      resolveLidForStatus(client, rawParticipant).then((r) => {
-        if (r && !r.endsWith('@lid')) { doView(r); doLike(r); }
-      }).catch(() => {});
-    }
-  } catch {}
-}
+// messages.upsert). lib/statusEngine.js owns the whole pipeline: one
+// executor, per-status claims persisted to Session/status-likes.json (24h
+// TTL, so likes survive reconnects and restarts), the claim is RELEASED when
+// the like send fails so the next delivery can retry, and nothing swallows
+// errors silently. Set DEBUG_STATUS=1 for one log line per handled status.
+const statusEngine = createStatusEngine({
+  sessionDir: sessionName,
+  getSettings: getCachedSettingsSync,
+  resolveLid: resolveLidForStatus,
+  lidPhoneCache,
+});
 
 async function handleAutoViewStatus(sock, m) {
   if (!sock?.sessionConfig?.autoViewStatus) {
@@ -519,13 +417,13 @@ async function handleAutoViewStatus(sock, m) {
     }
   }
   const key = rawParticipant ? { ...m.key, participant: participantJid } : m.key;
-  sock.readMessages([key]).catch(() => {});
+  sock.readMessages([key]).catch((e) => console.error('[STATUS] view (messages.update) failed:', e?.message || e));
   if (participantJid === rawParticipant && rawParticipant && rawParticipant.endsWith('@lid')) {
     resolveLidForStatus(sock, rawParticipant).then(resolved => {
       if (resolved && resolved !== rawParticipant) {
-        sock.readMessages([{ ...m.key, participant: resolved }]).catch(() => {});
+        sock.readMessages([{ ...m.key, participant: resolved }]).catch((e) => console.error('[STATUS] resolved view failed:', e?.message || e));
       }
-    }).catch(() => {});
+    }).catch((e) => console.error('[STATUS] lid resolve (messages.update) failed:', e?.message || e));
   }
 }
 
@@ -775,30 +673,14 @@ async function startToxic() {
     client.sessionConfig = { autoViewStatus: settingss?.autoview === true || settingss?.autoview === 'true' || settingss?.autoview === 1 };
 
     client.ws.on('CB:status', (node) => {
-      try {
-        // The pinned Baileys fork does NOT decode top-level <status> stanzas
-        // into messages.upsert (it only acks them — see its handleChannelStatus),
-        // so for accounts that receive contact statuses as top-level stanzas
-        // this listener is the ONLY auto-view/like path. Verified stanza shape:
-        // from = the POSTER's personal JID (there is no participant attr);
-        // 'status@broadcast' + participant attr kept as a defensive legacy
-        // shape. Channels (@newsletter) and groups are decoded by the fork
-        // itself and must not be auto-liked here.
-        const _id = node?.attrs?.id || '';
-        const _from = node?.attrs?.from || '';
-        let _participant = '';
-        if (_from === 'status@broadcast') {
-          _participant = node?.attrs?.participant || '';
-        } else if (_from.endsWith('@s.whatsapp.net') || _from.endsWith('@lid')) {
-          _participant = _from;
-        } else {
-          return;
-        }
-        if (!_id || !_participant) return;
-        // statusActions dedupe (shared with the messages.upsert path) prevents
-        // double reactions when both paths deliver the same status id.
-        processStatusUpdate(client, _id, _participant).catch(() => {});
-      } catch {}
+      // The pinned Baileys fork does NOT decode top-level <status> stanzas
+      // into messages.upsert (it only acks them — see its handleChannelStatus),
+      // so this listener is the primary auto-view/like path for contact
+      // statuses. Stanza parsing, gating, dedupe and error logging live in
+      // lib/statusEngine.js. Bound here, exactly once per socket: startToxic()
+      // re-runs on every reconnect and tears down the previous socket
+      // (ws.removeAllListeners) before creating a new one.
+      statusEngine.handleStatusNode(client, node);
     });
 
     store.bind(client.ev);
@@ -960,15 +842,9 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
           }
 
           if ((mek.key.remoteJid === 'status@broadcast' || mek.key.remoteJidAlt === 'status@broadcast') && !mek.key.fromMe) {
-            if (!global._statusSeen) global._statusSeen = new Set();
-            const _sid = mek.key.id || '';
-            if (_sid && global._statusSeen.has(_sid)) continue;
-            if (_sid) {
-              global._statusSeen.add(_sid);
-              if (global._statusSeen.size > 300) global._statusSeen.delete(global._statusSeen.values().next().value);
-            }
-            const _rawP = mek.key.participantAlt || mek.key.participant || '';
-            processStatusUpdate(client, _sid, _rawP, { fromMe: false }).catch(() => {});
+            // Shared engine: gating, claim dedupe (per status id, across both
+            // delivery paths), send + error logging. Never throws here.
+            await statusEngine.handleUpsertStatus(client, mek);
             continue;
           }
 
@@ -1452,7 +1328,7 @@ app.listen(port, () => console.log(`Server running on port ${port}`));
 
 // Expose the status-likes flusher so the launcher (index.js) can persist
 // pending auto-status-like dedupe claims on SIGTERM/SIGINT before exit.
-globalThis.__flushStatusActions = flushStatusActionsNow;
+globalThis.__flushStatusActions = () => statusEngine.flush();
 
 startBackupInterval();
 startToxic();
