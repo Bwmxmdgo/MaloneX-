@@ -67,7 +67,7 @@ import { getBannedUsers, banUser, getSudoUsers, mapLidToPhone, getPhoneFromLid }
 import { createAnticall } from './lib/anticall.js';
 import { restoreFromGist, startBackupInterval } from './lib/dbBackup.js';
 import { getCachedSettings, getCachedSettingsSync, invalidateSettings } from './lib/settingsCache.js';
-import { createStatusEngine } from './lib/statusEngine.js';
+import { createRequire } from 'module';
 import { botname } from './config/settings.js';
 import { DateTime } from 'luxon';
 import { commands, totalCommands, commandsReady } from './handlers/commandHandler.js';
@@ -385,19 +385,43 @@ async function resolveLidForStatus(sock, rawLidJid) {
   return rawLidJid;
 }
 
-// ── Auto Status View/Like: shared engine + persistent dedupe ────────────────
-// Statuses arrive through two independent paths (raw CB:status stanzas and
-// messages.upsert). lib/statusEngine.js owns the whole pipeline: one
-// executor, per-status claims persisted to Session/status-likes.json (24h
-// TTL, so likes survive reconnects and restarts), the claim is RELEASED when
-// the like send fails so the next delivery can retry, and nothing swallows
-// errors silently. Set DEBUG_STATUS=1 for one log line per handled status.
-const statusEngine = createStatusEngine({
-  sessionDir: sessionName,
-  getSettings: getCachedSettingsSync,
-  resolveLid: resolveLidForStatus,
-  lidPhoneCache,
-});
+// ── Status auto-like/auto-view: shipped pipeline (lib/autolikestatus.cjs) ───
+// The provided CommonJS script owns the whole status pipeline: CB:status
+// stanzas and messages.upsert batches feed it, and it gates on the mapped
+// settings below. Node's CJS resolver does not try .cjs for the script's
+// extension-less require('./authorization'), so register the handler once
+// at boot — the script itself stays byte-for-byte untouched.
+const require = createRequire(import.meta.url);
+if (!require.extensions['.cjs']) require.extensions['.cjs'] = require.extensions['.js'];
+const { createStatusReactor, createStatusViewer, attachStatusStanzaListener, describeStatusError } = require('./lib/autolikestatus.cjs');
+
+// Shared completed-action state, module-level so it survives reconnects:
+// an already-liked/viewed status is never repeated on redelivery.
+const statusAutoState = new Map();
+
+// Map MaloneX settings to the keys the shipped script reads. Existing
+// setting keys and the .autolike/.autoview commands are untouched; values
+// are read fresh on every call. statusLikeEmojis '' makes the script use
+// its own default emoji.
+const getStatusPipelineSettings = () => {
+  const s = getCachedSettingsSync() || {};
+  const emoji = s.autolikeemoji;
+  return {
+    autoLikeStatus: s.autolike === true || s.autolike === 'true' || s.autolike === 1,
+    autoviewStatus: s.autoview === true || s.autoview === 'true' || s.autoview === 1,
+    statusLikeEmojis: typeof emoji === 'string' && emoji && emoji !== 'random' ? emoji : '',
+  };
+};
+
+const onStatusPipelineError = (error, stage) => {
+  console.log(`[STATUS] ${stage} error: ${describeStatusError(error)}`);
+};
+
+const onStatusDiagnostic = (stage, result, info) => {
+  if (!process.env.DEBUG_STATUS) return;
+  const extra = info ? ` received=${info.received} eligible=${info.eligible} queued=${info.queued}` : '';
+  console.log(`[STATUS] ${stage}: ${result}${extra}`);
+};
 
 async function handleAutoViewStatus(sock, m) {
   if (!sock?.sessionConfig?.autoViewStatus) {
@@ -514,6 +538,7 @@ async function startToxic() {
         global._toxicShuttingDown = true;
         global._toxicCurrentClient.ev.removeAllListeners();
         global._toxicCurrentClient.ws.removeAllListeners();
+        try { global._toxicCurrentClient.__statusAutoCleanup?.(); } catch {}
         try { global._toxicCurrentClient.end(new Error("Restarting client")); } catch (e) {}
         try { global._toxicCurrentClient.ws.close(); } catch (e) {}
       } catch (e) {} finally {
@@ -672,16 +697,27 @@ async function startToxic() {
 
     client.sessionConfig = { autoViewStatus: settingss?.autoview === true || settingss?.autoview === 'true' || settingss?.autoview === 1 };
 
-    client.ws.on('CB:status', (node) => {
-      // The pinned Baileys fork does NOT decode top-level <status> stanzas
-      // into messages.upsert (it only acks them — see its handleChannelStatus),
-      // so this listener is the primary auto-view/like path for contact
-      // statuses. Stanza parsing, gating, dedupe and error logging live in
-      // lib/statusEngine.js. Bound here, exactly once per socket: startToxic()
-      // re-runs on every reconnect and tears down the previous socket
-      // (ws.removeAllListeners) before creating a new one.
-      statusEngine.handleStatusNode(client, node);
+    // Status auto-like/view pipeline: one reactor + one viewer per socket.
+    // startToxic() re-runs on every reconnect after tearing down the previous
+    // socket (ws.removeAllListeners), so the CB:status listener never stacks.
+    const statusReactor = createStatusReactor(client, {
+      getSettings: getStatusPipelineSettings,
+      state: statusAutoState,
+      onError: onStatusPipelineError,
+      onDiagnostic: onStatusDiagnostic,
     });
+    const statusViewer = createStatusViewer(client, {
+      getSettings: getStatusPipelineSettings,
+      state: statusAutoState,
+      onError: onStatusPipelineError,
+      onDiagnostic: onStatusDiagnostic,
+    });
+    const detachStatusStanza = attachStatusStanzaListener(client, [statusReactor, statusViewer]);
+    client.__statusAutoCleanup = () => {
+      try { detachStatusStanza(); } catch {}
+      try { statusReactor.stop(); } catch {}
+      try { statusViewer.stop(); } catch {}
+    };
 
     store.bind(client.ev);
     try { crmstore.bind(client); } catch (e) { console.log("CRMStore bind:", e.message); }
@@ -826,6 +862,10 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
     client.ev.on("messages.upsert", async ({ messages, type }) => {
           global._toxicLastActivity = Date.now();
           if (!messages || !messages.length) return;
+          // Feed the whole batch to the status auto-like/view pipeline once;
+          // it filters status@broadcast messages itself and dedupes per id.
+          statusReactor.handleUpsert({ messages });
+          statusViewer.handleUpsert({ messages });
           for (const mek of messages) {
         try {
           if (!mek || !mek.key) continue;
@@ -841,10 +881,9 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
             continue;
           }
 
-          if ((mek.key.remoteJid === 'status@broadcast' || mek.key.remoteJidAlt === 'status@broadcast') && !mek.key.fromMe) {
-            // Shared engine: gating, claim dedupe (per status id, across both
-            // delivery paths), send + error logging. Never throws here.
-            await statusEngine.handleUpsertStatus(client, mek);
+          if (mek.key.remoteJid === 'status@broadcast' || mek.key.remoteJidAlt === 'status@broadcast') {
+            // Statuses are handled by the status reactor/viewer (batch feed
+            // above); skip command processing for own and others' statuses.
             continue;
           }
 
@@ -886,7 +925,6 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
           }
           const settings = getCachedSettingsSync();
           const { autolike, autoview, presence, autolikeemoji } = settings;
-          try { client.sessionConfig.autoViewStatus = autoview === true || autoview === 'true' || autoview === 1; } catch {}
           if (remoteJid === "status@broadcast") {
             // own status — auto view/like only apply to other people's statuses
             continue;
@@ -1037,11 +1075,8 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
     client.ev.on("messages.update", (updates) => {
       Promise.all(updates.map(async (update) => {
         try {
-          if (update.key && update.key.remoteJid === "status@broadcast" && update.update?.messageStubType === 1) {
-            const settings = await getCachedSettings();
-            client.sessionConfig.autoViewStatus = settings?.autoview === true || settings?.autoview === 'true' || settings?.autoview === 1;
-            await handleAutoViewStatus(client, { key: update.key }).catch(() => {});
-          }
+          // Status view receipts are handled by the status viewer pipeline;
+          // the old per-receipt auto-view path was removed with it.
         } catch (e) {}
       })).catch(() => {});
     });
@@ -1114,6 +1149,12 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
         if (global._toxicDrainInterval) { clearInterval(global._toxicDrainInterval); global._toxicDrainInterval = null; }
         if (global._toxicDrainTimer) { clearTimeout(global._toxicDrainTimer); global._toxicDrainTimer = null; }
         if (global._toxicGhost) { clearInterval(global._toxicGhost); global._toxicGhost = null; }
+      }
+
+      if (connection === "close") {
+        // Stop this socket's status auto-like/view pipeline and detach its
+        // CB:status listener so a reconnect never stacks listeners.
+        try { client.__statusAutoCleanup?.(); } catch {}
       }
 
       if (connection === "open") {
@@ -1325,10 +1366,6 @@ app.use(express.static('public'));
 app.get("/", (req, res) => { res.sendFile(path.join(__dirname, 'public', 'index.html')); });
 app.get("/health", (req, res) => res.json({ status: "ok", uptime: process.uptime() }));
 app.listen(port, () => console.log(`Server running on port ${port}`));
-
-// Expose the status-likes flusher so the launcher (index.js) can persist
-// pending auto-status-like dedupe claims on SIGTERM/SIGINT before exit.
-globalThis.__flushStatusActions = () => statusEngine.flush();
 
 startBackupInterval();
 startToxic();
