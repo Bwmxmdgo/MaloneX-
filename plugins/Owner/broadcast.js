@@ -34,13 +34,16 @@ let txt = `${legacyCard(`BROADCAST`, `Message: ${text}
 
 Written by: ${pushname}`)}` 
 
-await client.sendMessage(i, { 
-                 image: { 
-                     url: "https://qu.ax/XxQwp.jpg" 
+await client.sendMessage(i, {
+                 image: {
+                     url: "https://qu.ax/XxQwp.jpg"
                  }, mentions: participants.map(a => a.id),
-                 caption: `${txt}` 
-             }) 
-         } 
+                 caption: `${txt}`
+             })
+// pace the loop: back-to-back sends to every group are a WhatsApp
+// rate-limit / ban vector; 1.5s per group keeps the same feature
+await new Promise(r => setTimeout(r, 1500));
+         }
 await sendInteractive(client, m, `${legacyCard(`DONE`, `Message sent across all groups.`)}`);
 })
 
