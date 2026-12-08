@@ -1330,7 +1330,8 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
       for await (const chunk of stream) buffer = Buffer.concat([buffer, chunk]);
       let type = await FileType.fromBuffer(buffer);
       const trueFileName = attachExtension && type?.ext ? (filename + '.' + type.ext) : filename;
-      fs.writeFileSync(trueFileName, buffer);
+      // async write: a multi-MB media save must not block the event loop
+      await fs.promises.writeFile(trueFileName, buffer);
       return trueFileName;
     };
 
