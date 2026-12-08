@@ -711,6 +711,10 @@ async function startToxic() {
       state: statusAutoState,
       onError: onStatusPipelineError,
       onDiagnostic: onStatusDiagnostic,
+      // Pace read receipts like reactions (the viewer's own default is 0):
+      // after a reconnect catch-up the queue would otherwise fire readMessages
+      // for the whole backlog in an unbounded burst.
+      minInterval: 2000,
     });
     const detachStatusStanza = attachStatusStanzaListener(client, [statusReactor, statusViewer]);
     client.__statusAutoCleanup = () => {
