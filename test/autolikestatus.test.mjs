@@ -204,6 +204,25 @@ await t('WIRING PROOF: one shared state Map would silence the viewer — bot.js 
     assert.strictEqual(c2.views.length, 1, 'viewer works with two Maps');
 });
 
+await t('GUARD: bot.js wiring passes DIFFERENT state Maps to reactor and viewer', () => {
+    const fs = require('fs');
+    const src = fs.readFileSync(new URL('./../bot.js', import.meta.url), 'utf8');
+    const grab = (name) => {
+        const m = src.match(new RegExp(`createStatus${name}\\(client,\\s*\\{[\\s\\S]{0,300}?state:\\s*([A-Za-z_$][\\w$]*)`));
+        assert.ok(m, `could not find the state: option passed to createStatus${name} in bot.js`);
+        return m[1];
+    };
+    const likeState = grab('Reactor');
+    const viewState = grab('Viewer');
+    assert.notStrictEqual(likeState, viewState,
+        `bot.js passes the SAME state Map (${likeState}) to reactor and viewer — the reactor records the status id first, so the viewer skips it and auto view only works when auto like is on`);
+    // Both Maps must be module-level consts so state survives reconnects.
+    for (const id of [likeState, viewState]) {
+        assert.ok(new RegExp(`^const ${id} = new Map\\(\\);`, 'm').test(src),
+            `${id} must be declared as a module-level "const ${id} = new Map();" so it survives reconnects`);
+    }
+});
+
 console.log(out.join('\n'));
 console.log(`\n${passed}/${passed + failed} autolikestatus tests passed`);
 process.exit(failed ? 1 : 0);

@@ -395,9 +395,15 @@ const require = createRequire(import.meta.url);
 if (!require.extensions['.cjs']) require.extensions['.cjs'] = require.extensions['.js'];
 const { createStatusReactor, createStatusViewer, attachStatusStanzaListener, describeStatusError } = require('./lib/autolikestatus.cjs');
 
-// Shared completed-action state, module-level so it survives reconnects:
-// an already-liked/viewed status is never repeated on redelivery.
-const statusAutoState = new Map();
+// Completed-action state for the status pipeline, module-level so both
+// survive reconnects: an already-liked/viewed status is never repeated on
+// redelivery. These MUST stay two separate Maps: the reactor records every
+// status id it processes (even with autolike off), and the viewer skips any
+// id already in its state. A shared Map would make the viewer silently drop
+// everything the reactor saw, so auto view would only ever run when auto
+// like also ran.
+const statusLikeState = new Map();
+const statusViewState = new Map();
 
 // Map MaloneX settings to the keys the shipped script reads. Existing
 // setting keys and the .autolike/.autoview commands are untouched; values
@@ -702,13 +708,13 @@ async function startToxic() {
     // socket (ws.removeAllListeners), so the CB:status listener never stacks.
     const statusReactor = createStatusReactor(client, {
       getSettings: getStatusPipelineSettings,
-      state: statusAutoState,
+      state: statusLikeState,
       onError: onStatusPipelineError,
       onDiagnostic: onStatusDiagnostic,
     });
     const statusViewer = createStatusViewer(client, {
       getSettings: getStatusPipelineSettings,
-      state: statusAutoState,
+      state: statusViewState,
       onError: onStatusPipelineError,
       onDiagnostic: onStatusDiagnostic,
       // Pace read receipts like reactions (the viewer's own default is 0):
