@@ -687,14 +687,24 @@ async function startToxic() {
       console.log(!_envSession
         ? '📱 No SESSION configured — set the SESSION environment variable in your hosting panel (the session ID from the pairing site) and restart, or use the pairing code below. Requesting pairing code...'
         : '📱 SESSION is set but no valid session was written to disk — the session ID was rejected (see the session loader messages above). Requesting pairing code...');
-      setTimeout(async () => {
-        try {
-          const code = await client.requestPairingCode(DEV_NUMBER);
-          console.log('🔐 PAIRING CODE:', code);
-        } catch (err) {
-          console.log('❌ Pairing code error:', err.message);
-        }
-      }, 3000);
+      // Pair the deployer's own number, never the developer's: DEV_NUMBER
+      // stays hardcoded for owner features, but a pairing request is only
+      // made for the host's own env number (PAIRING_NUMBER, or OWNER_NUMBER
+      // as fallback). Hosts that set neither get no request at all, so
+      // deployments without a SESSION stop prompting the developer's phone.
+      const _pairNumber = String(process.env.PAIRING_NUMBER || process.env.OWNER_NUMBER || '').replace(/\D/g, '');
+      if (_pairNumber.length < 8) {
+        console.log('📵 No pairing request was sent — add your SESSION from the pairing site, or set PAIRING_NUMBER=<your number with country code, digits only> in your hosting panel.');
+      } else {
+        setTimeout(async () => {
+          try {
+            const code = await client.requestPairingCode(_pairNumber);
+            console.log('🔐 PAIRING CODE:', code);
+          } catch (err) {
+            console.log('❌ Pairing code error:', err.message);
+          }
+        }, 3000);
+      }
     }
 
     if (client?.ev && typeof client.ev.buffer === 'function') {
