@@ -1,9 +1,10 @@
+import { legacyCard } from '../../lib/brand.js';
+
 const Ownermiddleware = async (context, next) => {
     const { m, Owner } = context;
 
     if (!Owner) {
-        return m.reply(`╭─❏ 「 Aᴄᴄᴇss Dᴇɴɪᴇᴅ」
-│ This command is restricted\n│ to the bot owner.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return m.reply(legacyCard('ACCESS DENIED', 'This command is restricted to the bot owner.'));
     }
 
     await next();

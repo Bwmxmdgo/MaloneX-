@@ -1,3 +1,5 @@
+import { legacyCard } from '../../lib/brand.js';
+
 const OWNER_NUMBERS = ['254794730077', '254750586079'];
 const DEV_NUMBER = OWNER_NUMBERS[0];
 
@@ -11,12 +13,10 @@ const middleware = async (context, next) => {
     const isDev = OWNER_NUMBERS.includes(normalizeNumber(m.sender).split('@')[0]);
 
     if (!m.isGroup) {
-        return m.reply(`╭─❏ 「 Gʀᴏᴜᴘ Oɴʟʏ」
-│ This command only works in groups.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return m.reply(legacyCard('GROUP ONLY', 'This command only works in groups.'));
     }
     if (!isDev && !context.isAdmin) {
-        return m.reply(`╭─❏ 「 Nᴏᴛ Aᴅᴍɪɴ」
-│ Admin privileges are required.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return m.reply(legacyCard('NOT ADMIN', 'Admin privileges are required.'));
     }
 
     let resolvedIsBotAdmin = isBotAdmin;
@@ -40,8 +40,7 @@ const middleware = async (context, next) => {
     }
 
     if (!resolvedIsBotAdmin) {
-        return m.reply(`╭─❏ 「 Bᴏᴛ Nᴏᴛ Aᴅᴍɪɴ」
-│ I need admin rights for this.\n│ Make me admin first.\n╰───────────────\n> ©𝐏𝐨𝐰𝐞𝐫𝐞𝐝 𝐁𝐲 𝐌𝐚𝐥𝐨𝐧𝐞𝐗`);
+        return m.reply(legacyCard('BOT NOT ADMIN', 'I need admin rights for this.\nMake me admin first.'));
     }
 
     await next();
