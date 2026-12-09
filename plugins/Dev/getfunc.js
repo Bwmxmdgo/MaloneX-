@@ -22,7 +22,8 @@ export default async (context) => {
 
     if (!DEVELOPER.includes(normalizeNumber(m.sender))) {
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-        return await sendInteractive(client, m, `${legacyCard(`ACCESS DENIED`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+        return await sendInteractive(client, m, `${legacyCard(`ACCESS DENIED`, `
 This command is restricted to the bot owner.`)}`);
     }
 
@@ -30,7 +31,8 @@ This command is restricted to the bot owner.`)}`);
         let files = [];
         try { const entries = await fs.readdir(FEATURES_DIR); files = entries.filter(f => f.endsWith('.js')); } catch {}
         const fileList = files.map(f => `${legacyCard(`GETFUNC`, `• ${f.replace('.js', '')}`)}`).join('\n');
-        return await sendInteractive(client, m, `${legacyCard(`GETFUNC`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+        return await sendInteractive(client, m, `${legacyCard(`GETFUNC`, `
 Usage: ${prefix}getfunc <name>
 
 Available features:
@@ -65,13 +67,15 @@ Size: ${data.length} chars`)}`
             let files = [];
             try { const entries = await fs.readdir(FEATURES_DIR); files = entries.filter(f => f.endsWith('.js')); } catch {}
             const fileList = files.map(f => `${legacyCard(`GETFUNC`, `• ${f.replace('.js', '')}`)}`).join('\n');
-            return await sendInteractive(client, m, `${legacyCard(`NOT FOUND`, `            await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+            await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+            return await sendInteractive(client, m, `${legacyCard(`NOT FOUND`, `
 "${funcName}" not found in features/.
 
 Available:
 ${fileList || '│ (none found)'}`)}`);
         }
-        return await sendInteractive(client, m, `${legacyCard(`ERROR`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+        return await sendInteractive(client, m, `${legacyCard(`ERROR`, `
 Error reading file: ${err.message}`)}`);
     }
 };

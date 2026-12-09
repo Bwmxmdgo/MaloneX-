@@ -10,8 +10,8 @@ export default {
         const { client, m } = context;
         const result = Math.random() < 0.5 ? '🪙 Heads' : '🪙 Tails';
         await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-        return sendInteractive(client, m, `${legacyCard(`COIN FLIP`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-
+        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+        return sendInteractive(client, m, `${legacyCard(`COIN FLIP`, `
 ${result}
 
 There. Decision made.`)}`);

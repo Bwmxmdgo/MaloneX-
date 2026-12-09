@@ -13,9 +13,8 @@ export default {
         const rolls = Array.from({ length: count }, () => Math.floor(Math.random() * 6) + 1);
         const total = rolls.reduce((a, b) => a + b, 0);
         const diceDisplay = rolls.map(r => ['⚀','⚁','⚂','⚃','⚄','⚅'][r-1]).join(' ');
-        await client.sendMessage(m.chat, { react: { text: '⌛', key: m.reactKey } });
-        return sendInteractive(client, m, `${legacyCard(`DICE ROLL`, `        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
-
+        await client.sendMessage(m.chat, { react: { text: '✅', key: m.reactKey } }).catch(() => {});
+        return sendInteractive(client, m, `${legacyCard(`DICE ROLL`, `
 🎲 ${diceDisplay}
 🔢 Rolls: [${rolls.join(', ')}]
 ➕ Total: ${total}`)}`);
