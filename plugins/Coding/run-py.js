@@ -15,7 +15,7 @@ async function runCode() {
     let result = await python.runSource(code);
     console.log(result);
     sendInteractive(client, m, `${legacyCard(`PYTHON OUTPUT`, `${result.stdout || 'No output'}
-${result.stderr ? '│ stderr: ' + result.stderr + '\n' : ''}━━━━━━━━━━━━━━━━━━━━`)}`);
+${result.stderr ? '│ stderr: ' + result.stderr : ''}`)}`);
   } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     console.log(err);

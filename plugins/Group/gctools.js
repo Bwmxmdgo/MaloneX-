@@ -5,13 +5,7 @@ import { ButtonV2 } from '@whiskeysockets/baileys';
 
 import { legacyCard } from '../../lib/brand.js';
 
-const H = (title) => `${legacyCard(`${title}`, `├`)}`;
-const F = `━━━━━━━━━━━━━━━━━━━━
-> 👑 *MaloneX*`;
-const box = (title, lines) => `${H(title)}
-${lines.map(l => `│ ${l}`).join('\n')}
-
-${F}`;
+const box = (title, lines) => `${legacyCard(`${title}`, `${Array.isArray(lines) ? lines.join('\n') : lines}`)}`;
 
 async function sendSelectButtons(client, m, fq, bodyText, title, rows) {
     const _dev = await getDeviceMode();

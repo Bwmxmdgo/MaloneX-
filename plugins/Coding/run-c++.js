@@ -15,7 +15,7 @@ async function runCode() {
     let result = await cpp.runSource(code);
     console.log(result);
     sendInteractive(client, m, `${legacyCard(`C++ OUTPUT`, `${result.stdout || 'No output'}
-${result.stderr ? '│ stderr: ' + result.stderr + '\n' : ''}━━━━━━━━━━━━━━━━━━━━`)}`);
+${result.stderr ? '│ stderr: ' + result.stderr : ''}`)}`);
   } catch (err) {
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
     console.log(err);
