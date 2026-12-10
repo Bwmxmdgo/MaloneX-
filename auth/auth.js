@@ -15,6 +15,9 @@ function looksLikeCreds(obj) {
     return obj && typeof obj === 'object' && (obj.me || obj.signedIdentityKey || obj.noiseKey || obj.signedPreKey);
 }
 
+// True when two credential blobs belong to the SAME linked WhatsApp device.
+// Exported for bot.js, which reconciles the SQLite auth store against
+// creds.json when the operator rotates the SESSION env to a new device.
 function sameLinkedDevice(a, b) {
     try {
         if (!a || !b) return false;
@@ -181,4 +184,5 @@ async function authenticationn() {
     }
 }
 
+export { looksLikeCreds, sameLinkedDevice };
 export default authenticationn;

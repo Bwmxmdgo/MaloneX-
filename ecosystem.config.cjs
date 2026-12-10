@@ -3,7 +3,10 @@ module.exports = {
     name: 'malonex',
     script: 'index.js',
     interpreter: 'node',
-    node_args: '--experimental-specifier-resolution=node',
+    // No node_args: every relative import in this project carries its .js
+    // extension, so the experimental specifier-resolution flag is unnecessary
+    // and newer Node builds reject unknown flags — the default resolution is
+    // correct everywhere.
     instances: 1,
     autorestart: true,
     watch: false,

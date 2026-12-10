@@ -60,7 +60,7 @@ import express from 'express';
 import PhoneNumber from 'awesome-phonenumber';
 import { imageToWebp, videoToWebp, writeExifImg, writeExifVid } from './lib/exif.js';
 import { isUrl, generateMessageTag, getBuffer, getSizeMedia, fetchJson, sleep } from './lib/botFunctions.js';
-import authenticationn from './auth/auth.js';
+import authenticationn, { sameLinkedDevice } from './auth/auth.js';
 import { smsg } from './handlers/smsg.js';
 import { rememberPoll } from './lib/pollSecrets.js';
 import { getBannedUsers, banUser, getSudoUsers, mapLidToPhone, getPhoneFromLid } from './database/config.js';
@@ -577,7 +577,20 @@ async function startToxic() {
         version = [2, 3000, 1015901307];
         console.log('⚠️ [VERSION] Failed to fetch Baileys version, using fallback:', version.join('.'));
     }
-    const { saveCreds, state } = await useSqliteAuthState(sessionName, { migrateFromFolder: sessionName });
+    let { saveCreds, state } = await useSqliteAuthState(sessionName, { migrateFromFolder: sessionName });
+    // SESSION rotation: authenticationn() re-seeds creds.json from the SESSION
+    // env, but the SQLite store wins once it exists — migrateFromFolder only
+    // runs on an empty store, so a rotated session would never take effect.
+    // When the disk creds belong to a different linked device than the store,
+    // rebuild the store from the folder once.
+    try {
+      const _credsPath = path.join(sessionName, 'creds.json');
+      if (fs.existsSync(_credsPath) && !sameLinkedDevice(JSON.parse(fs.readFileSync(_credsPath, 'utf8')), state?.creds)) {
+        console.log('🔄 SESSION changed — rebuilding the local auth store from the new session…');
+        fs.rmSync(path.join(sessionName, 'auth.db'), { force: true });
+        ({ saveCreds, state } = await useSqliteAuthState(sessionName, { migrateFromFolder: sessionName }));
+      }
+    } catch (e) { console.log('⚠️ [AUTH] store reconciliation skipped:', e?.message || e); }
     try { console.log('🔐 Session state: ' + (state?.creds?.registered ? 'registered session available ✅' : 'no registered session yet (new setup, or the SESSION value was rejected — see session loader messages above)')); } catch {}
 
     if (state && state.creds) {
@@ -682,7 +695,13 @@ async function startToxic() {
       }
     });
 
-    if (!fs.existsSync(path.join(sessionName, 'creds.json'))) {
+    // Pairing is only needed when NO usable session exists anywhere: neither a
+    // registered session in the SQLite auth store (paired earlier, e.g. via
+    // pairing code — creds.json is never written in that flow) nor a creds.json
+    // seeded from the SESSION env. Checking only the file made every restart
+    // after a successful pairing look like a fresh setup and re-request device
+    // linking.
+    if (!state?.creds?.registered && !fs.existsSync(path.join(sessionName, 'creds.json'))) {
       const _envSession = (process.env.SESSION || '').trim();
       console.log(!_envSession
         ? '📱 No SESSION configured — set the SESSION environment variable in your hosting panel (the session ID from the pairing site) and restart, or set PAIRING_NUMBER to request a pairing code.'
@@ -1256,39 +1275,32 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
         global._toxicCurrentClient = null;
 
         if (reason === DisconnectReason.loggedOut || reason === 401) {
-          global._toxicShuttingDown = true;
-          if (global._toxicReconnectTimer) { clearTimeout(global._toxicReconnectTimer); global._toxicReconnectTimer = null; }
+          // Clear the invalid stored session so the next attempt starts clean
+          // (the SESSION env, if set, re-seeds creds.json on the retry boot).
           try { fs.rmSync(sessionName, { recursive: true, force: true }); } catch (e) {}
           invalidateSettingsCache();
           console.log(chalk.red(legacyCard(`SESSION LOGGED OUT`, ``)));
           console.log(chalk.red('The WhatsApp session is no longer valid (401 / logged out).'));
-          console.log(chalk.yellow('Generate a fresh SESSION, set it, then start the bot again.'));
-          console.log(chalk.red('Stopping now to avoid an endless reconnect loop.'));
-          console.log(chalk.red('━━━━━━━━━━━━━━━━━━━━\n'));
-          setTimeout(() => process.exit(0), 1500);
+          console.log(chalk.yellow('Set a fresh SESSION (or pair again via PAIRING_NUMBER), then restart the bot.'));
+          console.log(chalk.yellow('Retrying in 10 minutes — the web service stays up instead of crashing into a restart loop.'));
+          if (!global._toxicReconnectTimer) global._toxicReconnectTimer = setTimeout(() => { global._toxicReconnectTimer = null; startToxic(); }, 600000);
           return;
         }
 
         if (reason === DisconnectReason.connectionReplaced || reason === 440) {
-          global._toxicShuttingDown = true;
-          if (global._toxicReconnectTimer) { clearTimeout(global._toxicReconnectTimer); global._toxicReconnectTimer = null; }
           console.log(chalk.red(legacyCard(`SESSION REPLACED`, ``)));
           console.log(chalk.red('Another instance is connected with this same SESSION (440).'));
-          console.log(chalk.yellow('Stop any other deployment using it. Exiting this one.'));
-          console.log(chalk.red('━━━━━━━━━━━━━━━━━━━━\n'));
-          setTimeout(() => process.exit(0), 1500);
+          console.log(chalk.yellow('Stop any other deployment using it, or keep only one running. Retrying in 5 minutes —'));
+          console.log(chalk.yellow('when the other instance stops, this one recovers automatically instead of crash-looping.'));
+          if (!global._toxicReconnectTimer) global._toxicReconnectTimer = setTimeout(() => { global._toxicReconnectTimer = null; startToxic(); }, 300000);
           return;
         }
 
         if (reason === DisconnectReason.forbidden || reason === 403) {
-          global._toxicShuttingDown = true;
-          if (global._toxicReconnectTimer) { clearTimeout(global._toxicReconnectTimer); global._toxicReconnectTimer = null; }
           console.log(chalk.red(legacyCard(`CONNECTION FORBIDDEN`, ``)));
           console.log(chalk.red('WhatsApp refused the connection (403) — the account may be banned or blocked.'));
-          console.log(chalk.yellow('Resolve the account issue first, then start the bot again.'));
-          console.log(chalk.red('Stopping now to avoid an endless reconnect loop.'));
-          console.log(chalk.red('━━━━━━━━━━━━━━━━━━━━\n'));
-          setTimeout(() => process.exit(0), 1500);
+          console.log(chalk.yellow('Resolve the account issue first. Retrying in 30 minutes — the web service stays up.'));
+          if (!global._toxicReconnectTimer) global._toxicReconnectTimer = setTimeout(() => { global._toxicReconnectTimer = null; startToxic(); }, 1800000);
           return;
         }
 

@@ -6,10 +6,11 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
-    "prestart": "node patch-baileys.js"
+    "prestart": "node patch-baileys.js",
+    "postinstall": "node lib/bootPatch-cli.mjs"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": "22.x"
   },
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "1.1.0",
