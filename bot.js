@@ -1201,6 +1201,7 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
         global._toxicSeenIds = new Map();
         global._toxicRealTime = false;
         reconnectAttempts = 0;
+        global._toxic401Count = 0;
         global._toxicLastActivity = Date.now();
         if (!followed) {
           followed = true;
@@ -1275,15 +1276,25 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
         global._toxicCurrentClient = null;
 
         if (reason === DisconnectReason.loggedOut || reason === 401) {
-          // Clear the invalid stored session so the next attempt starts clean
-          // (the SESSION env, if set, re-seeds creds.json on the retry boot).
-          try { fs.rmSync(sessionName, { recursive: true, force: true }); } catch (e) {}
+          // WhatsApp rejected this device. The stored session is NOT deleted:
+          // wiping it here is what used to lose the session across restarts
+          // (panels that drop env vars could never recover it), and re-seeding
+          // the same SESSION made two deployments fight over the connection —
+          // each reconnect displacing the other, ending in another 401 about
+          // a minute later. The stored creds stay on disk untouched.
+          global._toxic401Count = (global._toxic401Count || 0) + 1;
           invalidateSettingsCache();
           console.log(chalk.red(legacyCard(`SESSION LOGGED OUT`, ``)));
-          console.log(chalk.red('The WhatsApp session is no longer valid (401 / logged out).'));
-          console.log(chalk.yellow('Set a fresh SESSION (or pair again via PAIRING_NUMBER), then restart the bot.'));
-          console.log(chalk.yellow('Retrying in 10 minutes — the web service stays up instead of crashing into a restart loop.'));
-          if (!global._toxicReconnectTimer) global._toxicReconnectTimer = setTimeout(() => { global._toxicReconnectTimer = null; startToxic(); }, 600000);
+          console.log(chalk.red('WhatsApp rejected this connection (401 / logged out).'));
+          console.log(chalk.red('Most common cause: ANOTHER deployment (or an open pairing site) is connected with the same session — keep only ONE deployment per SESSION.'));
+          console.log(chalk.yellow('The stored session was kept on disk — nothing was deleted.'));
+          if ((global._toxic401Count || 0) <= 2) {
+            console.log(chalk.yellow(`Retrying in 10 minutes (401 retry ${global._toxic401Count} of 2) — the web service stays up.`));
+            if (!global._toxicReconnectTimer) global._toxicReconnectTimer = setTimeout(() => { global._toxicReconnectTimer = null; startToxic(); }, 600000);
+          } else {
+            console.log(chalk.yellow('Stopping WhatsApp retries after repeated 401s — the web service stays up.'));
+            console.log(chalk.yellow('To recover: keep only ONE deployment for this session, then either set a fresh SESSION env and restart, or delete the Session folder and pair again via PAIRING_NUMBER.'));
+          }
           return;
         }
 

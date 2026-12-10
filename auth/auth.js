@@ -72,7 +72,14 @@ async function authenticationn() {
         }
 
         if (!sessionData || sessionData === 'zokk') {
-            console.log('⚠️ No session detected! — set the SESSION environment variable in your hosting panel (the session ID from the pairing site), or paste your session ID in session.json. This message only shows up in the server/host logs, not in WhatsApp.');
+            if (fs.existsSync(credsPath)) {
+                // Env vars are not always durable across panel restarts — a
+                // stored session keeps working without the env var, so this
+                // is normal recovery, not a problem.
+                console.log('✅ SESSION env not set this boot — using the session already stored on disk (Session/creds.json + auth.db). The session survives restarts even when the panel drops env vars.');
+            } else {
+                console.log('⚠️ No session detected! — set the SESSION environment variable in your hosting panel (the session ID from the pairing site), or paste your session ID in session.json. This message only shows up in the server/host logs, not in WhatsApp.');
+            }
             return;
         }
 
