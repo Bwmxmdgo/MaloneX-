@@ -685,8 +685,8 @@ async function startToxic() {
     if (!fs.existsSync(path.join(sessionName, 'creds.json'))) {
       const _envSession = (process.env.SESSION || '').trim();
       console.log(!_envSession
-        ? '📱 No SESSION configured — set the SESSION environment variable in your hosting panel (the session ID from the pairing site) and restart, or use the pairing code below. Requesting pairing code...'
-        : '📱 SESSION is set but no valid session was written to disk — the session ID was rejected (see the session loader messages above). Requesting pairing code...');
+        ? '📱 No SESSION configured — set the SESSION environment variable in your hosting panel (the session ID from the pairing site) and restart, or set PAIRING_NUMBER to request a pairing code.'
+        : '📱 SESSION is set but no valid session was written to disk — the session ID was rejected (see the session loader messages above). Set a valid SESSION or PAIRING_NUMBER to request a pairing code.');
       // Pair the deployer's own number, never the developer's: DEV_NUMBER
       // stays hardcoded for owner features, but a pairing request is only
       // made for the host's own env number (PAIRING_NUMBER, or OWNER_NUMBER

@@ -7,10 +7,10 @@ module.exports = {
     instances: 1,
     autorestart: true,
     watch: false,
-    max_memory_restart: '512M',
-    error_file: '/dev/null',
-    out_file: '/dev/null',
-    log_file: '/dev/null',
+    max_memory_restart: '800M',
+    // No error_file/out_file overrides: PM2's default ~/.pm2/logs/malonex-*.log
+    // keep startup crashes and runtime errors visible (never pipe to /dev/null —
+    // hidden logs made panel deployments undiagnosable).
     merge_logs: false,
     env: {
       NODE_ENV: 'production'
