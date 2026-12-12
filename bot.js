@@ -77,6 +77,7 @@ import toxic from './src/MaloneX.js';
 import antibot from './features/antibot.js';
 import './features/cleanup.js';
 import ffmpegInstaller from '@ffmpeg-installer/ffmpeg';
+import { createPairingGuard } from './lib/pairingGuard.js';
 
 process.env.FFMPEG_PATH = ffmpegInstaller.path;
 
@@ -475,6 +476,13 @@ if (global._toxicIsStarting === undefined) global._toxicIsStarting = false;
 if (global._toxicReconnectTimer === undefined) global._toxicReconnectTimer = null;
 if (global._toxicShuttingDown === undefined) global._toxicShuttingDown = false;
 
+// Bounds pairing-code requests so an unregistered deployment (missing or
+// rejected SESSION with PAIRING_NUMBER/OWNER_NUMBER set) cannot push an
+// "Enter code to link new device" notification to the target phone on every
+// reconnect iteration. Cooldown + hard cap, persisted across respawns.
+// See lib/pairingGuard.js for the policy and log privacy rules.
+global.__pairingGuard = createPairingGuard({ stateFile: path.join(sessionName, 'pairing-guard.json') });
+
 async function startToxic() {
   if (global._toxicIsStarting) return;
   global._toxicIsStarting = true;
@@ -714,10 +722,17 @@ async function startToxic() {
       const _pairNumber = String(process.env.PAIRING_NUMBER || process.env.OWNER_NUMBER || '').replace(/\D/g, '');
       if (_pairNumber.length < 8) {
         console.log('📵 No pairing request was sent — add your SESSION from the pairing site, or set PAIRING_NUMBER=<your number with country code, digits only> in your hosting panel.');
+      } else if (!global.__pairingGuard.canRequest('startToxic boot (no registered session)')) {
+        // Suppressed by the guard: the honest reason is already logged and
+        // the phone will not receive another device-link push from this loop.
+        // A valid SESSION (or clearing the guard state) restarts pairing.
       } else {
         setTimeout(async () => {
           try {
             const code = await client.requestPairingCode(_pairNumber);
+            // Count only ACCEPTED requests: a resolution means WhatsApp sent
+            // the device-link notification (counting policy in the guard).
+            global.__pairingGuard.markRequested('startToxic boot (no registered session)', _pairNumber);
             console.log('🔐 PAIRING CODE:', code);
           } catch (err) {
             console.log('❌ Pairing code error:', err.message);
