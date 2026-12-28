@@ -41,7 +41,8 @@ export default async (context) => {
 
         await client.sendMessage(m.chat, { react: { text: "✅", key: m.reactKey } });
     } catch (error) {
-        await client.sendMessage(m.chat, { react: { text: "❌", key: m.reactKey } });
-        sendInteractive(client, m, `${legacyCard(`APK ERROR`, `APK download failed, not my problem.`)}` + error + '');
+        console.error('apk error:', error);
+        await client.sendMessage(m.chat, { react: { text: "❌", key: m.reactKey } }).catch(() => {});
+        sendInteractive(client, m, `${legacyCard(`APK ERROR`, `Could not fetch that app right now — the app store provider didn't respond. Try again later.`)}`);
     }
 };

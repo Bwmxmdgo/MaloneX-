@@ -24,6 +24,6 @@ export default async (context) => {
   } catch (e) {
     console.error('terabox error:', e);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, fmt(`Could not fetch that media right now. Please try again later.`));
+    sendInteractive(client, m, fmt(`Terabox downloads are not available right now — no download provider currently delivers Terabox links. Nothing was downloaded. Try again later.`));
   }
 };

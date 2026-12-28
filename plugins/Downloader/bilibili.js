@@ -23,6 +23,6 @@ export default async (context) => {
   } catch (e) {
     console.error('bilibili error:', e);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, fmt(`Could not fetch that media right now. Please try again later.`));
+    sendInteractive(client, m, fmt(`Bilibili downloads are not available right now — no download provider currently delivers Bilibili links. Nothing was downloaded. Try again later.`));
   }
 };

@@ -39,7 +39,7 @@ Author: ${media.raw?.author?.name || media.raw?.author || 'Unknown'}`)
     } catch (e) {
       console.error('capcut error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      sendInteractive(client, m, fmt('Failed to download. Check the link and try again.'));
+      sendInteractive(client, m, fmt(`CapCut downloads are not available right now — every download provider for CapCut is failing at the moment. Nothing was downloaded. Try again later.`));
     }
   }
 };

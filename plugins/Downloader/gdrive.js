@@ -24,6 +24,6 @@ export default async (context) => {
   } catch (e) {
     console.error('gdrive error:', e);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, fmt(`Could not fetch that media right now. Please try again later.`));
+    sendInteractive(client, m, fmt(`Google Drive downloads are not available right now — the download provider for Drive links is down. Nothing was downloaded. Try again later.`));
   }
 };

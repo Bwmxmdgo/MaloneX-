@@ -1,4 +1,5 @@
 import { sendInteractive } from '../../lib/sendInteractive.js';
+import { expandShortUrl, TIKTOK_POST_RE } from '../../lib/downloaderChain.js';
 
 import { legacyCard } from '../../lib/brand.js';
 
@@ -18,7 +19,12 @@ export default {
     }
 
     try {
-      const res = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(text.trim())}&hd=1`, {
+      // tikwm rejects short share links ("Url parsing is failed") — expand to
+      // the canonical post URL first; if the redirect lands on a non-post page
+      // (geo landing), keep the original and let tikwm try it as-is
+      const expanded = await expandShortUrl(text.trim(), { mustMatch: TIKTOK_POST_RE });
+      const target = TIKTOK_POST_RE.test(expanded) ? expanded : text.trim();
+      const res = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(target)}&hd=1`, {
         headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36' },
         signal: AbortSignal.timeout(45000)
       });
@@ -43,7 +49,7 @@ Author: @${data.data.author?.unique_id || 'unknown'}`) : undefined
     } catch (e) {
       console.error('ttimg error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      return sendInteractive(client, m, box('TIKTOK IMAGES', `Could not fetch that media right now. Please try again later.`));
+      return sendInteractive(client, m, box('TIKTOK IMAGES', `Could not fetch that slideshow — the TikTok provider is down or the post is private. Try again later.`));
     }
   }
 };

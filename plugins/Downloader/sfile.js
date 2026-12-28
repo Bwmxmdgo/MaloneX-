@@ -24,6 +24,6 @@ export default async (context) => {
   } catch (e) {
     console.error('sfile error:', e);
     await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-    sendInteractive(client, m, fmt(`Could not fetch that media right now. Please try again later.`));
+    sendInteractive(client, m, fmt(`Sfile downloads are not available right now — the download provider for Sfile links is down. Nothing was downloaded. Try again later.`));
   }
 };

@@ -30,7 +30,7 @@ export default {
     } catch (e) {
       console.error('soundcloud error:', e);
       await client.sendMessage(m.chat, { react: { text: '❌', key: m.reactKey } }).catch(() => {});
-      sendInteractive(client, m, fmt(`Could not fetch that media right now. Please try again later.`));
+      sendInteractive(client, m, fmt(`SoundCloud downloads are not available right now — the current providers can only serve short preview streams for this service. Try again later.`));
     }
   }
 };
