@@ -66,6 +66,7 @@ import { rememberPoll } from './lib/pollSecrets.js';
 import { getBannedUsers, banUser, getSudoUsers, mapLidToPhone, getPhoneFromLid } from './database/config.js';
 import { createAnticall } from './lib/anticall.js';
 import { restoreFromGist, startBackupInterval } from './lib/dbBackup.js';
+import { notifyOwnerOfUpdate, maybeSendTestUpdateAlert } from './lib/updateNotify.js';
 import { getCachedSettings, getCachedSettingsSync, invalidateSettings } from './lib/settingsCache.js';
 import { createRequire } from 'module';
 import { botname } from './config/settings.js';
@@ -1234,6 +1235,20 @@ ${date.toLocaleString('en-US', { timeZone: 'Africa/Nairobi' })} 𝐈𝐭'𝐬 �
         console.log(chalk.green(`━━━━━━━━━━━━━━━━━━━━
 `));
         global._toxicConnectTime = Date.now();
+
+        // Toxic-MD-style owner update notification: 30 s after connecting,
+        // check GitHub once and message the bot owner when a newer MaloneX
+        // release exists (deduped per version + day inside lib/updateNotify.js).
+        // maybeSendTestUpdateAlert fires only when the owner armed the test
+        // flag file (data/testUpdateAlert.json) — a safe way to verify the
+        // notification pipeline. A failed GitHub probe stays silent.
+        setTimeout(async () => {
+          try {
+            const test = await maybeSendTestUpdateAlert(client);
+            if (!test.sent) await notifyOwnerOfUpdate(client);
+          } catch {}
+        }, 30000);
+
         if (global._toxicDrainTimer) clearTimeout(global._toxicDrainTimer);
         if (global._toxicDrainInterval) clearInterval(global._toxicDrainInterval);
         const _drainBuf = () => { try { if (typeof client.ev.flush === 'function') client.ev.flush(true); } catch {} };
